@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Shield AI: the public record · CRS</title>
+<style>@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(../assets/fonts/plexsans-latin.woff2) format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(../assets/fonts/sourceserif4-latin.woff2) format('woff2')}
+:root{--bg:#f3f5f4;--card:#fff;--ink:#15233b;--ink2:#34405a;--muted:#525d72;--line:#d3dad8;--hair:#e6eae9;--green:#1d4a40;--head:#173d35;--seal:#2f6f62;--accent:#a84e18;--mint:#a9cfc4;--gold:#e6b655;
+--disp:'Source Serif 4','Iowan Old Style',Georgia,serif;--text:'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr,.sealed{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.closed{font:17px/1.5 var(--text);color:var(--green);max-width:36em;margin:48px auto;padding:0 16px}
+.wrap{max-width:1216px;margin-left:auto;margin-right:auto;padding-left:28px;padding-right:28px}
+:focus-visible{outline:3px solid #e0a13a;outline-offset:2px}
+
+/* top bar: same look as the site */
+.top{background:#f1f6f3;border-bottom:2px solid var(--green)}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--head);flex:none}
+.mark svg{color:var(--seal);flex:none}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font:700 20px/1.05 var(--disp);letter-spacing:.01em;color:var(--head)}
+.brand span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink2);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.tabs a:hover{background:#e3ece8}
+.tabs a[aria-current]{background:var(--green);color:#fff;font-weight:600}
+
+/* notice: one slim line, opens to the full text */
+.notice{margin-top:10px;margin-bottom:0}
+.notice>summary{list-style:none;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:2px 2px 9px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.notice>summary::-webkit-details-marker{display:none}
+.nicon{flex:none;width:15px;height:15px;border-radius:50%;background:var(--seal);color:#fff;font:700 10.5px/15px var(--text);text-align:center}
+.ntext{flex:1;min-width:0}
+.ntext b{color:var(--ink2);font-weight:600}
+.nmore{flex:none;font-weight:600;color:var(--seal);white-space:nowrap}
+.nmore::after{content:" ▾"}
+.notice[open] .nmore::after{content:" ▴"}
+.notice[open]>summary{border-bottom-color:transparent}
+.nbody{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px 14px;font-size:14px;color:var(--ink2)}
+.nbody p{margin:0 0 8px;max-width:90ch}
+.nbody ul{margin:0;padding-left:20px;max-width:90ch}
+.nbody li{margin:4px 0}
+
+/* ---------- at a glance ---------- */
+.glance{padding-top:24px}
+.hero{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:44px;align-items:start}
+.eyebrow{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--seal)}
+.eyebrow i{font-style:normal;color:#9aa5b4;margin:0 .35em}
+h1{margin:0;font:700 60px/0.98 var(--disp);letter-spacing:-.015em;color:var(--head)}
+.does{margin:12px 0 0;font:400 23px/1.32 var(--disp);color:var(--ink);max-width:26em;text-wrap:pretty}
+.names{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;border-top:1px solid var(--line);padding-top:12px}
+.names div{min-width:0}
+.namesbox{display:none}
+dt{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+dd{margin:2px 0 0;font-size:15px;font-weight:500;line-height:1.4;color:var(--ink)}
+
+.films{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.film{position:relative;display:block;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#24594d,#143a32);text-align:left;color:#fff;box-shadow:0 1px 2px rgba(21,35,59,.12)}
+.fcell{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:13px;line-height:1.45;color:var(--muted)}
+.fcell b{font:600 17px/1.2 var(--disp);color:var(--head)}
+.films.n3+.fnote{display:none}
+.tblhint{display:none}
+.fimg,.fimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fimg img{transition:transform .35s ease}
+.fimg img.gone{display:none}
+.fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,24,.38) 0,rgba(9,28,24,0) 34%,rgba(9,28,24,0) 40%,rgba(9,28,24,.62) 72%,rgba(9,28,24,.92) 100%)}
+.pl{position:absolute;left:50%;top:46%;width:46px;height:46px;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));transition:transform .15s ease}
+.pl circle{fill:rgba(255,255,255,.94)}
+.pl path{fill:var(--green)}
+.film:hover .pl{transform:translate(-50%,-50%) scale(1.1)}
+.film:hover .fimg img{transform:scale(1.04)}
+.ftag{position:absolute;left:10px;top:10px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;background:rgba(255,255,255,.2);backdrop-filter:blur(4px)}
+.film.gov .ftag{background:var(--gold);color:#3a2a05}
+.fdur{position:absolute;right:10px;top:10px;font-size:11.5px;font-weight:600;padding:2px 6px;border-radius:5px;background:rgba(9,28,24,.62);font-variant-numeric:tabular-nums}
+.ftitle{position:absolute;left:12px;right:12px;bottom:9px;font-size:13px;font-weight:600;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.fnote{margin:9px 2px 0;font-size:12.5px;color:var(--muted)}
+
+.takes{margin-top:20px}
+.kick{margin:0 0 12px;display:flex;align-items:center;gap:14px;font:600 12.5px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--seal)}
+.kick::after{content:"";flex:1;height:1px;background:var(--line)}
+.takelist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.take{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 22px 15px;display:flex;flex-direction:column;border-top:4px solid var(--accent)}
+.tn{position:absolute;right:16px;top:14px;font:700 13px/1 var(--text);color:#b9c2c0;font-variant-numeric:tabular-nums}
+.tn::before{content:"0"}
+.tk{margin-top:7px;font:600 18.5px/1.25 var(--disp);color:var(--ink);text-wrap:pretty}
+.tbig{margin-top:0;padding-right:26px;font:700 40px/1.08 var(--disp);letter-spacing:-.015em;color:var(--head);white-space:nowrap;font-variant-numeric:lining-nums}
+.tbig.md{font-size:40px}
+.tbig.sm{font-size:34px;line-height:1.2;padding:3px 0}
+.tpre{font:400 .46em/1 var(--disp);letter-spacing:0;color:var(--muted);margin-right:.12em}
+.tbig.sm .tpre{font-size:.5em}
+.tl{margin-top:5px;font-size:14.5px;line-height:1.45;color:var(--muted);text-wrap:pretty}
+
+.val{margin-top:14px;background:var(--green);color:#fff;border-radius:16px;padding:20px 32px 22px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:16px 56px;align-items:center}
+.vk{margin:0;font:600 12.5px/1.2 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.vnum{margin:6px 0 0;font:700 64px/1 var(--disp);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:lining-nums}
+.val.long .vnum{font-size:46px;line-height:1.1;white-space:normal;letter-spacing:-.015em}
+.val .vrange{display:block;white-space:nowrap}
+.vabout{font-weight:400;font-size:.42em;letter-spacing:0;color:var(--mint);margin-right:.1em}
+.val.long .vabout{font-size:.5em}
+.vextra{display:block;margin-top:8px;font:500 19px/1.2 var(--text);letter-spacing:0;color:#fff}
+.vsrc{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:#d5e6e0;max-width:30em}
+.vfacts{margin:0;display:grid;gap:0}
+.vfacts div{display:grid;grid-template-columns:176px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.18)}
+.vfacts div:first-child{border-top:0}
+.vfacts dt{color:var(--mint);padding-top:3px}
+.vfacts dd{margin:0;color:#fff;font-weight:500;font-size:15px}
+.vnote{display:block;margin-top:3px;font-size:12.5px;font-weight:400;color:var(--mint)}
+.val .cref{color:var(--mint)}
+.watch{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 24px;color:var(--ink)}
+.wk{margin:0;font:600 12.5px/1.2 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--seal)}
+.watch ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}
+.watch li{display:flex;flex-direction:column;gap:1px;border-left:3px solid var(--accent);padding-left:12px}
+.watch li b{font:700 19px/1.2 var(--disp);color:var(--head)}
+.watch li span{font-size:14px;line-height:1.4;color:var(--ink2)}
+.wgo{font-size:14px;font-weight:600;color:var(--seal);white-space:nowrap;text-decoration:none}
+.wgo:hover{text-decoration:underline}
+.wgo::after{content:" ↓"}
+
+/* citations: out of sight until asked for */
+.cite,.srccol{display:none}
+body.src-on .cite{display:inline}
+body.src-on th.srccol,body.src-on td.srccol{display:table-cell}
+.cref{font-size:.74em;font-weight:600;color:var(--seal);text-decoration:none;vertical-align:.25em;margin-left:1px;white-space:nowrap}
+.cref:hover{text-decoration:underline}
+.srcsec{display:none}
+body.src-on .srcsec{display:block}
+
+/* ---------- the full report ---------- */
+.report{margin-top:56px}
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:14px}
+.rtitle h2{margin:0;font:700 30px/1.1 var(--disp);color:var(--head);letter-spacing:-.01em}
+.rsub{margin:5px 0 0;font-size:14px;color:var(--muted)}
+.rbtns{display:flex;gap:8px}
+.rbtns button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--head)}
+.rbtns button:hover{border-color:var(--seal)}
+.rbtns button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.sec>summary{list-style:none;display:grid;grid-template-columns:292px minmax(0,1fr) 22px;gap:20px;align-items:center;padding:15px 20px 15px 18px;cursor:pointer;border-radius:12px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary:hover{background:#f7faf9}
+.sec h3{margin:0;display:flex;align-items:baseline;gap:12px;font:600 20px/1.2 var(--disp);color:var(--head)}
+.hn{flex:none;width:24px;font:600 13px/1 var(--text);color:var(--accent);font-variant-numeric:tabular-nums}
+.peek{font-size:14.5px;line-height:1.4;color:var(--ink2);font-variant-numeric:lining-nums}
+.chev{width:20px;height:20px;color:var(--seal);transition:transform .15s ease}
+.sec[open]>summary .chev{transform:rotate(180deg)}
+.sec[open]>summary{border-bottom:1px solid var(--hair);border-radius:12px 12px 0 0;background:#f7faf9}
+.secbody{padding:14px 28px 26px 54px;font-size:16px;line-height:1.6;color:var(--ink)}
+.secbody>*{max-width:860px}
+.secbody p{margin:12px 0}
+.secbody ul,.secbody ol{margin:10px 0;padding-left:20px}
+.secbody li{margin:7px 0}
+.secbody li::marker{color:var(--seal)}
+.secbody li>ul{margin:6px 0}
+.secbody strong{font-weight:600;color:var(--ink)}
+.secbody a{color:var(--seal)}
+
+.tbl{margin:14px 0 18px;overflow-x:auto;border:1px solid var(--hair);border-radius:10px}
+.secbody>.tbl.narrow{max-width:460px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}
+th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#f5f8f7;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:9px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.dt{white-space:nowrap}
+td:first-child{font-weight:500}
+
+.sources{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.45}
+.sources li{padding:7px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px}
+.sources li:target{background:#fdf3dc}
+.sn{font-weight:700;color:var(--seal)}
+.surl{grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.sinfos,.skind{grid-column:2;color:var(--muted)}
+.spipe{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sinfo+.spipe+.sinfo::before{content:" · "}
+.skind{font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+
+/* prev / next */
+.pn{margin-top:36px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+.pn a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 18px}
+.pn a:hover{border-color:var(--seal)}
+.pn span{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.pn b{font:600 19px/1.2 var(--disp);color:var(--head)}
+.pn .next{text-align:right}
+.pn .up{text-align:center}
+
+.foot{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--muted)}
+.legal{margin:0;max-width:110ch}
+.copynote{margin-top:8px}
+.copynote summary{cursor:pointer;font-weight:600;color:var(--ink2)}
+.copynote p{margin:6px 0 0;max-width:100ch}
+
+/* film player */
+.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;margin:0;overflow:hidden}
+.lb::backdrop{background:#06100e}
+.lbin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1120px,94vw,calc((100dvh - 190px)*16/9));color:#fff}
+.lbx{position:absolute;right:0;top:-44px;background:rgba(255,255,255,.14);border:0;border-radius:999px;color:#fff;font-size:14px;font-weight:600;padding:7px 14px}
+.lbx:hover{background:rgba(255,255,255,.26)}
+.lbscreen{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.lbscreen iframe,.lbscreen video{width:100%;height:100%;border:0;display:block;background:#000}
+.lbcap{margin-top:12px;font-size:13.5px;line-height:1.45;color:#d5e6e0}
+.lbcap b{display:block;font:600 19px/1.25 var(--disp);color:#fff;margin:4px 0 4px}
+.lbcap .ftag{position:static;display:inline-block}
+.lbcap .ftag.gov{background:var(--gold);color:#3a2a05}
+.lbcap .ldur{margin-left:8px;font-variant-numeric:tabular-nums}
+.lbcap a{color:#fff}
+
+/* ---------- index ---------- */
+.ihero{padding-top:38px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end}
+.ihero h1{font-size:54px;line-height:1.04;max-width:12em}
+.lede{margin:0;font:400 20px/1.45 var(--disp);color:var(--ink)}
+.iasof{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.cos{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-auto-rows:1fr}
+.co{display:flex;flex-direction:column;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.co:hover{border-color:var(--seal);box-shadow:0 6px 22px rgba(21,35,59,.08)}
+.cotop{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:18px;align-items:start}
+.cohead{display:flex;flex-direction:column;gap:8px}
+.coname{font:700 36px/1.02 var(--disp);letter-spacing:-.01em;color:var(--head)}
+.codoes{font:400 16.5px/1.4 var(--disp);color:var(--ink2);text-wrap:pretty}
+.cothumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#24594d,#143a32);color:#fff}
+.cothumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cothumb img.gone{display:none}
+.cothumb .pl{width:34px;height:34px;top:50%}
+.cothumb .fdur{right:auto;left:8px;top:auto;bottom:8px;font-size:11px}
+.cov,.cot{display:block;border-top:1px solid var(--hair);padding-top:14px}
+.ck{display:block;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.cvrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:5px}
+.co .vnum{font:700 32px/1.1 var(--disp);letter-spacing:-.01em;color:var(--head);white-space:normal}
+.co .vrange{display:inline-block;white-space:nowrap}
+.co .vabout{font-size:.5em;color:var(--muted)}
+.cnote{font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.c3{display:grid;grid-template-columns:176px minmax(0,1fr);gap:14px;align-items:baseline;margin-top:7px}
+.c3 b{font:700 18px/1.25 var(--disp);color:var(--head);white-space:nowrap;font-variant-numeric:lining-nums}
+.c3 span{font-size:14.5px;line-height:1.35;color:var(--ink)}
+.cofoot{display:flex;justify-content:flex-end;border-top:1px solid var(--hair);padding-top:12px;margin-top:auto}
+.go{font-size:14.5px;font-weight:600;color:var(--seal)}
+.go::after{content:" →"}
+
+/* ---------- tablet ---------- */
+@media (max-width:1040px){
+  .hero{gap:32px}
+  h1{font-size:58px}
+  .does{font-size:22px}
+  .tbig{font-size:42px}.tbig.md{font-size:34px}.tbig.sm{font-size:26px}
+  .vnum{font-size:54px}
+  .val{gap:16px 36px}
+  .sec>summary{grid-template-columns:270px minmax(0,1fr) 22px}
+  .cotop{grid-template-columns:minmax(0,1fr) 132px}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:22px}
+  .takelist{grid-template-columns:1fr;gap:10px}
+  .take{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);column-gap:18px;align-items:center;padding:14px 18px 16px}
+  .tk{grid-column:1/-1;font-size:17.5px}
+  .watch{grid-template-columns:1fr;padding:14px 18px}
+  .wgo{display:none}
+  .tbig{grid-column:1/-1}
+  .tl{grid-column:1/-1}
+  .val{grid-template-columns:1fr}
+  .cos{grid-template-columns:1fr;grid-auto-rows:auto}
+  .ihero{grid-template-columns:1fr;gap:14px;align-items:start}
+}
+/* ---------- phone ---------- */
+@media (max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .topin{flex-direction:column;align-items:stretch;gap:4px;padding-top:10px;padding-bottom:8px}
+  .tabs{margin:0}
+  .tabs{justify-content:space-between}
+  .tabs a{padding:6px 7px;font-size:13px}
+  .films,.films.n3{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+  .films::-webkit-scrollbar{display:none}
+  .films .film,.films.n3 .film:first-child{flex:0 0 43.5%;aspect-ratio:16/9.6;scroll-snap-align:start}
+  .ftitle{-webkit-line-clamp:2}
+  .nopen{display:none}
+  .nmore{font-size:0}
+  .nmore::before{content:"Read";font-size:12.5px}
+  .nmore::after{font-size:12.5px}
+  .glance{padding-top:22px}
+  .eyebrow{font-size:10.5px;letter-spacing:.07em;margin-bottom:10px}
+  .eyebrow .e2,.eyebrow .e2+i{display:none}
+  h1{font-size:46px}
+  .does{font-size:19.5px;margin-top:12px}
+  .hero{gap:16px}
+  .who .names{display:none}
+  .namesbox{display:block;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 16px}
+  .names.lower{margin-top:10px;padding-top:0;border-top:0;gap:12px 18px}
+  .fnote,.films.n3+.fnote{display:block;font-size:11px;margin-top:5px}
+  .tn{display:none}
+  .ntext>span{display:none}
+  .glance{padding-top:16px}
+  .fcell{display:none}
+  .tblhint{display:block;margin:-12px 2px 16px;font-size:12px;font-weight:600;color:var(--seal)}
+  .tblhint::after{content:" →"}
+  .fn1{display:none}
+  .watch ul{grid-template-columns:1fr;gap:10px}
+  dd{font-size:14px}
+  .films{gap:8px}
+  .film{border-radius:10px}
+  .pl{width:28px;height:28px;top:40%}
+  .ftag{left:7px;top:7px;font-size:9px;padding:2px 5px}
+  .fdur{right:7px;top:7px;font-size:10.5px}
+  .ftitle{left:8px;right:8px;bottom:6px;font-size:11px;line-height:1.25}
+  .fnote{font-size:11.5px}
+  .takes{margin-top:14px}
+  .take{grid-template-columns:1fr;row-gap:0;padding:9px 15px 10px}
+  .tk{font-size:15.5px;margin-top:3px}
+  .tbig,.tbig.md{font-size:28px}.tbig.sm{font-size:25px;padding:0}
+  .tl{font-size:13px;line-height:1.4;margin-top:2px}
+  .takelist{gap:8px}
+  .kick{margin-bottom:10px}
+  .val{padding:20px 20px 16px;border-radius:14px;gap:10px}
+  .vnum{font-size:50px}
+  .val.long .vnum{font-size:32px}
+  .vfacts div{grid-template-columns:1fr;gap:1px;padding:9px 0}
+  .vfacts div:first-child{border-top:1px solid rgba(255,255,255,.18)}
+  .report{margin-top:40px}
+  .rtitle h2{font-size:26px}
+  .rbtns{width:100%}
+  .rbtns button{flex:1;padding:9px 10px;font-size:13.5px;white-space:nowrap}
+  .rbtns #openall{flex:none;padding:9px 16px}
+  .sec>summary{grid-template-columns:minmax(0,1fr) 20px;gap:2px 10px;padding:13px 14px}
+  .sec h3{font-size:18.5px;gap:8px}
+  .hn{width:20px}
+  .peek{grid-column:1;grid-row:2;font-size:13.5px;padding-left:28px;color:var(--muted)}
+  .chev{grid-column:2;grid-row:1}
+  .secbody{padding:8px 14px 18px}
+  .secbody{font-size:15.5px}
+  /* wide tables become one card per row */
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr{padding:9px 12px;border-bottom:1px solid var(--line)}
+  table.stack td.sh{display:inline-block;width:auto;margin-right:14px;padding:1px 0;font-size:14px}
+  table.stack td.sh::before{display:inline;padding:0;margin-right:5px;font-size:10px}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:2px 0;text-align:left!important;white-space:normal!important;display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}
+  table.stack td::before{content:attr(data-label);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  table.stack td:first-child{font-weight:600;font-size:15px;display:block;padding-bottom:2px}
+  table.stack td:first-child::before{display:none}
+  table.stack td.srccol{display:none}
+  body.src-on table.stack td.srccol{display:grid}
+  table.stack td.sh.srccol{display:none}
+  body.src-on table.stack td.sh.srccol{display:inline-block}
+  table.plain td,table.plain th{padding:8px 10px}
+  /* short-celled tables stay tables: columns can still be read down */
+  .tbl:has(table.grid){overflow-x:auto;background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left/36px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/36px 100% no-repeat local,linear-gradient(to left,rgba(21,35,59,.16),rgba(21,35,59,0)) right/14px 100% no-repeat scroll}
+  table.grid{font-size:13.5px;width:max-content;min-width:100%}
+  table.grid th,table.grid td{padding:8px 9px;white-space:nowrap;background:transparent}
+  table.grid th:first-child,table.grid td:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 0 var(--line)}
+  table.grid th:first-child{background:#f5f8f7}
+  .nb{white-space:nowrap}
+  table.grid td{line-height:1.3}
+  table.grid th{font-size:10px}
+  table.grid th:first-child,table.grid td:first-child{padding-left:10px}
+  table.grid th:last-child,table.grid td:last-child{padding-right:10px}
+  .pn{grid-template-columns:1fr 1fr}
+  .pn .up{grid-column:1/-1;grid-row:2}
+  .ihero{padding-top:24px}
+  .ihero h1{font-size:36px}
+  .lede{font-size:17.5px}
+  .co{padding:18px 18px 12px;gap:14px}
+  .coname{font-size:30px}
+  .cotop{grid-template-columns:minmax(0,1fr) 104px;gap:12px}
+  .codoes{font-size:15px}
+  .c3{grid-template-columns:146px minmax(0,1fr);gap:10px}
+  .c3 b{font-size:15.5px}
+  .c3 span{font-size:13.5px}
+  .cothumb .pl{display:none}
+  .co .vnum{font-size:27px}
+  .lbin{width:100vw}
+  .lbscreen{border-radius:0}
+  .lbcap{padding:0 14px}
+  .lbx{right:10px}
+}
+@media print{
+  .top,.notice>summary .nmore,.filmsbox,.rbtns,.pn,.chev,.lb{display:none!important}
+  body{background:#fff}
+  .sealed{position:static!important;width:auto;height:auto;clip:auto;white-space:normal}
+  .lab{display:none}
+  .cite,.srcsec{display:inline}
+  .srcsec{display:block}
+  .sec{break-inside:auto;border:0}
+  .val{background:#fff;color:#000;border:2px solid #000}
+  .val *{color:#000!important}
+}
+</style>
+</head>
+<body>
+<div id="crs-closed" class="closed"><b>CRS · Private companies</b><br>This page was open for a limited time and is now closed.</div>
+<div id="crs-open" hidden>
+<header class="top">
+<div class="wrap topin">
+<a class="mark" href="../index.html" aria-label="CRS, Conviction Research System: all four reports"><svg class="sealmark" data-fp="c13fd8dc" data-size="34" aria-hidden="true" viewBox="0 0 100 100" width="30" height="30"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="5"></circle><line x1="50" y1="30" x2="50" y2="9" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="53.90180644032257" y1="30.38429439193539" x2="57.99870320266126" y2="9.78780350346755" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="61.86318640331778" y1="21.35973449215011" x2="65.69002072696868" y2="12.120939167037243" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="67.22267722360768" y1="24.224442018621097" x2="72.77837955380369" y2="15.909745895595648" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="71.92031021678298" y1="28.079689783217027" x2="78.99137802864846" y2="21.008621971351555" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="75.77555798137891" y1="32.77732277639233" x2="84.09025410440435" y2="27.22162044619631" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="78.64026550784989" y1="38.13681359668222" x2="87.87906083296275" y2="34.30997927303132" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="69.61570560806462" y1="46.09819355967743" x2="90.21219649653244" y2="42.00129679733874" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="81" y1="50" x2="91" y2="50" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="80.40434369250013" y1="56.047799982499974" x2="90.21219649653244" y2="57.99870320266126" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="68.47759065022574" y1="57.6536686473018" x2="87.87906083296275" y2="65.69002072696868" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="66.62939224605091" y1="61.11140466039204" x2="84.09025410440435" y2="72.77837955380369" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="64.14213562373095" y1="64.14213562373095" x2="78.99137802864846" y2="78.99137802864844" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="61.11140466039204" y1="66.62939224605091" x2="72.77837955380369" y2="84.09025410440435" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="57.6536686473018" y1="68.47759065022574" x2="65.69002072696868" y2="87.87906083296275" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="53.901806440322574" y1="69.61570560806462" x2="57.99870320266127" y2="90.21219649653244" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="50" y1="70" x2="50" y2="91" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="46.09819355967743" y1="69.61570560806462" x2="42.00129679733874" y2="90.21219649653244" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.13681359668222" y1="78.64026550784989" x2="34.30997927303132" y2="87.87906083296275" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.88859533960796" y1="66.62939224605091" x2="27.22162044619632" y2="84.09025410440437" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="35.85786437626905" y1="64.14213562373095" x2="21.008621971351555" y2="78.99137802864846" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="24.224442018621094" y1="67.22267722360766" x2="15.909745895595641" y2="72.77837955380369" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="21.359734492150118" y1="61.8631864033178" x2="12.12093916703725" y2="65.6900207269687" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="19.59565630749986" y1="56.04779998249999" x2="9.78780350346755" y2="57.998703202661275" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="30" y1="50" x2="9" y2="50.00000000000001" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="30.38429439193539" y1="46.09819355967743" x2="9.78780350346755" y2="42.00129679733874" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="21.359734492150114" y1="38.13681359668221" x2="12.12093916703725" y2="34.30997927303131" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="33.37060775394909" y1="38.88859533960796" x2="15.909745895595634" y2="27.22162044619632" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="35.85786437626905" y1="35.85786437626905" x2="21.008621971351545" y2="21.008621971351555" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.88859533960796" y1="33.370607753949095" x2="27.22162044619631" y2="15.909745895595648" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.1368135966822" y1="21.359734492150118" x2="34.309979273031296" y2="12.12093916703725" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="43.95220001750001" y1="19.59565630749986" x2="42.001296797338725" y2="9.787803503467558" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><circle cx="50" cy="50" r="7" fill="none" stroke="currentColor" stroke-width="4"></circle></svg><span class="brand"><b>CRS</b><span>Conviction Research System</span></span></a>
+<nav class="tabs" aria-label="Reports"><a class="all" href="../index.html">All four</a><a href="../reports/shield-ai.html" aria-current="page">Shield AI</a><a href="../reports/anduril.html">Anduril</a><a href="../reports/blue-origin.html">Blue Origin</a><a href="../reports/apptronik.html">Apptronik</a></nav>
+</div>
+</header><details class="notice wrap" id="notice">
+<summary><span class="nicon" aria-hidden="true">!</span><span class="ntext"><b>Important: please read first.</b> <span>Not investment advice.</span> <span class="nopen">This link works until 25 December 2026.</span></span><span class="nmore">Read the notice</span></summary>
+<div class="nbody"><p><b>Important: please read first.</b> This page is an experimental test of gathering information from public records. It is for information only, and it is open until 25 December 2026.</p><ul><li>It is not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.</li><li>It is not an offer to sell, or a request for an offer to buy, any security. Shares of private companies are generally open only to eligible investors, and they can be hard or impossible to sell.</li><li>It gives no view on what any company is worth. Any valuation shown is a figure reported by others (the company, the press or fund filings) and has not been verified.</li><li>It may be incomplete, wrong or out of date. It speaks as of the date shown and will not be updated.</li><li>The company has not reviewed or approved this page, and CRS is not paid by it.</li><li>Films are the company’s own (its claims) or US government footage in the public domain. Neither implies endorsement.</li><li>Do your own research, and speak with a licensed professional before any investment decision.</li></ul></div>
+</details><main>
+<section class="glance wrap ui" aria-label="Shield AI at a glance">
+<div class="hero">
+<div class="who">
+<p class="eyebrow"><span class="e1">Private company</span> <i>·</i> <span class="e2">Public records only</span> <i>·</i> As of 17 December 2026</p>
+<h1>Shield AI</h1>
+<p class="does">Builds military drones and the software that flies them. Its V-BAT drone flies from US Navy and Coast Guard ships.</p>
+<dl class="names"><div><dt>Chief executive</dt><dd>Gary Steele, since May 2025<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span></dd></div><div><dt>Founders</dt><dd>Ryan Tseng, Brandon Tseng, Andrew Reiter<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span></dd></div><div><dt>Buyers</dt><dd>US Coast Guard, Navy, Air Force; Poland; Greece<span class="cite"> <a class="cref" href="#src-S33">[S33]</a><a class="cref" href="#src-S36">[S36]</a><a class="cref" href="#src-S39">[S39]</a><a class="cref" href="#src-S43">[S43]</a><a class="cref" href="#src-S44">[S44]</a></span></dd></div><div><dt>Based</dt><dd>San Diego. Started 2015<span class="cite"> <a class="cref" href="#src-S6">[S6]</a><a class="cref" href="#src-S9">[S9]</a></span></dd></div></dl>
+</div>
+<div class="filmsbox">
+<div class="films n4" id="films"><button type="button" class="film gov" data-kind="gov" data-src="../media/dvids-995397-720p.mp4" data-title="B-Roll: 11th MEU Marines, Sailors and Contractors Conduct V-BAT Flight Aboard USS Portland" data-tag="US government" data-dur="1:54"><span class="fimg"><img src="../assets/posters/dvids-995397.jpg" alt="" loading="lazy" decoding="async"></span><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="ftag">US government</span><span class=fdur>1:54</span><span class="ftitle">V-BAT flight aboard USS Portland</span><template class="fcredit">Government footage, public domain. U.S. Marine Corps video by Staff Sgt. Dylan Chagnon, VIRIN 260126-M-HU496-4753. <a href="https://www.dvidshub.net/video/995397" rel="noopener" target="_blank">www.dvidshub.net/video/995397</a></template></button><button type="button" class="film cofilm" data-kind="co" data-yt="FfYEy5SuYOo" data-title="V-BAT: Deep Recce-Strike for GPS and Comms Denied Battlefields" data-tag="Company film" data-dur="2:59"><span class="fimg"><img class="yt" src="https://i.ytimg.com/vi/FfYEy5SuYOo/mqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="ftag">Company film</span><span class=fdur>2:59</span><span class="ftitle">V-BAT: Deep Recce-Strike</span><template class="fcredit">Company video, their claims. Shield (@Shield_AI) on YouTube; channel links to shield.ai. <a href="https://www.youtube.com/watch?v=FfYEy5SuYOo" rel="noopener" target="_blank">www.youtube.com/watch?v=FfYEy5SuYOo</a></template></button><button type="button" class="film cofilm" data-kind="co" data-yt="53LfxCxgwfk" data-title="X-BAT 001." data-tag="Company film" data-dur="0:33"><span class="fimg"><img class="yt" src="https://i.ytimg.com/vi/53LfxCxgwfk/mqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="ftag">Company film</span><span class=fdur>0:33</span><span class="ftitle">X-BAT 001</span><template class="fcredit">Company video, their claims. Shield (@Shield_AI) on YouTube. <a href="https://www.youtube.com/watch?v=53LfxCxgwfk" rel="noopener" target="_blank">www.youtube.com/watch?v=53LfxCxgwfk</a></template></button><button type="button" class="film gov" data-kind="gov" data-src="../media/dvids-850819-720p.mp4" data-title="USS Michael Monsoor conducts flight operations with V-BAT 118" data-tag="US government" data-dur="0:42"><span class="fimg"><img src="../assets/posters/dvids-850819.jpg" alt="" loading="lazy" decoding="async"></span><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="ftag">US government</span><span class=fdur>0:42</span><span class="ftitle">V-BAT 118 flight operations, USS Michael Monsoor</span><template class="fcredit">Government footage, public domain. U.S. Navy video by MC3 Megan Alexander, VIRIN 220712-N-YN807-2008. <a href="https://www.dvidshub.net/video/850819" rel="noopener" target="_blank">www.dvidshub.net/video/850819</a></template></button></div>
+<p class="fnote"><span class="fn1">Select a film to play it full size.</span> Company films are the company&rsquo;s own claims.</p>
+</div>
+</div>
+<div class="takes">
+<h2 class="kick"><span>Three key takeaways</span></h2>
+<ol class="takelist"><li class="take"><span class="tn">1</span><span class="tbig">$300m → $540m+</span><span class="tk">Revenue growth, by the company’s account</span><span class="tl">About $300m in 2025. In March, to Fortune: at least $540m expected in 2026. In November, with the Echodyne deal: “triple-digit revenue growth” expected this fiscal year. The company’s own figures.<span class="cite"> <a class="cref" href="#src-S9">[S9]</a><a class="cref" href="#src-S42">[S42]</a><a class="cref" href="#src-S1">[S1]</a></span></span></li><li class="take"><span class="tn">2</span><span class="tbig"><span class="tpre">Almost</span> 15 months</span><span class="tk">How late the last SEC notice came</span><span class="tl">The limit is 15 days. The two largest rounds left no notice at all.<span class="cite"> <a class="cref" href="#src-S6">[S6]</a><a class="cref" href="#src-S7">[S7]</a><a class="cref" href="#src-S8">[S8]</a></span></span></li><li class="take"><span class="tn">3</span><span class="tbig">50+ crashes</span><span class="tk">Safety is a live issue</span><span class="tl">In a fleet of about 200 V-BAT drones, in 18 months. Reuters.<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span></span></li></ol>
+</div>
+<div class="val">
+<div class="vmain"><h2 class="vk">Latest reported valuation</h2>
+<p class="vnum">$28.8 billion</p>
+<p class="vsrc">Announced by the company, 5 November 2026<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span>.</p></div>
+<dl class="vfacts"><div><dt>Type of deal</dt><dd>Priced round: $1 billion Series H, counting the new money<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span></dd></div><div><dt>Has it closed?</dt><dd>Not shown. The company said it “is raising” the money<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span></dd></div><div><dt>Earlier valuation</dt><dd>$12.7 billion in March 2026, also counting new money<span class="cite"> <a class="cref" href="#src-S5">[S5]</a></span></dd></div><div><dt>Later prices, per share</dt><dd>$242.94, resale marketplace, 16 Dec<br>about $155, one fund’s mark, 30 Nov<span class="cite"> <a class="cref" href="#src-S3">[S3]</a><a class="cref" href="#src-S4">[S4]</a></span><small class="vnote">Without a share count, these cannot be turned into a company total.</small></dd></div></dl>
+</div>
+<div class="watch"><h2 class="wk">Dates to watch</h2><ul><li><b>Early 2027</b><span>Echodyne closing: does the Series H money arrive?<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span></span></li><li><b>February or March 2027</b><span>X-BAT’s first free take-off and landing<span class="cite"> <a class="cref" href="#src-S12">[S12]</a></span></span></li></ul><a class="wgo" href="#the-next-dated-records">More dates in the report</a></div>
+<div class="namesbox"><h2 class="wk">Key facts</h2><dl class="names lower"><div><dt>Chief executive</dt><dd>Gary Steele, since May 2025<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span></dd></div><div><dt>Founders</dt><dd>Ryan Tseng, Brandon Tseng, Andrew Reiter<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span></dd></div><div><dt>Buyers</dt><dd>US Coast Guard, Navy, Air Force; Poland; Greece<span class="cite"> <a class="cref" href="#src-S33">[S33]</a><a class="cref" href="#src-S36">[S36]</a><a class="cref" href="#src-S39">[S39]</a><a class="cref" href="#src-S43">[S43]</a><a class="cref" href="#src-S44">[S44]</a></span></dd></div><div><dt>Based</dt><dd>San Diego. Started 2015<span class="cite"> <a class="cref" href="#src-S6">[S6]</a><a class="cref" href="#src-S9">[S9]</a></span></dd></div></dl></div>
+</section>
+<section class="report wrap" id="report" aria-label="The full report">
+<div class="rhead">
+<div class="rtitle"><h2 class="ui">The full report</h2><p class="sealed"><span class="rname">Shield AI</span> <span class="rasof">As of 2026-12-17. Public records only.</span></p><p class="rsub ui">The summary above is drawn from this report. The report itself is shown in full, word for word.</p></div>
+<div class="rbtns ui"><button type="button" id="openall" aria-pressed="false">Open all</button><button type="button" id="srcbtn" class="srctog" aria-pressed="false">Show sources &amp; citations</button></div>
+</div>
+<div class="secs"><details class="sec" id="page-one">
+<summary><h3><span class="hn" aria-hidden="true">1.</span><span class="sealed"><span class="srn">1.</span> Page one</span><span class="ui lab" aria-hidden="true">Valuation and key points</span></h3><span class="ui peek">$28.8 billion · deal type, closing, later prices · six points</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>Latest reported valuation: $28.8 billion, announced by the
+company on 5 November 2026</strong><span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span> and reported by Washington
+Technology<span class="cite"> <a class="cref" href="#src-S2">[S2]</a></span>.</p>
+<ul>
+<li><strong>Kind:</strong> a priced round, a $1 billion Series H,
+counting the new money. It comes with $1 billion of "structured equity"
+from Blackstone funds and $500 million of debt<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span>.</li>
+<li><strong>Closed? Not shown.</strong> The company said it "is raising"
+the money, mainly to acquire the radar maker Echodyne for up to $5.3
+billion. That purchase should close in early 2027<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span>.</li>
+<li><strong>Newer readings, of other kinds:</strong> a resale
+marketplace showed $242.94 a share on 16 December 2026<span class="cite"> <a class="cref" href="#src-S3">[S3]</a></span>. One fund
+carried its common shares at about $155 on 30 November<span class="cite"> <a class="cref" href="#src-S4">[S4]</a></span>.</li>
+</ul>
+<p>What matters most in the record:</p>
+<ol type="1">
+<li><strong>The reported valuation has moved fast.</strong> It was $12.7
+billion, also counting new money, in March 2026<span class="cite"> <a class="cref" href="#src-S5">[S5]</a></span>.</li>
+<li><strong>The two largest rounds left no notice with the SEC</strong><span class="cite">
+<a class="cref" href="#src-S6">[S6]</a></span>. The last one filed covers a sale that began in February 2025, and
+came almost 15 months later<span class="cite"> <a class="cref" href="#src-S7">[S7]</a></span>. The normal limit is 15 days<span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span>.</li>
+<li><strong>Revenue was about $300 million in 2025, by the company's
+account</strong> (Fortune)<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span>. US awards total $106.8 million over all
+years in the public database<span class="cite"> <a class="cref" href="#src-S10">[S10]</a></span>.</li>
+<li><strong>Safety is a live issue.</strong> Reuters reported more than
+50 crashes in an internal fleet of about 200 V-BAT drones in 18 months,
+a finger injury and a whistleblower complaint<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span>.</li>
+<li><strong>The next aircraft has not flown.</strong> X-BAT is due to
+fly free in February or March 2027, after a delay<span class="cite"> <a class="cref" href="#src-S12">[S12]</a></span>.</li>
+<li><strong>Who runs it:</strong> Gary Steele, chief executive since May
+2025<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span>. Founders Ryan Tseng and Brandon Tseng both hold the title of
+president; the third founder is Andrew Reiter<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span>.</li>
+</ol></div>
+</details><details class="sec" id="what-the-public-record-shows">
+<summary><h3><span class="hn" aria-hidden="true">2.</span><span class="sealed"><span class="srn">2.</span> What the public record shows</span><span class="ui lab" aria-hidden="true">Filings</span></h3><span class="ui peek">10 sale notices · 6 holders’ marks · US awards $106.8m</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>SEC number: 0001675769 (Shield AI Inc).</strong> Found by
+searching the SEC's filer list for the name<span class="cite"> <a class="cref" href="#src-S14">[S14]</a></span>. It has 27 matching
+lines. The other 26 appear, from their names, to be investment vehicles.
+This one is the operating company: a Delaware company at 600 West
+Broadway, San Diego, filing its own notices<span class="cite"> <a class="cref" href="#src-S6">[S6]</a></span>.</p>
+<p>Two fund filings name a "Shield AI Holdings, Inc." instead<span class="cite"> <a class="cref" href="#src-S4">[S4]</a><a class="cref" href="#src-S15">[S15]</a></span>.
+The filer list has no line for that name<span class="cite"> <a class="cref" href="#src-S14">[S14]</a></span>. An investor should ask
+which company issues the shares.</p>
+<p><strong>Its own notices of share sales (Form D)</strong><span class="cite"> <a class="cref" href="#src-S6">[S6]</a></span>:</p>
+<div class="tblbox"><div class="tbl"><table class="grid">
+<thead>
+<tr class="header">
+<th>Filed</th>
+<th class="sh">Form</th>
+<th class="sh">First sale</th>
+<th class="n sh">Offered</th>
+<th class="n sh">Sold</th>
+<th class="n sh">Investors</th>
+<th class="srccol sh">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="dt" data-label="Filed"><span class="nb">1 May</span> 2026</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">7 Feb</span> 2025</td>
+<td class="n sh" data-label="Offered">$591.8m</td>
+<td class="n sh" data-label="Sold">$591.8m</td>
+<td class="n sh" data-label="Investors">32</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S7">[S7]</a></span></td>
+</tr>
+<tr class="even">
+<td class="dt" data-label="Filed"><span class="nb">8 Jan</span> 2024</td>
+<td class="sh" data-label="Form">D/A</td>
+<td class="dt sh" data-label="First sale"><span class="nb">13 Sep</span> 2023</td>
+<td class="n sh" data-label="Offered">$305.0m</td>
+<td class="n sh" data-label="Sold">$281.3m</td>
+<td class="n sh" data-label="Investors">21</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S16">[S16]</a></span></td>
+</tr>
+<tr class="odd">
+<td class="dt" data-label="Filed"><span class="nb">27 Oct</span> 2023</td>
+<td class="sh" data-label="Form">D/A</td>
+<td class="dt sh" data-label="First sale"><span class="nb">13 Sep</span> 2023</td>
+<td class="n sh" data-label="Offered">$225.0m</td>
+<td class="n sh" data-label="Sold">$199.2m</td>
+<td class="n sh" data-label="Investors">20</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S17">[S17]</a></span></td>
+</tr>
+<tr class="even">
+<td class="dt" data-label="Filed"><span class="nb">22 Sep</span> 2023</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">13 Sep</span> 2023</td>
+<td class="n sh" data-label="Offered">$150.0m</td>
+<td class="n sh" data-label="Sold">$114.4m</td>
+<td class="n sh" data-label="Investors">5</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S18">[S18]</a></span></td>
+</tr>
+<tr class="odd">
+<td class="dt" data-label="Filed"><span class="nb">31 May</span> 2022</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">16 May</span> 2022</td>
+<td class="n sh" data-label="Offered">$150.0m</td>
+<td class="n sh" data-label="Sold">$73.0m</td>
+<td class="n sh" data-label="Investors">11</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S19">[S19]</a></span></td>
+</tr>
+<tr class="even">
+<td class="dt" data-label="Filed"><span class="nb">12 Nov</span> 2020</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">27 Oct</span> 2020</td>
+<td class="n sh" data-label="Offered">$75.0m</td>
+<td class="n sh" data-label="Sold">$52.9m</td>
+<td class="n sh" data-label="Investors">13</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S20">[S20]</a></span></td>
+</tr>
+<tr class="odd">
+<td class="dt" data-label="Filed"><span class="nb">14 Aug</span> 2019</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">13 Aug</span> 2019</td>
+<td class="n sh" data-label="Offered">$25.0m</td>
+<td class="n sh" data-label="Sold">$22.2m</td>
+<td class="n sh" data-label="Investors">6</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S21">[S21]</a></span></td>
+</tr>
+<tr class="even">
+<td class="dt" data-label="Filed"><span class="nb">31 Dec</span> 2018</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">20 Dec</span> 2018</td>
+<td class="n sh" data-label="Offered">$10.0m</td>
+<td class="n sh" data-label="Sold">$10.0m</td>
+<td class="n sh" data-label="Investors">5</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S22">[S22]</a></span></td>
+</tr>
+<tr class="odd">
+<td class="dt" data-label="Filed"><span class="nb">28 Mar</span> 2017</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">21 Mar</span> 2017</td>
+<td class="n sh" data-label="Offered">$10.5m</td>
+<td class="n sh" data-label="Sold">$10.5m</td>
+<td class="n sh" data-label="Investors">11</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S23">[S23]</a></span></td>
+</tr>
+<tr class="even">
+<td class="dt" data-label="Filed"><span class="nb">31 May</span> 2016</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">19 May</span> 2016</td>
+<td class="n sh" data-label="Offered">$2.6m</td>
+<td class="n sh" data-label="Sold">$2.6m</td>
+<td class="n sh" data-label="Investors">19</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S24">[S24]</a></span></td>
+</tr>
+</tbody>
+</table></div><p class="tblhint ui">Swipe the table sideways for more columns.</p></div>
+<ul>
+<li>The three 2023 and 2024 lines are one offering, updated twice, so
+they are not added together.</li>
+<li><strong>The 2026 notice appears to be the Series F-1.</strong> Its
+first sale date is the day a lender acquired Series F-1 shares<span class="cite"> <a class="cref" href="#src-S25">[S25]</a></span>. It
+is not the March 2026 round. On revenue it says "Decline to Disclose"<span class="cite">
+<a class="cref" href="#src-S7">[S7]</a></span>.</li>
+<li><strong>No notice was found for the Series G or Series H</strong><span class="cite">
+<a class="cref" href="#src-S6">[S6]</a></span>. Some rounds never produce one, so this does not show that the
+money was not raised.</li>
+</ul>
+<p><strong>Funds and lenders that hold it.</strong> Each value is the
+holder's own mark, not a market price. The share classes differ, so the
+prices should not be set against each other.</p>
+<div class="tbl"><table class="stack">
+
+<thead>
+<tr class="header">
+<th>Holder</th>
+<th class="sh">As of</th>
+<th>Position</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Holder">Hercules Capital<span class="cite"> <a class="cref" href="#src-S25">[S25]</a></span></td>
+<td class="dt sh" data-label="As of"><span class="nb">30 Sep</span> 2026</td>
+<td data-label="Position">Senior secured loan, $148.1m principal, due Feb 2029</td>
+<td data-label="Value">$151.7m</td>
+</tr>
+<tr class="even">
+<td data-label="Holder">Hercules Capital<span class="cite"> <a class="cref" href="#src-S25">[S25]</a></span></td>
+<td class="dt sh" data-label="As of"><span class="nb">30 Sep</span> 2026</td>
+<td data-label="Position">28,900 Series F-1 shares</td>
+<td data-label="Value">$2.8m, or $97.75 each</td>
+</tr>
+<tr class="odd">
+<td data-label="Holder">ARK Venture Fund<span class="cite"> <a class="cref" href="#src-S26">[S26]</a></span></td>
+<td class="dt sh" data-label="As of"><span class="nb">31 Jul</span> 2026</td>
+<td data-label="Position">143,760 shares in three lines, one labelled "Tender"</td>
+<td data-label="Value">$22.1m, or $153.68 each</td>
+</tr>
+<tr class="even">
+<td data-label="Holder">Destiny Tech100, through a vehicle<span class="cite"> <a class="cref" href="#src-S27">[S27]</a></span></td>
+<td class="dt sh" data-label="As of"><span class="nb">30 Sep</span> 2026</td>
+<td data-label="Position">Series F-1; cost $16.2m</td>
+<td data-label="Value">$31.9m</td>
+</tr>
+<tr class="odd">
+<td data-label="Holder">Powerlaw Corp., through a vehicle<span class="cite"> <a class="cref" href="#src-S15">[S15]</a></span></td>
+<td class="dt sh" data-label="As of"><span class="nb">30 Sep</span> 2026</td>
+<td data-label="Position">Cost $26.1m, from June 2026</td>
+<td data-label="Value">$25.1m</td>
+</tr>
+<tr class="even">
+<td data-label="Holder">Fundrise Innovation Fund<span class="cite"> <a class="cref" href="#src-S4">[S4]</a></span></td>
+<td class="dt sh" data-label="As of"><span class="nb">30 Nov</span> 2026</td>
+<td data-label="Position">About 33,000 common shares</td>
+<td data-label="Value">$5.1m, or about $155 each</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>One holder's mark over time:</strong> Hercules carried the
+same 28,900 Series F-1 shares at $1.28 million on 31 December 2025 and
+$2.83 million on 30 September 2026, a rise of $1.54 million (arithmetic)<span class="cite">
+<a class="cref" href="#src-S25">[S25]</a></span>.</li>
+<li><strong>Lenders come first.</strong> The Hercules loan grew from
+$116.7 million to $148.1 million in the same nine months<span class="cite"> <a class="cref" href="#src-S25">[S25]</a></span>. It ranks
+ahead of every shareholder.</li>
+</ul>
+<p><strong>US government awards, as amounts committed to the
+company.</strong></p>
+<div class="tbl narrow"><table class="plain">
+<thead>
+<tr class="header">
+<th>Fiscal year</th>
+<th class="n sh">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Fiscal year">2022<span class="cite"> <a class="cref" href="#src-S28">[S28]</a></span></td>
+<td class="n sh" data-label="Amount">$16.9m</td>
+</tr>
+<tr class="even">
+<td data-label="Fiscal year">2023<span class="cite"> <a class="cref" href="#src-S29">[S29]</a></span></td>
+<td class="n sh" data-label="Amount">$6.0m</td>
+</tr>
+<tr class="odd">
+<td data-label="Fiscal year">2024<span class="cite"> <a class="cref" href="#src-S30">[S30]</a></span></td>
+<td class="n sh" data-label="Amount">$13.1m</td>
+</tr>
+<tr class="even">
+<td data-label="Fiscal year">2025<span class="cite"> <a class="cref" href="#src-S31">[S31]</a></span></td>
+<td class="n sh" data-label="Amount">$14.1m</td>
+</tr>
+<tr class="odd">
+<td data-label="Fiscal year">2026<span class="cite"> <a class="cref" href="#src-S32">[S32]</a></span></td>
+<td class="n sh" data-label="Amount">$49.3m</td>
+</tr>
+<tr class="even">
+<td data-label="Fiscal year">All years, 103 transactions<span class="cite"> <a class="cref" href="#src-S10">[S10]</a></span></td>
+<td class="n sh" data-label="Amount">$106.8m</td>
+</tr>
+</tbody>
+</table></div>
+<p>From 2025 to 2026 the amount rose by $35.1 million (arithmetic)<span class="cite">
+<a class="cref" href="#src-S31">[S31]</a><a class="cref" href="#src-S32">[S32]</a></span>.</p>
+<div class="tbl"><table class="plain">
+
+<thead>
+<tr class="header">
+<th>Contract</th>
+<th class="sh">Agency</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Contract">V-BAT service for Coast Guard cutters, June 2024 to Sept 2029<span class="cite">
+<a class="cref" href="#src-S33">[S33]</a></span></td>
+<td class="sh" data-label="Agency">Coast Guard</td>
+<td data-label="Amount">ceiling $229.3m, up from $198.1m when announced<span class="cite"> <a class="cref" href="#src-S34">[S34]</a></span>; nothing
+committed on the umbrella contract itself</td>
+</tr>
+<tr class="even">
+<td data-label="Contract">Order under it for extra sensors, 28 Sep 2026<span class="cite"> <a class="cref" href="#src-S35">[S35]</a></span></td>
+<td class="sh" data-label="Agency">Coast Guard</td>
+<td data-label="Amount">$4.7m</td>
+</tr>
+<tr class="odd">
+<td data-label="Contract">V-BAT aircraft, 3 Sep 2025<span class="cite"> <a class="cref" href="#src-S36">[S36]</a></span></td>
+<td class="sh" data-label="Agency">Navy</td>
+<td data-label="Amount">$11.6m</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The database may miss classified, subcontract and special-agreement
+work.</li>
+<li><strong>Echodyne brings a ceiling, not an order.</strong> In
+September 2026 a Pentagon counter-drone group gave it a contract worth
+up to $250 million. Nine other firms hold similar ones, seven of them
+for $500 million<span class="cite"> <a class="cref" href="#src-S37">[S37]</a></span>.</li>
+<li><strong>The Navy surveillance pool is shared.</strong>
+AeroVironment, a listed rival, says it was picked for the same kind of
+work<span class="cite"> <a class="cref" href="#src-S38">[S38]</a></span>.</li>
+<li><strong>The Air Force contest goes on.</strong> In June 2026 the Air
+Force gave production options for the software that flies its drone
+fighters to three firms: Shield AI, Anduril and Collins. Each got six
+months. The field then drops to two or one, with a single choice in
+summer 2027<span class="cite"> <a class="cref" href="#src-S39">[S39]</a></span>.</li>
+<li><strong>The stopgap budget runs to 19 March 2027.</strong> Its final
+text has no mention of drone fighters or autonomy, in two searches<span class="cite">
+<a class="cref" href="#src-S40">[S40]</a></span>.</li>
+</ul>
+<p><strong>Other records.</strong> A former product manager sued the
+company and a senior director in federal court in Texas in May 2026. The
+suit alleges harassment, and says safety and fraud concerns were not
+properly dealt with<span class="cite"> <a class="cref" href="#src-S41">[S41]</a></span>. These are claims, not findings.</p></div>
+</details><details class="sec" id="what-the-company-says">
+<summary><h3><span class="hn" aria-hidden="true">3.</span><span class="sealed"><span class="srn">3.</span> What the company says</span><span class="ui lab" aria-hidden="true">Company&#x27;s claims</span></h3><span class="ui peek">10 claims, each set against the record</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><ul>
+<li><strong>"$2.5 billion at a $28.8 billion valuation"</strong>
+(release, 5 November 2026)<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span>. No notice or fund mark at the new price
+was found.</li>
+<li><strong>Both companies "expect triple-digit revenue growth this
+fiscal year"</strong> (same release)<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span>. In March it told Fortune to
+expect more than 80% growth in 2026, or at least $540 million<span class="cite"> <a class="cref" href="#src-S42">[S42]</a></span>. No
+record supports or contradicts either.</li>
+<li><strong>More than half of this year's business would be
+foreign</strong> (chief executive, December 2025)<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span>. That would help
+explain the small US total. Recent orders fit it: Poland signed in June<span class="cite">
+<a class="cref" href="#src-S43">[S43]</a></span> and Greece ordered more through a NATO agency in November<span class="cite"> <a class="cref" href="#src-S44">[S44]</a></span>.
+Neither gave a size. On 9 December 2026 it announced an agreement with
+the Dutch economics ministry to share work with Dutch industry, with no
+amount given<span class="cite"> <a class="cref" href="#src-S45">[S45]</a></span>.</li>
+<li><strong>It will bid for Taiwan's navy order</strong> (president,
+October 2026)<span class="cite"> <a class="cref" href="#src-S46">[S46]</a></span>. See section 4.</li>
+<li><strong>The Air Force gave it "a production contract"</strong> for
+drone fighter software (release, 17 June 2026)<span class="cite"> <a class="cref" href="#src-S47">[S47]</a></span>. Air &amp; Space
+Forces Magazine describes it as a production option with a six-month
+first stage<span class="cite"> <a class="cref" href="#src-S39">[S39]</a></span>.</li>
+<li><strong>X-BAT has $400 million behind it: $200 million from the
+government and $200 million of its own</strong> (release, 8 October
+2026)<span class="cite"> <a class="cref" href="#src-S48">[S48]</a></span>. No record of the government half was found among the awards
+read.</li>
+<li><strong>X-BAT will hover on a tether by the end of 2026 and enter
+production in 2029</strong> (through DroneXL)<span class="cite"> <a class="cref" href="#src-S12">[S12]</a></span>.</li>
+<li><strong>The V-BAT has a strong safety record, with only 10 customer
+"operational mishaps" since early 2025</strong> (to Reuters)<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span>.
+Reuters's count covers the company's own fleet, so both can be
+true.</li>
+<li><strong>It can compete for up to $800 million of Navy surveillance
+orders</strong> (release, 20 April 2026)<span class="cite"> <a class="cref" href="#src-S49">[S49]</a></span>. That is a shared pool,
+not an order.</li>
+<li><strong>A new finance chief was named on 10 November 2026</strong>,
+five days after the round was announced<span class="cite"> <a class="cref" href="#src-S50">[S50]</a></span>. A different person held
+the post in March<span class="cite"> <a class="cref" href="#src-S42">[S42]</a></span>. The release gives no reason.</li>
+</ul></div>
+</details><details class="sec" id="what-cannot-be-shown">
+<summary><h3><span class="hn" aria-hidden="true">4.</span><span class="sealed"><span class="srn">4.</span> What cannot be shown</span><span class="ui lab" aria-hidden="true">Open questions</span></h3><span class="ui peek">8 gaps · the share count first</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><ul>
+<li><strong>The share count.</strong> Two sites turn nearly the same
+price into very different totals: $242.94 a share is $30.55 billion on
+one<span class="cite"> <a class="cref" href="#src-S3">[S3]</a></span>, and $239.43 is about $19.8 billion on the other<span class="cite"> <a class="cref" href="#src-S51">[S51]</a></span>. A third
+puts $194.22 a share at $16.05 billion for October<span class="cite"> <a class="cref" href="#src-S52">[S52]</a></span>. They must be
+using different counts. No filing read gives the true one.</li>
+<li><strong>Audited revenue, profit, cash or spending.</strong> Even the
+year is unclear: Fortune says the company changed the reporting period
+behind its 2025 figures<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span>. Sacra dates the $300 million to the year
+ended March 2025<span class="cite"> <a class="cref" href="#src-S53">[S53]</a></span>.</li>
+<li><strong>Whether the Series H money has been received.</strong> One
+research site says the financing goes ahead only if the Echodyne
+purchase does<span class="cite"> <a class="cref" href="#src-S51">[S51]</a></span>. The final close of the March round had a similar
+link to another purchase<span class="cite"> <a class="cref" href="#src-S42">[S42]</a></span>. That one, the simulation company
+Aechelon, was completed on 22 June 2026, according to Sacra<span class="cite"> <a class="cref" href="#src-S53">[S53]</a></span>.</li>
+<li><strong>The terms of Blackstone's $1 billion</strong><span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span>, and of
+its earlier $500 million of preferred equity<span class="cite"> <a class="cref" href="#src-S5">[S5]</a></span>.</li>
+<li><strong>Taiwan's result.</strong> Liberty Times reported a tender
+for 280 drones worth about NT$36 billion<span class="cite"> <a class="cref" href="#src-S54">[S54]</a></span>. Army Recognition put the
+program at about $1.1 billion<span class="cite"> <a class="cref" href="#src-S55">[S55]</a></span>. Bids were due to open on 15
+December 2026. No result was found in two searches.</li>
+<li><strong>The Air Force's first cut of the three software
+firms.</strong> No news of it was found.</li>
+<li><strong>More money needed.</strong> Sacra says the chief executive
+plans to raise over $1 billion more in early 2027 for X-BAT<span class="cite"> <a class="cref" href="#src-S53">[S53]</a></span>.</li>
+<li>The outcome of the whistleblower complaint and the lawsuit. The
+court papers were not read. One report that the company asked for a
+dismissal could not be opened<span class="cite"> <a class="cref" href="#src-S56">[S56]</a></span>.</li>
+</ul></div>
+</details><details class="sec" id="the-next-dated-records">
+<summary><h3><span class="hn" aria-hidden="true">5.</span><span class="sealed"><span class="srn">5.</span> The next dated records</span><span class="ui lab" aria-hidden="true">What to watch</span></h3><span class="ui peek">9 dated records · first: Taiwan navy award, from 15 December 2026</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><div class="tbl"><table class="plain">
+
+<thead>
+<tr class="header">
+<th>Record</th>
+<th>Expected</th>
+<th>What it would show</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Record">Taiwan navy drone award, or a failed tender</td>
+<td data-label="Expected">any day from 15 December 2026<span class="cite"> <a class="cref" href="#src-S54">[S54]</a></span></td>
+<td data-label="What it would show">Whether the largest order in sight goes ahead, and to whom</td>
+</tr>
+<tr class="even">
+<td data-label="Record">Air Force's first cut of the three software firms</td>
+<td data-label="Expected">around now to early 2027<span class="cite"> <a class="cref" href="#src-S39">[S39]</a></span></td>
+<td data-label="What it would show">Whether the company is still in the contest</td>
+</tr>
+<tr class="odd">
+<td data-label="Record">X-BAT tethered hover</td>
+<td data-label="Expected">by the end of 2026<span class="cite"> <a class="cref" href="#src-S12">[S12]</a></span></td>
+<td data-label="What it would show">That the engine and controls work on a crane</td>
+</tr>
+<tr class="even">
+<td data-label="Record">X-BAT free take-off and landing</td>
+<td data-label="Expected">February or March 2027<span class="cite"> <a class="cref" href="#src-S12">[S12]</a></span></td>
+<td data-label="What it would show">Whether the aircraft's main claim is real</td>
+</tr>
+<tr class="odd">
+<td data-label="Record">Hercules Capital's annual report</td>
+<td data-label="Expected">about February 2027 (estimate)</td>
+<td data-label="What it would show">The first lender mark after the November price</td>
+</tr>
+<tr class="even">
+<td data-label="Record">ARK and Destiny holdings at 31 December 2026</td>
+<td data-label="Expected">about late February to March 2027 (estimate)</td>
+<td data-label="What it would show">The first fund marks after the round was announced</td>
+</tr>
+<tr class="odd">
+<td data-label="Record">Echodyne closing</td>
+<td data-label="Expected">early 2027<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span></td>
+<td data-label="What it would show">Whether the Series H money arrives</td>
+</tr>
+<tr class="even">
+<td data-label="Record">End of the stopgap budget</td>
+<td data-label="Expected">19 March 2027<span class="cite"> <a class="cref" href="#src-S40">[S40]</a></span></td>
+<td data-label="What it would show">Whether new US drone programs get money</td>
+</tr>
+<tr class="odd">
+<td data-label="Record">A new Form D</td>
+<td data-label="Expected">no date</td>
+<td data-label="What it would show">What was sold in the Series G or H</td>
+</tr>
+</tbody>
+</table></div></div>
+</details><details class="sec" id="what-a-pm-would-do">
+<summary><h3><span class="hn" aria-hidden="true">6.</span><span class="sealed"><span class="srn">6.</span> What a PM would do</span><span class="ui lab" aria-hidden="true">Portfolio manager&#x27;s view</span></h3><span class="ui peek">Two watch events · five things to ask the company · review 31 March 2027</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>Watch trigger: two events, with a review on 31 March
+2027.</strong></p>
+<ul>
+<li>The Echodyne closing, due in early 2027<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span>. The record to watch is
+a notice or fund filing that shows Series H shares issued at the
+November price.</li>
+<li>X-BAT's first free take-off and landing, due in February or March
+2027<span class="cite"> <a class="cref" href="#src-S12">[S12]</a></span>. The record to watch is confirmation from the Navy, or from a
+report outside the company.</li>
+</ul>
+<p>Why these two: the new money is tied to a purchase that has not
+closed<span class="cite"> <a class="cref" href="#src-S51">[S51]</a></span>, and the newest aircraft has not flown<span class="cite"> <a class="cref" href="#src-S12">[S12]</a></span>.</p>
+<p><strong>Diligence step:</strong> ask the company, or anyone offering
+its shares, for five things:</p>
+<ol type="1">
+<li>the full share count after the Series H and Echodyne;</li>
+<li>the name of the company that issues the shares, and the class on
+offer;</li>
+<li>the terms of the Blackstone money;</li>
+<li>audited accounts, with the dates of the fiscal year;</li>
+<li>the crash log for the V-BAT.</li>
+</ol>
+<p>Without the first, a price per share cannot be turned into a company
+total, or the reverse.</p>
+<p><strong>What would prove this caution wrong (the falsifier):</strong>
+by 30 June 2027, both</p>
+<ul>
+<li>the Echodyne purchase closes, and a notice or fund filing shows
+Series H shares issued at the November price; and</li>
+<li>X-BAT completes a free vertical take-off and landing, confirmed by
+the Navy or by a report from outside the company.</li>
+</ul>
+<p>Together they would mean that the main risks named here had
+cleared.</p></div>
+</details><details class="sec" id="people-founders-leaders-board">
+<summary><h3><span class="hn" aria-hidden="true">7.</span><span class="sealed"><span class="srn">7.</span> People: founders, leaders, board</span><span class="ui lab" aria-hidden="true">Leadership</span></h3><span class="ui peek">3 founders · chief executive since May 2025 · 12 directors</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>Founders.</strong> The first SEC notice, filed in May 2016,
+names three executives: Ryan Tseng, Brandon Tseng and Andrew Reiter<span class="cite">
+<a class="cref" href="#src-S24">[S24]</a></span>. Fortune dates the start to 2015<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span>.</p>
+<div class="tbl"><table class="plain">
+
+<thead>
+<tr class="header">
+<th>Person</th>
+<th>Role, and since when</th>
+<th>What the record shows of earlier work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Person">Ryan Tseng</td>
+<td data-label="Role, and since when">Founder; officer and director on all ten notices since 2016<span class="cite">
+<a class="cref" href="#src-S24">[S24]</a><a class="cref" href="#src-S7">[S7]</a></span>. Chief executive until May 2025<span class="cite"> <a class="cref" href="#src-S57">[S57]</a></span>. Now president and
+strategy chief<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span></td>
+<td data-label="What the record shows of earlier work">Founded WiPower, a wireless charging company that Qualcomm acquired
+(own word)<span class="cite"> <a class="cref" href="#src-S58">[S58]</a></span>. Fortune also reports the sale to Qualcomm<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span></td>
+</tr>
+<tr class="even">
+<td data-label="Person">Brandon Tseng</td>
+<td data-label="Role, and since when">Founder; officer and director on all ten notices<span class="cite"> <a class="cref" href="#src-S24">[S24]</a><a class="cref" href="#src-S7">[S7]</a></span>. Now
+president<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span></td>
+<td data-label="What the record shows of earlier work">Seven years in the Navy, as a SEAL and surface warfare officer (own
+word)<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span>. No earlier company was found</td>
+</tr>
+<tr class="odd">
+<td data-label="Person">Andrew Reiter</td>
+<td data-label="Role, and since when">Founder; on the 2016<span class="cite"> <a class="cref" href="#src-S24">[S24]</a></span> and 2018<span class="cite"> <a class="cref" href="#src-S22">[S22]</a></span> notices as an executive.
+Now works on V-BAT navigation<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span></td>
+<td data-label="What the record shows of earlier work">Worked at Draper Laboratory (own word)<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span>. Left after seven years
+and came back at the start of 2026<span class="cite"> <a class="cref" href="#src-S59">[S59]</a></span></td>
+</tr>
+<tr class="even">
+<td data-label="Person">Gary Steele</td>
+<td data-label="Role, and since when">Chief executive and director since 13 May 2025<span class="cite"> <a class="cref" href="#src-S57">[S57]</a></span></td>
+<td data-label="What the record shows of earlier work">Led Splunk, and was its sole director when Cisco's purchase, worth
+about $28 billion, closed in March 2024<span class="cite"> <a class="cref" href="#src-S60">[S60]</a></span>. Founded and ran
+Proofpoint (company's word)<span class="cite"> <a class="cref" href="#src-S57">[S57]</a></span></td>
+</tr>
+<tr class="odd">
+<td data-label="Person">Matt Ofilos</td>
+<td data-label="Role, and since when">Finance chief, named 10 November 2026<span class="cite"> <a class="cref" href="#src-S50">[S50]</a></span></td>
+<td data-label="What the record shows of earlier work">Finance chief of Parsons, a listed contractor. Resigned on 23
+October 2026, effective 6 November<span class="cite"> <a class="cref" href="#src-S61">[S61]</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Other leaders</strong> (company's page, read 17 December
+2026)<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span>: Nathan Michael, technology; Frank Dimina, revenue; Michael
+Yang, legal; Armor Harris, aircraft, earlier at SpaceX; Christian
+Gutierrez, Hivemind software; Ignacio Sanz-Pastor, who co-founded
+Aechelon and ran it until the purchase; and Bob Harward, international
+business, a retired vice admiral who earlier led a Lockheed Martin
+unit.</p>
+<p><strong>What they promised, and what happened.</strong></p>
+<div class="tbl"><table class="stack">
+
+<thead>
+<tr class="header">
+<th>Who</th>
+<th class="sh">When</th>
+<th>Promise</th>
+<th>Record so far</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Who">Company</td>
+<td class="sh" data-label="When">Oct 2025</td>
+<td data-label="Promise">X-BAT's first vertical flights in fall 2026<span class="cite"> <a class="cref" href="#src-S62">[S62]</a></span></td>
+<td data-label="Record so far">Slipped: free flight now February or March 2027<span class="cite"> <a class="cref" href="#src-S12">[S12]</a></span></td>
+</tr>
+<tr class="even">
+<td data-label="Who">Brandon Tseng</td>
+<td class="sh" data-label="When">Dec 2026</td>
+<td data-label="Promise">Tethered flights "by the end of the year"<span class="cite"> <a class="cref" href="#src-S63">[S63]</a></span></td>
+<td data-label="Record so far">Open; no report of a hover was found</td>
+</tr>
+<tr class="odd">
+<td data-label="Who">Mr Steele</td>
+<td class="sh" data-label="When">Dec 2025</td>
+<td data-label="Promise">Revenue up 70% to 100% each year, to $1 billion for 2028<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span></td>
+<td data-label="Record so far">Open; no audited figure exists in public</td>
+</tr>
+<tr class="even">
+<td data-label="Who">Brandon Tseng and the finance chief then</td>
+<td class="sh" data-label="When">Mar 2026</td>
+<td data-label="Promise">More than 80% revenue growth in 2026<span class="cite"> <a class="cref" href="#src-S42">[S42]</a></span></td>
+<td data-label="Record so far">Open</td>
+</tr>
+<tr class="odd">
+<td data-label="Who">Company</td>
+<td class="sh" data-label="When">Nov 2026</td>
+<td data-label="Promise">Echodyne to close in early 2027<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span></td>
+<td data-label="Record so far">Open</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Changes, dated.</strong></p>
+<ul>
+<li><strong>March 2017:</strong> Brian Losey is on the notice as an
+executive<span class="cite"> <a class="cref" href="#src-S23">[S23]</a></span>, and is gone by December 2018<span class="cite"> <a class="cref" href="#src-S22">[S22]</a></span>.</li>
+<li><strong>13 May 2025:</strong> Mr Steele took over from Ryan Tseng as
+chief executive<span class="cite"> <a class="cref" href="#src-S57">[S57]</a></span>.</li>
+<li><strong>10 November 2026:</strong> Mr Ofilos replaced Kingsley
+Afemikhe, who was finance chief in March<span class="cite"> <a class="cref" href="#src-S42">[S42]</a><a class="cref" href="#src-S50">[S50]</a></span>.</li>
+</ul>
+<p><strong>The board.</strong> The notice of 1 May 2026 names twelve
+directors<span class="cite"> <a class="cref" href="#src-S7">[S7]</a></span>.</p>
+<div class="tbl"><table class="plain">
+
+<thead>
+<tr class="header">
+<th>Director</th>
+<th>First on a notice</th>
+<th>Came with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Director">Ryan Tseng, Brandon Tseng</td>
+<td data-label="First on a notice">May 2016<span class="cite"> <a class="cref" href="#src-S24">[S24]</a></span></td>
+<td data-label="Came with">Founders</td>
+</tr>
+<tr class="even">
+<td data-label="Director">Mr Levine</td>
+<td data-label="First on a notice">March 2017<span class="cite"> <a class="cref" href="#src-S23">[S23]</a></span></td>
+<td data-label="Came with">The Series A; general partner at Andreessen Horowitz, which led it<span class="cite">
+<a class="cref" href="#src-S64">[S64]</a></span></td>
+</tr>
+<tr class="odd">
+<td data-label="Director">Daniel Gwak</td>
+<td data-label="First on a notice">November 2020<span class="cite"> <a class="cref" href="#src-S20">[S20]</a></span></td>
+<td data-label="Came with">Not announced in what was read</td>
+</tr>
+<tr class="even">
+<td data-label="Director">Doug Philippone</td>
+<td data-label="First on a notice">May 2022<span class="cite"> <a class="cref" href="#src-S19">[S19]</a></span></td>
+<td data-label="Came with">Not announced in what was read</td>
+</tr>
+<tr class="odd">
+<td data-label="Director">Andrew Berlin</td>
+<td data-label="First on a notice">September 2023<span class="cite"> <a class="cref" href="#src-S18">[S18]</a></span></td>
+<td data-label="Came with">Not announced in what was read</td>
+</tr>
+<tr class="even">
+<td data-label="Director">Shivon Zilis</td>
+<td data-label="First on a notice">September 2023<span class="cite"> <a class="cref" href="#src-S18">[S18]</a></span></td>
+<td data-label="Came with">Announced by the company; at Neuralink then, and an early investor
+in the company<span class="cite"> <a class="cref" href="#src-S65">[S65]</a></span></td>
+</tr>
+<tr class="odd">
+<td data-label="Director">Gaetano Crupi, Stephen Marcus</td>
+<td data-label="First on a notice">October 2023<span class="cite"> <a class="cref" href="#src-S17">[S17]</a></span></td>
+<td data-label="Came with">Not announced in what was read</td>
+</tr>
+<tr class="even">
+<td data-label="Director">Gary Steele</td>
+<td data-label="First on a notice">May 2026<span class="cite"> <a class="cref" href="#src-S7">[S7]</a></span></td>
+<td data-label="Came with">Chief executive</td>
+</tr>
+<tr class="odd">
+<td data-label="Director">Keith Dunleavy</td>
+<td data-label="First on a notice">May 2026<span class="cite"> <a class="cref" href="#src-S7">[S7]</a></span></td>
+<td data-label="Came with">Not announced in what was read</td>
+</tr>
+<tr class="even">
+<td data-label="Director">Greg Smith</td>
+<td data-label="First on a notice">May 2026<span class="cite"> <a class="cref" href="#src-S7">[S7]</a></span></td>
+<td data-label="Came with">Former finance chief of Boeing. Now chairman of American Airlines,
+whose 2026 proxy statement lists this seat<span class="cite"> <a class="cref" href="#src-S66">[S66]</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Announced since, not yet on a notice:</strong> David
+Mussafer, chairman of Advent, to join the board, with Todd Combs of
+JPMorganChase as an observer (March 2026)<span class="cite"> <a class="cref" href="#src-S5">[S5]</a></span>.</li>
+<li><strong>Left:</strong> Satya Patel (on the notices from 2017 to
+2022)<span class="cite"> <a class="cref" href="#src-S23">[S23]</a><a class="cref" href="#src-S19">[S19]</a></span>. Bob Harward (2018 to 2022), now an executive<span class="cite">
+<a class="cref" href="#src-S22">[S22]</a><a class="cref" href="#src-S19">[S19]</a><a class="cref" href="#src-S13">[S13]</a></span>. Thomas Tull, on the September 2023 notice<span class="cite"> <a class="cref" href="#src-S18">[S18]</a></span> and
+gone by October<span class="cite"> <a class="cref" href="#src-S17">[S17]</a></span>; a fund he led helped lead that round<span class="cite"> <a class="cref" href="#src-S67">[S67]</a></span>.</li>
+</ul>
+<p><strong>What cannot be shown:</strong> who holds voting control, the
+rights attached to each share class, any plan for succession, and
+whether Mr Mussafer has taken the seat.</p></div>
+</details><details class="sec" id="market-as-others-size-it">
+<summary><h3><span class="hn" aria-hidden="true">8.</span><span class="sealed"><span class="srn">8.</span> Market, as others size it</span><span class="ui lab" aria-hidden="true">Market size</span></h3><span class="ui peek">World military drones: $18.23 billion to $34.85 billion · none of the three covers software that flies other makers’ aircraft</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>Primary record: what the US government asked for and what
+Congress has done (fiscal 2027).</strong> None of it is final.</p>
+<div class="tbl"><table class="plain">
+
+<thead>
+<tr class="header">
+<th>Budget line</th>
+<th class="n sh">Requested</th>
+<th class="n sh">House committee, June 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Budget line">Air Force drone fighters, purchase<span class="cite"> <a class="cref" href="#src-S68">[S68]</a></span></td>
+<td class="n sh" data-label="Requested">$996.5 million</td>
+<td class="n sh" data-label="House committee, June 2026">$976.6 million</td>
+</tr>
+<tr class="even">
+<td data-label="Budget line">Air Force drone fighters, advance purchase<span class="cite"> <a class="cref" href="#src-S68">[S68]</a></span></td>
+<td class="n sh" data-label="Requested">$150.5 million</td>
+<td class="n sh" data-label="House committee, June 2026">$150.5 million</td>
+</tr>
+</tbody>
+</table></div>
+<p>The wider drone effort is far larger on paper. The Pentagon asked for
+$54.6 billion for its autonomous warfare group, against $225.9 million
+in fiscal 2026. All but $1 billion of that rests on a separate bill that
+had not been written (Breaking Defense, April 2026)<span class="cite"> <a class="cref" href="#src-S69">[S69]</a></span>. The budget
+book itself was not read.</p>
+<p><strong>Outside estimates of the world military drone
+market.</strong> All three come from the publishers' free pages.</p>
+<div class="tbl"><table class="stack">
+
+<thead>
+<tr class="header">
+<th>Publisher</th>
+<th>Page dated</th>
+<th class="n sh">2026 size</th>
+<th class="n sh">Growth a year</th>
+<th class="n sh">Runs to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Publisher">Coherent Market Insights<span class="cite"> <a class="cref" href="#src-S70">[S70]</a></span></td>
+<td data-label="Page dated">not dated; read 17 Dec 2026</td>
+<td class="n sh" data-label="2026 size">$27.20 billion</td>
+<td class="n sh" data-label="Growth a year">11.5%</td>
+<td class="n sh" data-label="Runs to">2033</td>
+</tr>
+<tr class="even">
+<td data-label="Publisher">MarketsandMarkets<span class="cite"> <a class="cref" href="#src-S71">[S71]</a></span></td>
+<td class="dt" data-label="Page dated"><span class="nb">17 Jul</span> 2026</td>
+<td class="n sh" data-label="2026 size">$34.85 billion</td>
+<td class="n sh" data-label="Growth a year">25.7%</td>
+<td class="n sh" data-label="Runs to">2031</td>
+</tr>
+<tr class="odd">
+<td data-label="Publisher">Precedence Research<span class="cite"> <a class="cref" href="#src-S72">[S72]</a></span></td>
+<td data-label="Page dated">not dated; read 17 Dec 2026</td>
+<td class="n sh" data-label="2026 size">$18.23 billion</td>
+<td class="n sh" data-label="Growth a year">7.85%</td>
+<td class="n sh" data-label="Runs to">2035</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The spread:</strong> for the same year, 2026, the estimates
+run from $18.23 billion to $34.85 billion, and the growth rates from
+7.85% to 25.7% a year. The MarketsandMarkets release also contradicts
+itself: its headline gives $22.81 billion by 2030 at 7.6%. None of the
+three sizes the market for software that flies other makers'
+aircraft.</p>
+<p><strong>The company's own market claim:</strong> none was found with
+a figure.</p></div>
+</details><details class="sec" id="rivals-side-by-side">
+<summary><h3><span class="hn" aria-hidden="true">9.</span><span class="sealed"><span class="srn">9.</span> Rivals, side by side</span><span class="ui lab" aria-hidden="true">Competitive landscape</span></h3><span class="ui peek">5 companies · US awards 2026: $49.3m, against Anduril’s $995.5m</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>Who names the company in their filings.</strong></p>
+<ul>
+<li><strong>AeroVironment</strong>, annual report filed 29 June 2026:
+lists it among its principal competitors in drones<span class="cite"> <a class="cref" href="#src-S73">[S73]</a></span>.</li>
+<li><strong>Kratos</strong>, annual report filed 23 February 2026: lists
+it among "newer defense technology companies" it competes with<span class="cite">
+<a class="cref" href="#src-S74">[S74]</a></span>.</li>
+</ul>
+<p><strong>The table.</strong> Federal awards are by fiscal year, as
+amounts committed to the named recipient.</p>
+<div class="tbl"><table class="stack">
+
+<thead>
+<tr class="header">
+<th>Company</th>
+<th>Kind</th>
+<th>Latest value, dated</th>
+<th>Federal awards by year</th>
+<th>One dated milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Company">AeroVironment</td>
+<td data-label="Kind">Listed; files accounts</td>
+<td data-label="Latest value, dated">$6.58 billion market value, 17 Dec 2026<span class="cite"> <a class="cref" href="#src-S75">[S75]</a></span></td>
+<td data-label="Federal awards by year">2025: $498.6m<span class="cite"> <a class="cref" href="#src-S76">[S76]</a></span>. 2026: $763.6m<span class="cite"> <a class="cref" href="#src-S77">[S77]</a></span></td>
+<td data-label="One dated milestone">31 Mar 2026: says the Navy picked it for drone surveillance services<span class="cite">
+<a class="cref" href="#src-S38">[S38]</a></span></td>
+</tr>
+<tr class="even">
+<td data-label="Company">Anduril</td>
+<td data-label="Kind">Private; files nothing with the SEC</td>
+<td data-label="Latest value, dated">About $90 billion, employee sale, 14 Oct 2026<span class="cite"> <a class="cref" href="#src-S78">[S78]</a></span></td>
+<td data-label="Federal awards by year">2025: $442.2m<span class="cite"> <a class="cref" href="#src-S79">[S79]</a></span>. 2026: $995.5m<span class="cite"> <a class="cref" href="#src-S80">[S80]</a></span></td>
+<td data-label="One dated milestone">27 Jul 2026: first Ohio-built drone fighter finished<span class="cite"> <a class="cref" href="#src-S81">[S81]</a></span></td>
+</tr>
+<tr class="odd">
+<td data-label="Company">General Atomics (aeronautical unit)</td>
+<td data-label="Kind">Private</td>
+<td data-label="Latest value, dated">None found</td>
+<td data-label="Federal awards by year">2025: $1,644.8m<span class="cite"> <a class="cref" href="#src-S82">[S82]</a></span>. 2026: $2,347.2m<span class="cite"> <a class="cref" href="#src-S83">[S83]</a></span></td>
+<td data-label="One dated milestone">Reported Dec 2026: its drone fighter fired a live missile for the
+first time<span class="cite"> <a class="cref" href="#src-S84">[S84]</a></span></td>
+</tr>
+<tr class="even">
+<td data-label="Company">Kratos</td>
+<td data-label="Kind">Listed; files accounts</td>
+<td data-label="Latest value, dated">$6.07 billion market value, 17 Dec 2026<span class="cite"> <a class="cref" href="#src-S85">[S85]</a></span></td>
+<td data-label="Federal awards by year">Not shown (see note)<span class="cite"> <a class="cref" href="#src-S86">[S86]</a></span></td>
+<td data-label="One dated milestone">23 Feb 2026: annual report cites a Marine Corps drone contract<span class="cite">
+<a class="cref" href="#src-S74">[S74]</a></span></td>
+</tr>
+<tr class="odd">
+<td data-label="Company">Shield AI</td>
+<td data-label="Kind">Private; files notices only</td>
+<td data-label="Latest value, dated">$28.8 billion, company's word, 5 Nov 2026<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span></td>
+<td data-label="Federal awards by year">2025: $14.1m<span class="cite"> <a class="cref" href="#src-S31">[S31]</a></span>. 2026: $49.3m<span class="cite"> <a class="cref" href="#src-S32">[S32]</a></span></td>
+<td data-label="One dated milestone">5 Nov 2026: agreed to acquire Echodyne<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes on the rows:</p>
+<ul>
+<li>The values are of different kinds. A listed market value moves
+daily; an employee sale and a priced round do not.</li>
+<li><strong>Kratos's</strong> parent record shows $0, because its awards
+sit under its operating units. Those were not added up.</li>
+<li><strong>Shield AI's</strong> record misses work done as a
+subcontractor or under special agreements.</li>
+</ul></div>
+</details><details class="sec srcsec" id="sources">
+<summary><h3><span class="hn" aria-hidden="true">10.</span><span class="sealed"><span class="srn">10.</span> Sources</span><span class="ui lab" aria-hidden="true">Sources</span></h3><span class="ui peek">89 sources, each with the date it was read</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><ol class="sources"><li id="src-S1"><span class="sn">S1</span> <a class="surl" href="https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/" title="https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/" target="_blank" rel="noopener">https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:16:07Z</span><span class="spipe"> | </span><span class="sinfo">sha256 fdebb21b</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S2"><span class="sn">S2</span> <a class="surl" href="https://www.washingtontechnology.com/companies/2026/11/shield-ai-acquires-radar-maker-echodyne-53-billion-deal/417086/" title="https://www.washingtontechnology.com/companies/2026/11/shield-ai-acquires-radar-maker-echodyne-53-billion-deal/417086/" target="_blank" rel="noopener">https://www.washingtontechnology.com/companies/2026/11/shield-ai-acquires-radar-maker-echodyne-53-billion-deal/417086/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:16:10Z</span><span class="spipe"> | </span><span class="sinfo">sha256 eaf308a6</span></span><span class="spipe"> | </span><span class="skind">press (Washington Technology, Nov 2026)</span></li><li id="src-S3"><span class="sn">S3</span> <a class="surl" href="https://stockanalysis.com/private/shield-ai/" title="https://stockanalysis.com/private/shield-ai/" target="_blank" rel="noopener">https://stockanalysis.com/private/shield-ai/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:23:01Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ff0b13d6</span></span><span class="spipe"> | </span><span class="skind">press (data site, showing a resale marketplace&#x27;s price, 16 Dec 2026)</span></li><li id="src-S4"><span class="sn">S4</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1867090/000121390026129744/ea0315502-01_424b3.htm" title="https://www.sec.gov/Archives/edgar/data/1867090/000121390026129744/ea0315502-01_424b3.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1867090/000121390026129744/ea0315502-01_424b3.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:52:00Z</span><span class="spipe"> | </span><span class="sinfo">sha256 80586446</span></span><span class="spipe"> | </span><span class="skind">fund filing</span></li><li id="src-S5"><span class="sn">S5</span> <a class="surl" href="https://shield.ai/shield-ai-to-acquire-software-simulation-company-aechelon-and-raise-2b-at-12-7b-valuation/" title="https://shield.ai/shield-ai-to-acquire-software-simulation-company-aechelon-and-raise-2b-at-12-7b-valuation/" target="_blank" rel="noopener">https://shield.ai/shield-ai-to-acquire-software-simulation-company-aechelon-and-raise-2b-at-12-7b-valuation/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:17:30Z</span><span class="spipe"> | </span><span class="sinfo">sha256 c9c42f1e</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S6"><span class="sn">S6</span> <a class="surl" href="https://data.sec.gov/submissions/CIK0001675769.json" title="https://data.sec.gov/submissions/CIK0001675769.json" target="_blank" rel="noopener">https://data.sec.gov/submissions/CIK0001675769.json</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:14:26Z</span><span class="spipe"> | </span><span class="sinfo">sha256 c34b9023</span></span><span class="spipe"> | </span><span class="skind">SEC filing (submissions record)</span></li><li id="src-S7"><span class="sn">S7</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1675769/000167576926000001/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1675769/000167576926000001/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1675769/000167576926000001/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:15:15Z</span><span class="spipe"> | </span><span class="sinfo">sha256 33238153</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S8"><span class="sn">S8</span> <a class="surl" href="https://www.law.cornell.edu/cfr/text/17/230.503" title="https://www.law.cornell.edu/cfr/text/17/230.503" target="_blank" rel="noopener">https://www.law.cornell.edu/cfr/text/17/230.503</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:03:43Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ec422c75</span></span><span class="spipe"> | </span><span class="skind">government record (SEC Rule 503, as published by Cornell)</span></li><li id="src-S9"><span class="sn">S9</span> <a class="surl" href="https://fortune.com/2025/12/21/shield-ai-ukraine-defense-tech-gary-steele/" title="https://fortune.com/2025/12/21/shield-ai-ukraine-defense-tech-gary-steele/" target="_blank" rel="noopener">https://fortune.com/2025/12/21/shield-ai-ukraine-defense-tech-gary-steele/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:19:09Z</span><span class="spipe"> | </span><span class="sinfo">sha256 e6c7f95c</span></span><span class="spipe"> | </span><span class="skind">press (Fortune, 21 Dec 2025, updated 26 Mar 2026)</span></li><li id="src-S10"><span class="sn">S10</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=all" title="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=all" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=all</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:17:07Z</span><span class="spipe"> | </span><span class="sinfo">sha256 53d0f8c9</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S11"><span class="sn">S11</span> <a class="surl" href="https://www.timeslive.co.za/news/world/2026-06-07-drone-crashes-and-severed-fingers-at-a-13-billion-silicon-valley-military-startup/" title="https://www.timeslive.co.za/news/world/2026-06-07-drone-crashes-and-severed-fingers-at-a-13-billion-silicon-valley-military-startup/" target="_blank" rel="noopener">https://www.timeslive.co.za/news/world/2026-06-07-drone-crashes-and-severed-fingers-at-a-13-billion-silicon-valley-military-startup/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:16:27Z</span><span class="spipe"> | </span><span class="sinfo">sha256 1c5866f5</span></span><span class="spipe"> | </span><span class="skind">press (Reuters, as carried by TimesLIVE, 7 Jun 2026)</span></li><li id="src-S12"><span class="sn">S12</span> <a class="surl" href="https://dronexl.co/2026/12/08/shield-ai-x-bat-engine-kansas-first-flight-2027/" title="https://dronexl.co/2026/12/08/shield-ai-x-bat-engine-kansas-first-flight-2027/" target="_blank" rel="noopener">https://dronexl.co/2026/12/08/shield-ai-x-bat-engine-kansas-first-flight-2027/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:16:18Z</span><span class="spipe"> | </span><span class="sinfo">sha256 67b9910b</span></span><span class="spipe"> | </span><span class="skind">press (DroneXL, 8 Dec 2026), quoting the company&#x27;s word</span></li><li id="src-S13"><span class="sn">S13</span> <a class="surl" href="https://shield.ai/company-leadership/" title="https://shield.ai/company-leadership/" target="_blank" rel="noopener">https://shield.ai/company-leadership/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:40:32Z</span><span class="spipe"> | </span><span class="sinfo">sha256 942bec63</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S14"><span class="sn">S14</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/cik-lookup-data.txt" title="https://www.sec.gov/Archives/edgar/cik-lookup-data.txt" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/cik-lookup-data.txt</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:50:27Z</span><span class="spipe"> | </span><span class="sinfo">sha256 24258efa</span></span><span class="spipe"> | </span><span class="skind">government record (SEC filer name list)</span></li><li id="src-S15"><span class="sn">S15</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/2052053/000199937126026785/pwrl-ncsr_093026.htm" title="https://www.sec.gov/Archives/edgar/data/2052053/000199937126026785/pwrl-ncsr_093026.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/2052053/000199937126026785/pwrl-ncsr_093026.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:15:35Z</span><span class="spipe"> | </span><span class="sinfo">sha256 2f002cf0</span></span><span class="spipe"> | </span><span class="skind">fund filing</span></li><li id="src-S16"><span class="sn">S16</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1675769/000167576924000001/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1675769/000167576924000001/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1675769/000167576924000001/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:41:16Z</span><span class="spipe"> | </span><span class="sinfo">sha256 5571b2f2</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S17"><span class="sn">S17</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1675769/000167576923000002/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1675769/000167576923000002/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1675769/000167576923000002/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:41:26Z</span><span class="spipe"> | </span><span class="sinfo">sha256 7fd6c2f6</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S18"><span class="sn">S18</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1675769/000167576923000001/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1675769/000167576923000001/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1675769/000167576923000001/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:41:36Z</span><span class="spipe"> | </span><span class="sinfo">sha256 e488b90b</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S19"><span class="sn">S19</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1675769/000167576922000001/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1675769/000167576922000001/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1675769/000167576922000001/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:41:46Z</span><span class="spipe"> | </span><span class="sinfo">sha256 d08f3bf8</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S20"><span class="sn">S20</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1675769/000167576920000002/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1675769/000167576920000002/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1675769/000167576920000002/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:41:56Z</span><span class="spipe"> | </span><span class="sinfo">sha256 692282ce</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S21"><span class="sn">S21</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1675769/000167576919000001/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1675769/000167576919000001/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1675769/000167576919000001/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:42:06Z</span><span class="spipe"> | </span><span class="sinfo">sha256 7ca92675</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S22"><span class="sn">S22</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1675769/000167576918000002/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1675769/000167576918000002/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1675769/000167576918000002/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:42:16Z</span><span class="spipe"> | </span><span class="sinfo">sha256 a665b35c</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S23"><span class="sn">S23</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1675769/000167576917000002/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1675769/000167576917000002/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1675769/000167576917000002/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:42:26Z</span><span class="spipe"> | </span><span class="sinfo">sha256 78d92010</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S24"><span class="sn">S24</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1675769/000167576916000001/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1675769/000167576916000001/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1675769/000167576916000001/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:42:37Z</span><span class="spipe"> | </span><span class="sinfo">sha256 cc3835d7</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S25"><span class="sn">S25</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1280784/000128078426000054/htgc-20260930.htm" title="https://www.sec.gov/Archives/edgar/data/1280784/000128078426000054/htgc-20260930.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1280784/000128078426000054/htgc-20260930.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:15:26Z</span><span class="spipe"> | </span><span class="sinfo">sha256 a465f0b4</span></span><span class="spipe"> | </span><span class="skind">fund filing</span></li><li id="src-S26"><span class="sn">S26</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1905088/000094040026036464/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1905088/000094040026036464/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1905088/000094040026036464/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:00:04Z</span><span class="spipe"> | </span><span class="sinfo">sha256 454b138d</span></span><span class="spipe"> | </span><span class="skind">fund filing</span></li><li id="src-S27"><span class="sn">S27</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1843974/000089418926030445/destiny4.htm" title="https://www.sec.gov/Archives/edgar/data/1843974/000089418926030445/destiny4.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1843974/000089418926030445/destiny4.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:15:45Z</span><span class="spipe"> | </span><span class="sinfo">sha256 884971ef</span></span><span class="spipe"> | </span><span class="skind">fund filing</span></li><li id="src-S28"><span class="sn">S28</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2022" title="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2022" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2022</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:39:56Z</span><span class="spipe"> | </span><span class="sinfo">sha256 fa8a6c81</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S29"><span class="sn">S29</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2023" title="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2023" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2023</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:39:59Z</span><span class="spipe"> | </span><span class="sinfo">sha256 7c2c633a</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S30"><span class="sn">S30</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2024" title="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2024" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2024</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:40:04Z</span><span class="spipe"> | </span><span class="sinfo">sha256 6460ad84</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S31"><span class="sn">S31</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2025" title="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2025" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2025</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:17:29Z</span><span class="spipe"> | </span><span class="sinfo">sha256 27319bcb</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S32"><span class="sn">S32</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2026" title="https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2026" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2026</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:17:21Z</span><span class="spipe"> | </span><span class="sinfo">sha256 6350f133</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S33"><span class="sn">S33</span> <a class="surl" href="https://api.usaspending.gov/api/v2/awards/CONT_IDV_70Z02324D93130001_7008/" title="https://api.usaspending.gov/api/v2/awards/CONT_IDV_70Z02324D93130001_7008/" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/awards/CONT_IDV_70Z02324D93130001_7008/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:16:04Z</span><span class="spipe"> | </span><span class="sinfo">sha256 6a9827ca</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S34"><span class="sn">S34</span> <a class="surl" href="https://www.dcms.uscg.mil/Our-Organization/Assistant-Commandant-for-Acquisitions-CG-9/Newsroom/Latest-Acquisition-News/Article/3820338/coast-guard-awards-contract-to-procure-cutter-based-unmanned-aircraft-system-ca/" title="https://www.dcms.uscg.mil/Our-Organization/Assistant-Commandant-for-Acquisitions-CG-9/Newsroom/Latest-Acquisition-News/Article/3820338/coast-guard-awards-contract-to-procure-cutter-based-unmanned-aircraft-system-ca/" target="_blank" rel="noopener">https://www.dcms.uscg.mil/Our-Organization/Assistant-Commandant-for-Acquisitions-CG-9/Newsroom/Latest-Acquisition-News/Article/3820338/coast-guard-awards-contract-to-procure-cutter-based-unmanned-aircraft-system-ca/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:22:04Z</span><span class="spipe"> | </span><span class="sinfo">sha256 47767437</span></span><span class="spipe"> | </span><span class="skind">government record (US Coast Guard, 2024)</span></li><li id="src-S35"><span class="sn">S35</span> <a class="surl" href="https://api.usaspending.gov/api/v2/awards/CONT_AWD_70Z02326F93130011_7008_70Z02324D93130001_7008/" title="https://api.usaspending.gov/api/v2/awards/CONT_AWD_70Z02326F93130011_7008_70Z02324D93130001_7008/" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/awards/CONT_AWD_70Z02326F93130011_7008_70Z02324D93130001_7008/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:18:58Z</span><span class="spipe"> | </span><span class="sinfo">sha256 56fd3f12</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S36"><span class="sn">S36</span> <a class="surl" href="https://api.usaspending.gov/api/v2/awards/CONT_AWD_N0001925F0971_9700_FA865621DA045_9700/" title="https://api.usaspending.gov/api/v2/awards/CONT_AWD_N0001925F0971_9700_FA865621DA045_9700/" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/awards/CONT_AWD_N0001925F0971_9700_FA865621DA045_9700/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:15:55Z</span><span class="spipe"> | </span><span class="sinfo">sha256 4007de1f</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S37"><span class="sn">S37</span> <a class="surl" href="https://www.army.mil/article/295771/jiatf_401_advances_domestic_shield_with_counter_uas_contract_awards" title="https://www.army.mil/article/295771/jiatf_401_advances_domestic_shield_with_counter_uas_contract_awards" target="_blank" rel="noopener">https://www.army.mil/article/295771/jiatf_401_advances_domestic_shield_with_counter_uas_contract_awards</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:22:08Z</span><span class="spipe"> | </span><span class="sinfo">sha256 59bfe0ed</span></span><span class="spipe"> | </span><span class="skind">government record (US Army, Sep 2026)</span></li><li id="src-S38"><span class="sn">S38</span> <a class="surl" href="https://www.avinc.com/2026/03/31/av-selected-to-deliver-intelligence-surveillance-and-reconnaissance-services-to-u-s-navy-with-jump-20-x-advanced-payload-integrations/" title="https://www.avinc.com/2026/03/31/av-selected-to-deliver-intelligence-surveillance-and-reconnaissance-services-to-u-s-navy-with-jump-20-x-advanced-payload-integrations/" target="_blank" rel="noopener">https://www.avinc.com/2026/03/31/av-selected-to-deliver-intelligence-surveillance-and-reconnaissance-services-to-u-s-navy-with-jump-20-x-advanced-payload-integrations/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:22:56Z</span><span class="spipe"> | </span><span class="sinfo">sha256 84296feb</span></span><span class="spipe"> | </span><span class="skind">a rival&#x27;s release (31 Mar 2026)</span></li><li id="src-S39"><span class="sn">S39</span> <a class="surl" href="https://www.airandspaceforces.com/air-force-general-atomics-anduril-cca-production-contracts/" title="https://www.airandspaceforces.com/air-force-general-atomics-anduril-cca-production-contracts/" target="_blank" rel="noopener">https://www.airandspaceforces.com/air-force-general-atomics-anduril-cca-production-contracts/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:22:31Z</span><span class="spipe"> | </span><span class="sinfo">sha256 1bc897b9</span></span><span class="spipe"> | </span><span class="skind">press (Air &amp; Space Forces Magazine, 17 Jun 2026)</span></li><li id="src-S40"><span class="sn">S40</span> <a class="surl" href="https://www.congress.gov/119/bills/hr1520/BILLS-119hr1520enr.htm" title="https://www.congress.gov/119/bills/hr1520/BILLS-119hr1520enr.htm" target="_blank" rel="noopener">https://www.congress.gov/119/bills/hr1520/BILLS-119hr1520enr.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:04:14Z</span><span class="spipe"> | </span><span class="sinfo">sha256 6ac91e14</span></span><span class="spipe"> | </span><span class="skind">government record (final text as passed by both houses)</span></li><li id="src-S41"><span class="sn">S41</span> <a class="surl" href="https://www.claimsjournal.com/news/national/2026/06/01/337889.htm" title="https://www.claimsjournal.com/news/national/2026/06/01/337889.htm" target="_blank" rel="noopener">https://www.claimsjournal.com/news/national/2026/06/01/337889.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:44:18Z</span><span class="spipe"> | </span><span class="sinfo">sha256 b3015a80</span></span><span class="spipe"> | </span><span class="skind">press (Claims Journal, 1 Jun 2026)</span></li><li id="src-S42"><span class="sn">S42</span> <a class="surl" href="https://fortune.com/2026/03/26/shield-ai-revenue-series-g-funding-12-billion-valuation/" title="https://fortune.com/2026/03/26/shield-ai-revenue-series-g-funding-12-billion-valuation/" target="_blank" rel="noopener">https://fortune.com/2026/03/26/shield-ai-revenue-series-g-funding-12-billion-valuation/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:21:57Z</span><span class="spipe"> | </span><span class="sinfo">sha256 95b2e785</span></span><span class="spipe"> | </span><span class="skind">press (Fortune, 26 Mar 2026), relaying the company&#x27;s word</span></li><li id="src-S43"><span class="sn">S43</span> <a class="surl" href="https://www.naval-technology.com/news/shield-ai-poland-vbat/" title="https://www.naval-technology.com/news/shield-ai-poland-vbat/" target="_blank" rel="noopener">https://www.naval-technology.com/news/shield-ai-poland-vbat/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:22:52Z</span><span class="spipe"> | </span><span class="sinfo">sha256 a6771f50</span></span><span class="spipe"> | </span><span class="skind">press (Naval Technology, 24 Jun 2026)</span></li><li id="src-S44"><span class="sn">S44</span> <a class="surl" href="https://thedefensepost.com/2026/11/16/greece-shield-ai-vbat-drones/" title="https://thedefensepost.com/2026/11/16/greece-shield-ai-vbat-drones/" target="_blank" rel="noopener">https://thedefensepost.com/2026/11/16/greece-shield-ai-vbat-drones/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:22:45Z</span><span class="spipe"> | </span><span class="sinfo">sha256 f305856d</span></span><span class="spipe"> | </span><span class="skind">press (The Defense Post, 16 Nov 2026)</span></li><li id="src-S45"><span class="sn">S45</span> <a class="surl" href="https://shield.ai/shield-signs-industrial-participation-agreement-to-strengthen-collaboration-with-netherlands-defence-technological-and-industrial-base/" title="https://shield.ai/shield-signs-industrial-participation-agreement-to-strengthen-collaboration-with-netherlands-defence-technological-and-industrial-base/" target="_blank" rel="noopener">https://shield.ai/shield-signs-industrial-participation-agreement-to-strengthen-collaboration-with-netherlands-defence-technological-and-industrial-base/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:45:59Z</span><span class="spipe"> | </span><span class="sinfo">sha256 41454008</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S46"><span class="sn">S46</span> <a class="surl" href="https://world.storm.mg/articles/1170381" title="https://world.storm.mg/articles/1170381" target="_blank" rel="noopener">https://world.storm.mg/articles/1170381</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:23:42Z</span><span class="spipe"> | </span><span class="sinfo">sha256 787d40b6</span></span><span class="spipe"> | </span><span class="skind">press (The Storm Media, 7 Oct 2026), quoting the company&#x27;s word</span></li><li id="src-S47"><span class="sn">S47</span> <a class="surl" href="https://shield.ai/shield-ai-awarded-u-s-air-force-production-contract/" title="https://shield.ai/shield-ai-awarded-u-s-air-force-production-contract/" target="_blank" rel="noopener">https://shield.ai/shield-ai-awarded-u-s-air-force-production-contract/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:44:40Z</span><span class="spipe"> | </span><span class="sinfo">sha256 7452f033</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S48"><span class="sn">S48</span> <a class="surl" href="https://shield.ai/shield-ai-and-u-s-government-investment-in-x-bat-reaches-400-million/" title="https://shield.ai/shield-ai-and-u-s-government-investment-in-x-bat-reaches-400-million/" target="_blank" rel="noopener">https://shield.ai/shield-ai-and-u-s-government-investment-in-x-bat-reaches-400-million/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:21:58Z</span><span class="spipe"> | </span><span class="sinfo">sha256 97152a10</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S49"><span class="sn">S49</span> <a class="surl" href="https://shield.ai/shield-ai-selected-by-u-s-navy-to-compete-for-800m-in-isr-services-with-v-bat/" title="https://shield.ai/shield-ai-selected-by-u-s-navy-to-compete-for-800m-in-isr-services-with-v-bat/" target="_blank" rel="noopener">https://shield.ai/shield-ai-selected-by-u-s-navy-to-compete-for-800m-in-isr-services-with-v-bat/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:22:01Z</span><span class="spipe"> | </span><span class="sinfo">sha256 11a40ea7</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S50"><span class="sn">S50</span> <a class="surl" href="https://shield.ai/shield-names-matt-ofilos-chief-financial-officer/" title="https://shield.ai/shield-names-matt-ofilos-chief-financial-officer/" target="_blank" rel="noopener">https://shield.ai/shield-names-matt-ofilos-chief-financial-officer/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:25:44Z</span><span class="spipe"> | </span><span class="sinfo">sha256 a7172a56</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S51"><span class="sn">S51</span> <a class="surl" href="https://quantlogix.ai/quantlogix-ipo-brief-shield-ai-2026-12-04" title="https://quantlogix.ai/quantlogix-ipo-brief-shield-ai-2026-12-04" target="_blank" rel="noopener">https://quantlogix.ai/quantlogix-ipo-brief-shield-ai-2026-12-04</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:18:17Z</span><span class="spipe"> | </span><span class="sinfo">sha256 78b540ef</span></span><span class="spipe"> | </span><span class="skind">press (QuantLogix research site, 4 Dec 2026)</span></li><li id="src-S52"><span class="sn">S52</span> <a class="surl" href="https://www.caplight.com/company/shield-ai" title="https://www.caplight.com/company/shield-ai" target="_blank" rel="noopener">https://www.caplight.com/company/shield-ai</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:23:03Z</span><span class="spipe"> | </span><span class="sinfo">sha256 55df08db</span></span><span class="spipe"> | </span><span class="skind">press (resale data firm&#x27;s estimate, Oct 2026)</span></li><li id="src-S53"><span class="sn">S53</span> <a class="surl" href="https://sacra.com/c/shield-ai/" title="https://sacra.com/c/shield-ai/" target="_blank" rel="noopener">https://sacra.com/c/shield-ai/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:24:58Z</span><span class="spipe"> | </span><span class="sinfo">sha256 2b5f17b8</span></span><span class="spipe"> | </span><span class="skind">press (Sacra research site, undated)</span></li><li id="src-S54"><span class="sn">S54</span> <a class="surl" href="https://def.ltn.com.tw/article/breakingnews/5643200" title="https://def.ltn.com.tw/article/breakingnews/5643200" target="_blank" rel="noopener">https://def.ltn.com.tw/article/breakingnews/5643200</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:22:11Z</span><span class="spipe"> | </span><span class="sinfo">sha256 155166af</span></span><span class="spipe"> | </span><span class="skind">press (Liberty Times, 17 Nov 2026, in Chinese)</span></li><li id="src-S55"><span class="sn">S55</span> <a class="surl" href="https://www.armyrecognition.com/news/army-news/2026/taiwan-v-bat-drone-deal-shield-ai-navy-1bn-procurement" title="https://www.armyrecognition.com/news/army-news/2026/taiwan-v-bat-drone-deal-shield-ai-navy-1bn-procurement" target="_blank" rel="noopener">https://www.armyrecognition.com/news/army-news/2026/taiwan-v-bat-drone-deal-shield-ai-navy-1bn-procurement</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:22:22Z</span><span class="spipe"> | </span><span class="sinfo">sha256 2f48420f</span></span><span class="spipe"> | </span><span class="skind">press (Army Recognition, 1 Sep 2026)</span></li><li id="src-S56"><span class="sn">S56</span> <a class="surl" href="https://news.bloomberglaw.com/daily-labor-report/shield-ai-seeks-to-dismiss-ex-managers-hostile-workplace-suit" title="https://news.bloomberglaw.com/daily-labor-report/shield-ai-seeks-to-dismiss-ex-managers-hostile-workplace-suit" target="_blank" rel="noopener">https://news.bloomberglaw.com/daily-labor-report/shield-ai-seeks-to-dismiss-ex-managers-hostile-workplace-suit</a><span class="spipe"> | </span><span class="skind">unfetched (robots)</span></li><li id="src-S57"><span class="sn">S57</span> <a class="surl" href="https://shield.ai/shield-ai-appoints-gary-steele-as-ceo-ryan-tseng-named-president/" title="https://shield.ai/shield-ai-appoints-gary-steele-as-ceo-ryan-tseng-named-president/" target="_blank" rel="noopener">https://shield.ai/shield-ai-appoints-gary-steele-as-ceo-ryan-tseng-named-president/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:40:37Z</span><span class="spipe"> | </span><span class="sinfo">sha256 c093ca23</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word (12 Mar 2025)</span></li><li id="src-S58"><span class="sn">S58</span> <a class="surl" href="https://aiaa.org/people/ryan-tseng/" title="https://aiaa.org/people/ryan-tseng/" target="_blank" rel="noopener">https://aiaa.org/people/ryan-tseng/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:44:39Z</span><span class="spipe"> | </span><span class="sinfo">sha256 d03679c2</span></span><span class="spipe"> | </span><span class="skind">speaker&#x27;s page (own word)</span></li><li id="src-S59"><span class="sn">S59</span> <a class="surl" href="https://thenextweb.com/news/shield-ai-andrew-reiter-interview-war-never-starts" title="https://thenextweb.com/news/shield-ai-andrew-reiter-interview-war-never-starts" target="_blank" rel="noopener">https://thenextweb.com/news/shield-ai-andrew-reiter-interview-war-never-starts</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:40:41Z</span><span class="spipe"> | </span><span class="sinfo">sha256 9b7603c4</span></span><span class="spipe"> | </span><span class="skind">press (The Next Web interview, 16 Dec 2026)</span></li><li id="src-S60"><span class="sn">S60</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1353283/000110465924035289/tm248979d1_8k.htm" title="https://www.sec.gov/Archives/edgar/data/1353283/000110465924035289/tm248979d1_8k.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1353283/000110465924035289/tm248979d1_8k.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:43:46Z</span><span class="spipe"> | </span><span class="sinfo">sha256 41a13d74</span></span><span class="spipe"> | </span><span class="skind">SEC filing (Splunk, 18 Mar 2024)</span></li><li id="src-S61"><span class="sn">S61</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/275880/000119312526435047/psn-20261023.htm" title="https://www.sec.gov/Archives/edgar/data/275880/000119312526435047/psn-20261023.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/275880/000119312526435047/psn-20261023.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:44:38Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ff6c50bf</span></span><span class="spipe"> | </span><span class="skind">SEC filing (Parsons, 28 Oct 2026)</span></li><li id="src-S62"><span class="sn">S62</span> <a class="surl" href="https://dronexl.co/2026/12/08/shield-ai-x-bat-engine-kansas-tethered-flight-2027/" title="https://dronexl.co/2026/12/08/shield-ai-x-bat-engine-kansas-tethered-flight-2027/" target="_blank" rel="noopener">https://dronexl.co/2026/12/08/shield-ai-x-bat-engine-kansas-tethered-flight-2027/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:40:39Z</span><span class="spipe"> | </span><span class="sinfo">sha256 d2faef6d</span></span><span class="spipe"> | </span><span class="skind">press (DroneXL, 8 Dec 2026)</span></li><li id="src-S63"><span class="sn">S63</span> <a class="surl" href="https://www.airandspaceforces.com/x-bat-vertical-take-off-fighter-drone-nears-first-flight/" title="https://www.airandspaceforces.com/x-bat-vertical-take-off-fighter-drone-nears-first-flight/" target="_blank" rel="noopener">https://www.airandspaceforces.com/x-bat-vertical-take-off-fighter-drone-nears-first-flight/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:40:38Z</span><span class="spipe"> | </span><span class="sinfo">sha256 53ab530b</span></span><span class="spipe"> | </span><span class="skind">press (Air &amp; Space Forces Magazine, Dec 2026)</span></li><li id="src-S64"><span class="sn">S64</span> <a class="surl" href="https://dronelife.com/2017/04/04/andresson-horowitz-invests-10-5-million-ai-drone-firm/" title="https://dronelife.com/2017/04/04/andresson-horowitz-invests-10-5-million-ai-drone-firm/" target="_blank" rel="noopener">https://dronelife.com/2017/04/04/andresson-horowitz-invests-10-5-million-ai-drone-firm/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:50:23Z</span><span class="spipe"> | </span><span class="sinfo">sha256 6cccc244</span></span><span class="spipe"> | </span><span class="skind">press (DroneLife, 4 Apr 2017), relaying the company&#x27;s word</span></li><li id="src-S65"><span class="sn">S65</span> <a class="surl" href="https://shield.ai/shield-ai-welcomes-shivon-zilis-to-board-of-directors/" title="https://shield.ai/shield-ai-welcomes-shivon-zilis-to-board-of-directors/" target="_blank" rel="noopener">https://shield.ai/shield-ai-welcomes-shivon-zilis-to-board-of-directors/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:40:34Z</span><span class="spipe"> | </span><span class="sinfo">sha256 8a5b234e</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word (26 Sep 2023)</span></li><li id="src-S66"><span class="sn">S66</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/6201/000119312526187096/d83928ddef14a.htm" title="https://www.sec.gov/Archives/edgar/data/6201/000119312526187096/d83928ddef14a.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/6201/000119312526187096/d83928ddef14a.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:46:28Z</span><span class="spipe"> | </span><span class="sinfo">sha256 0ee00ef1</span></span><span class="spipe"> | </span><span class="skind">SEC filing (American Airlines proxy statement, 28 Apr 2026)</span></li><li id="src-S67"><span class="sn">S67</span> <a class="surl" href="https://techcrunch.com/2023/10/31/shield-ai-raises-200m-at-a-2-7b-valuation-to-scale-military-autonomous-flying-tech/" title="https://techcrunch.com/2023/10/31/shield-ai-raises-200m-at-a-2-7b-valuation-to-scale-military-autonomous-flying-tech/" target="_blank" rel="noopener">https://techcrunch.com/2023/10/31/shield-ai-raises-200m-at-a-2-7b-valuation-to-scale-military-autonomous-flying-tech/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:22:37Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ec38fa6a</span></span><span class="spipe"> | </span><span class="skind">press (TechCrunch, 31 Oct 2023)</span></li><li id="src-S68"><span class="sn">S68</span> <a class="surl" href="https://www.congress.gov/119/crpt/hrpt715/CRPT-119hrpt715.htm" title="https://www.congress.gov/119/crpt/hrpt715/CRPT-119hrpt715.htm" target="_blank" rel="noopener">https://www.congress.gov/119/crpt/hrpt715/CRPT-119hrpt715.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:11:51Z</span><span class="spipe"> | </span><span class="sinfo">sha256 9e66c22b</span></span><span class="spipe"> | </span><span class="skind">government record (House Report 119-715)</span></li><li id="src-S69"><span class="sn">S69</span> <a class="surl" href="https://breakingdefense.com/2026/04/pentagon-officials-broadly-detail-55-billion-drone-plan-under-dawg/" title="https://breakingdefense.com/2026/04/pentagon-officials-broadly-detail-55-billion-drone-plan-under-dawg/" target="_blank" rel="noopener">https://breakingdefense.com/2026/04/pentagon-officials-broadly-detail-55-billion-drone-plan-under-dawg/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:05:22Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ea64e8ce</span></span><span class="spipe"> | </span><span class="skind">press (Breaking Defense, Apr 2026)</span></li><li id="src-S70"><span class="sn">S70</span> <a class="surl" href="https://www.coherentmarketinsights.com/industry-reports/military-drone-market" title="https://www.coherentmarketinsights.com/industry-reports/military-drone-market" target="_blank" rel="noopener">https://www.coherentmarketinsights.com/industry-reports/military-drone-market</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:05:26Z</span><span class="spipe"> | </span><span class="sinfo">sha256 092d4c92</span></span><span class="spipe"> | </span><span class="skind">outside estimate (Coherent Market Insights)</span></li><li id="src-S71"><span class="sn">S71</span> <a class="surl" href="https://www.globenewswire.com/news-release/2026/07/17/3329117/0/en/Military-Drone-UAV-Market-to-Reach-USD-22-81-Billion-by-2030-Growing-at-7-6-CAGR-Says-MarketsandMarkets.html" title="https://www.globenewswire.com/news-release/2026/07/17/3329117/0/en/Military-Drone-UAV-Market-to-Reach-USD-22-81-Billion-by-2030-Growing-at-7-6-CAGR-Says-MarketsandMarkets.html" target="_blank" rel="noopener">https://www.globenewswire.com/news-release/2026/07/17/3329117/0/en/Military-Drone-UAV-Market-to-Reach-USD-22-81-Billion-by-2030-Growing-at-7-6-CAGR-Says-MarketsandMarkets.html</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:05:23Z</span><span class="spipe"> | </span><span class="sinfo">sha256 845cbbae</span></span><span class="spipe"> | </span><span class="skind">outside estimate (MarketsandMarkets release)</span></li><li id="src-S72"><span class="sn">S72</span> <a class="surl" href="https://www.precedenceresearch.com/military-drones-market" title="https://www.precedenceresearch.com/military-drones-market" target="_blank" rel="noopener">https://www.precedenceresearch.com/military-drones-market</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:05:30Z</span><span class="spipe"> | </span><span class="sinfo">sha256 2d3b779d</span></span><span class="spipe"> | </span><span class="skind">outside estimate (Precedence Research)</span></li><li id="src-S73"><span class="sn">S73</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1368622/000110465926078906/avav-20260430x10k.htm" title="https://www.sec.gov/Archives/edgar/data/1368622/000110465926078906/avav-20260430x10k.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1368622/000110465926078906/avav-20260430x10k.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:06:05Z</span><span class="spipe"> | </span><span class="sinfo">sha256 8fd2bd0a</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S74"><span class="sn">S74</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm" title="https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:06:41Z</span><span class="spipe"> | </span><span class="sinfo">sha256 c82c49a9</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S75"><span class="sn">S75</span> <a class="surl" href="https://stockanalysis.com/stocks/avav/market-cap/" title="https://stockanalysis.com/stocks/avav/market-cap/" target="_blank" rel="noopener">https://stockanalysis.com/stocks/avav/market-cap/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:08:18Z</span><span class="spipe"> | </span><span class="sinfo">sha256 6b441c15</span></span><span class="spipe"> | </span><span class="skind">press (market data site, 17 Dec 2026)</span></li><li id="src-S76"><span class="sn">S76</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/5c230f88-bf30-19f8-5853-79c1472f53a9-P/?year=2025" title="https://api.usaspending.gov/api/v2/recipient/5c230f88-bf30-19f8-5853-79c1472f53a9-P/?year=2025" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/5c230f88-bf30-19f8-5853-79c1472f53a9-P/?year=2025</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:10:19Z</span><span class="spipe"> | </span><span class="sinfo">sha256 587498d4</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S77"><span class="sn">S77</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/5c230f88-bf30-19f8-5853-79c1472f53a9-P/?year=2026" title="https://api.usaspending.gov/api/v2/recipient/5c230f88-bf30-19f8-5853-79c1472f53a9-P/?year=2026" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/5c230f88-bf30-19f8-5853-79c1472f53a9-P/?year=2026</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:10:22Z</span><span class="spipe"> | </span><span class="sinfo">sha256 a3e3434e</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S78"><span class="sn">S78</span> <a class="surl" href="https://www.cnbc.com/2026/10/14/anduril-tender-offer-valuation.html" title="https://www.cnbc.com/2026/10/14/anduril-tender-offer-valuation.html" target="_blank" rel="noopener">https://www.cnbc.com/2026/10/14/anduril-tender-offer-valuation.html</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:51:28Z</span><span class="spipe"> | </span><span class="sinfo">sha256 090ef084</span></span><span class="spipe"> | </span><span class="skind">press (CNBC, 14 Oct 2026)</span></li><li id="src-S79"><span class="sn">S79</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2025" title="https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2025" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2025</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:57:26Z</span><span class="spipe"> | </span><span class="sinfo">sha256 eb2616b3</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S80"><span class="sn">S80</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2026" title="https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2026" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2026</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:57:28Z</span><span class="spipe"> | </span><span class="sinfo">sha256 bd77ea1d</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S81"><span class="sn">S81</span> <a class="surl" href="https://www.jobsohio.com/newsroom/news-press/first-ohio-built-fury-rolls-off-andurils-arsenal-1-production-line" title="https://www.jobsohio.com/newsroom/news-press/first-ohio-built-fury-rolls-off-andurils-arsenal-1-production-line" target="_blank" rel="noopener">https://www.jobsohio.com/newsroom/news-press/first-ohio-built-fury-rolls-off-andurils-arsenal-1-production-line</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:49:04Z</span><span class="spipe"> | </span><span class="sinfo">sha256 c2a09098</span></span><span class="spipe"> | </span><span class="skind">state development agency&#x27;s release (27 Jul 2026)</span></li><li id="src-S82"><span class="sn">S82</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/e262465b-a9eb-8206-020a-98327ae917fa-C/?year=2025" title="https://api.usaspending.gov/api/v2/recipient/e262465b-a9eb-8206-020a-98327ae917fa-C/?year=2025" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/e262465b-a9eb-8206-020a-98327ae917fa-C/?year=2025</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:08:47Z</span><span class="spipe"> | </span><span class="sinfo">sha256 7251e676</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S83"><span class="sn">S83</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/e262465b-a9eb-8206-020a-98327ae917fa-C/?year=2026" title="https://api.usaspending.gov/api/v2/recipient/e262465b-a9eb-8206-020a-98327ae917fa-C/?year=2026" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/e262465b-a9eb-8206-020a-98327ae917fa-C/?year=2026</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:08:54Z</span><span class="spipe"> | </span><span class="sinfo">sha256 b2c52647</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S84"><span class="sn">S84</span> <a class="surl" href="https://breakingdefense.com/2026/12/general-atomics-drone-wingman-marks-first-live-shot/" title="https://breakingdefense.com/2026/12/general-atomics-drone-wingman-marks-first-live-shot/" target="_blank" rel="noopener">https://breakingdefense.com/2026/12/general-atomics-drone-wingman-marks-first-live-shot/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:10:49Z</span><span class="spipe"> | </span><span class="sinfo">sha256 6fec04a8</span></span><span class="spipe"> | </span><span class="skind">press (Breaking Defense, Dec 2026)</span></li><li id="src-S85"><span class="sn">S85</span> <a class="surl" href="https://stockanalysis.com/stocks/ktos/market-cap/" title="https://stockanalysis.com/stocks/ktos/market-cap/" target="_blank" rel="noopener">https://stockanalysis.com/stocks/ktos/market-cap/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:08:21Z</span><span class="spipe"> | </span><span class="sinfo">sha256 87f27977</span></span><span class="spipe"> | </span><span class="skind">press (market data site, 17 Dec 2026)</span></li><li id="src-S86"><span class="sn">S86</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/6ed33a3b-1910-7875-9717-c4b6701f032b-P/?year=2025" title="https://api.usaspending.gov/api/v2/recipient/6ed33a3b-1910-7875-9717-c4b6701f032b-P/?year=2025" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/6ed33a3b-1910-7875-9717-c4b6701f032b-P/?year=2025</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:09:41Z</span><span class="spipe"> | </span><span class="sinfo">sha256 7e445970</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S87"><span class="sn">S87</span> <a class="surl" href="https://www.businesswire.com/news/home/20261117448003/en/Innovation-X-Co-Leads-Shield-Series-H-to-Fund-Echodyne-Acquisition" title="https://www.businesswire.com/news/home/20261117448003/en/Innovation-X-Co-Leads-Shield-Series-H-to-Fund-Echodyne-Acquisition" target="_blank" rel="noopener">https://www.businesswire.com/news/home/20261117448003/en/Innovation-X-Co-Leads-Shield-Series-H-to-Fund-Echodyne-Acquisition</a><span class="spipe"> | </span><span class="skind">unfetched (HTTP 403)</span></li><li id="src-S88"><span class="sn">S88</span> <a class="surl" href="https://forgeglobal.com/shield-ai_ipo/" title="https://forgeglobal.com/shield-ai_ipo/" target="_blank" rel="noopener">https://forgeglobal.com/shield-ai_ipo/</a><span class="spipe"> | </span><span class="skind">unfetched (robots unread)</span></li><li id="src-S89"><span class="sn">S89</span> <a class="surl" href="https://www.taiwannews.com.tw/news/6477261" title="https://www.taiwannews.com.tw/news/6477261" target="_blank" rel="noopener">https://www.taiwannews.com.tw/news/6477261</a><span class="spipe"> | </span><span class="skind">unfetched (HTTP 403)</span></li></ol></div>
+</details></div>
+</section>
+<nav class="pn wrap" aria-label="More reports">
+<a class="prev" href="apptronik.html"><span>Previous report</span><b>Apptronik</b></a>
+<a class="up" href="../index.html"><span>Back to</span><b>All four reports</b></a>
+<a class="next" href="anduril.html"><span>Next report</span><b>Anduril</b></a>
+</nav>
+</main><footer class="foot"><div class="wrap">
+<p class="legal">CRS, the Conviction Research System. Research on public records. Not investment advice. Nothing on this page is an offer of any security or service. Company films play from the company&rsquo;s own YouTube channel and are the company&rsquo;s word, not checked here. US government films (DVIDS, public domain) play from this site. The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.</p><details class="copynote"><summary>About this copy</summary><p>Reading copy with films, made 18 Dec 2026. The text is the sealed report unchanged (sha256 8401680a05e0e916); only the film boxes are added. This is not the copy scored in the blind tests. Public records only. Not a view on value. Not advice.</p></details>
+</div></footer></div>
+<dialog class="lb" id="lb" aria-label="Film player"><div class="lbin"><button type="button" class="lbx" id="lbx" aria-label="Close the film">Close ✕</button><div class="lbscreen" id="lbscreen"></div><div class="lbcap" id="lbcap"></div></div></dialog>
+<script>(function(){var c=Date.parse("2026-12-25T23:59:59-07:00");if(Date.now()<c){document.getElementById("crs-closed").remove();document.getElementById("crs-open").hidden=false;}})();</script>
+<script>(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Film pictures from YouTube: if one does not load, the tile keeps its plain green face.
+  $$('img.yt').forEach(function (img) {
+    var gone = function () { img.classList.add('gone'); };
+    img.addEventListener('error', gone);
+    img.addEventListener('load', function () { if (img.naturalWidth && img.naturalWidth < 200) gone(); });
+    if (img.complete && !img.naturalWidth) gone();
+  });
+
+  // One button shows or hides every source and citation.
+  var srcbtn = $('#srcbtn');
+  function setSources(on) {
+    document.body.classList.toggle('src-on', on);
+    if (srcbtn) {
+      srcbtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      srcbtn.textContent = on ? 'Hide sources & citations' : 'Show sources & citations';
+    }
+  }
+  if (srcbtn) srcbtn.addEventListener('click', function () { setSources(!document.body.classList.contains('src-on')); });
+
+  // Open all / close all sections.
+  var openall = $('#openall');
+  if (openall) openall.addEventListener('click', function () {
+    var on = openall.getAttribute('aria-pressed') !== 'true';
+    $$('details.sec').forEach(function (d) { d.open = on; });
+    openall.setAttribute('aria-pressed', on ? 'true' : 'false');
+    openall.textContent = on ? 'Close all' : 'Open all';
+  });
+
+  // A citation tag opens the source list at that source.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.cref');
+    if (!a) return;
+    var li = document.getElementById(a.getAttribute('href').slice(1));
+    if (!li) return;
+    e.preventDefault();
+    setSources(true);
+    var sec = $('#sources');
+    if (sec) sec.open = true;
+    li.scrollIntoView({ block: 'center' });
+    li.style.background = '#fdf3dc';
+    setTimeout(function () { li.style.background = ''; }, 2400);
+  });
+
+  // A link to a section opens it.
+  function openHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (id.indexOf('src-') === 0) { setSources(true); var s = $('#sources'); if (s) s.open = true; }
+    var d = el.closest('details.sec');
+    if (d) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+
+  // Film player: a tile opens the film large.
+  var lb = $('#lb'), screen = $('#lbscreen'), cap = $('#lbcap'), lbx = $('#lbx');
+  function closeFilm() {
+    if (!lb) return;
+    screen.innerHTML = '';
+    if (lb.open) lb.close();
+  }
+  function openFilm(btn) {
+    var kind = btn.getAttribute('data-kind'), title = btn.getAttribute('data-title');
+    var player;
+    if (kind === 'gov') {
+      player = document.createElement('video');
+      player.controls = true; player.autoplay = true; player.playsInline = true;
+      player.src = btn.getAttribute('data-src');
+      var p = $('img', btn); if (p) player.poster = p.src;
+    } else {
+      player = document.createElement('iframe');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+    }
+    player.title = title;
+    screen.innerHTML = '';
+    screen.appendChild(player);
+    var tag = btn.getAttribute('data-tag'), dur = btn.getAttribute('data-dur');
+    var credit = $('template.fcredit', btn);
+    cap.innerHTML = '';
+    var t = document.createElement('span'); t.className = 'ftag ' + kind; t.textContent = tag; cap.appendChild(t);
+    if (dur) { var d = document.createElement('span'); d.className = 'ldur'; d.textContent = dur; cap.appendChild(d); }
+    var b = document.createElement('b'); b.textContent = title; cap.appendChild(b);
+    if (credit) { var c = document.createElement('span'); c.innerHTML = credit.innerHTML; cap.appendChild(c); }
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+  }
+  $$('button.film').forEach(function (btn) { btn.addEventListener('click', function () { openFilm(btn); }); });
+  if (lbx) lbx.addEventListener('click', closeFilm);
+  if (lb) {
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeFilm(); });
+    lb.addEventListener('close', function () { screen.innerHTML = ''; });
+    lb.addEventListener('cancel', function () { screen.innerHTML = ''; });
+  }
+
+  // Paper: print the whole report, sources included.
+  window.addEventListener('beforeprint', function () {
+    $$('details.sec').forEach(function (d) { d.open = true; });
+    setSources(true);
+  });
+})();
+</script>
+</body>
+</html>
