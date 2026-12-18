@@ -1,24 +1,552 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>CRS: four private companies, from the public record</title>
-<style>body{margin:0;padding:24px 16px 40px;font:16px/1.55 system-ui,sans-serif;color:#1a1a1a;background:#fff}main{max-width:980px;margin:0 auto}h1{font:700 2rem/1.2 Georgia,serif;color:#14284b;margin:6px 0 6px}.lede{color:#3d4656;margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}.card{border:1px solid #d5dae3;border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}.card h2{font-size:1.25rem;margin:0;color:#14284b}.card p{margin:0}.asof{font-size:14px;color:#5b6475}.btn{display:inline-block;margin-top:6px;padding:11px 16px;border-radius:6px;background:#14284b;color:#fff;font-weight:600;text-decoration:none}</style>
+<style>@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(assets/fonts/plexsans-latin.woff2) format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/fonts/sourceserif4-latin.woff2) format('woff2')}
+:root{--bg:#f3f5f4;--card:#fff;--ink:#15233b;--ink2:#34405a;--muted:#525d72;--line:#d3dad8;--hair:#e6eae9;--green:#1d4a40;--head:#173d35;--seal:#2f6f62;--accent:#a84e18;--mint:#a9cfc4;--gold:#e6b655;
+--disp:'Source Serif 4','Iowan Old Style',Georgia,serif;--text:'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr,.sealed{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.closed{font:17px/1.5 var(--text);color:var(--green);max-width:36em;margin:48px auto;padding:0 16px}
+.wrap{max-width:1216px;margin-left:auto;margin-right:auto;padding-left:28px;padding-right:28px}
+:focus-visible{outline:3px solid #e0a13a;outline-offset:2px}
+
+/* top bar: same look as the site */
+.top{background:#f1f6f3;border-bottom:2px solid var(--green)}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--head);flex:none}
+.mark svg{color:var(--seal);flex:none}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font:700 20px/1.05 var(--disp);letter-spacing:.01em;color:var(--head)}
+.brand span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink2);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.tabs a:hover{background:#e3ece8}
+.tabs a[aria-current]{background:var(--green);color:#fff;font-weight:600}
+
+/* notice: one slim line, opens to the full text */
+.notice{margin-top:10px;margin-bottom:0}
+.notice>summary{list-style:none;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:2px 2px 9px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.notice>summary::-webkit-details-marker{display:none}
+.nicon{flex:none;width:15px;height:15px;border-radius:50%;background:var(--seal);color:#fff;font:700 10.5px/15px var(--text);text-align:center}
+.ntext{flex:1;min-width:0}
+.ntext b{color:var(--ink2);font-weight:600}
+.nmore{flex:none;font-weight:600;color:var(--seal);white-space:nowrap}
+.nmore::after{content:" ▾"}
+.notice[open] .nmore::after{content:" ▴"}
+.notice[open]>summary{border-bottom-color:transparent}
+.nbody{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px 14px;font-size:14px;color:var(--ink2)}
+.nbody p{margin:0 0 8px;max-width:90ch}
+.nbody ul{margin:0;padding-left:20px;max-width:90ch}
+.nbody li{margin:4px 0}
+
+/* ---------- at a glance ---------- */
+.glance{padding-top:24px}
+.hero{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:44px;align-items:start}
+.eyebrow{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--seal)}
+.eyebrow i{font-style:normal;color:#9aa5b4;margin:0 .35em}
+h1{margin:0;font:700 60px/0.98 var(--disp);letter-spacing:-.015em;color:var(--head)}
+.does{margin:12px 0 0;font:400 23px/1.32 var(--disp);color:var(--ink);max-width:26em;text-wrap:pretty}
+.names{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;border-top:1px solid var(--line);padding-top:12px}
+.names div{min-width:0}
+.namesbox{display:none}
+dt{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+dd{margin:2px 0 0;font-size:15px;font-weight:500;line-height:1.4;color:var(--ink)}
+
+.films{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.film{position:relative;display:block;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#24594d,#143a32);text-align:left;color:#fff;box-shadow:0 1px 2px rgba(21,35,59,.12)}
+.fcell{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:13px;line-height:1.45;color:var(--muted)}
+.fcell b{font:600 17px/1.2 var(--disp);color:var(--head)}
+.films.n3+.fnote{display:none}
+.tblhint{display:none}
+.fimg,.fimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fimg img{transition:transform .35s ease}
+.fimg img.gone{display:none}
+.fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,24,.38) 0,rgba(9,28,24,0) 34%,rgba(9,28,24,0) 40%,rgba(9,28,24,.62) 72%,rgba(9,28,24,.92) 100%)}
+.pl{position:absolute;left:50%;top:46%;width:46px;height:46px;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));transition:transform .15s ease}
+.pl circle{fill:rgba(255,255,255,.94)}
+.pl path{fill:var(--green)}
+.film:hover .pl{transform:translate(-50%,-50%) scale(1.1)}
+.film:hover .fimg img{transform:scale(1.04)}
+.ftag{position:absolute;left:10px;top:10px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;background:rgba(255,255,255,.2);backdrop-filter:blur(4px)}
+.film.gov .ftag{background:var(--gold);color:#3a2a05}
+.fdur{position:absolute;right:10px;top:10px;font-size:11.5px;font-weight:600;padding:2px 6px;border-radius:5px;background:rgba(9,28,24,.62);font-variant-numeric:tabular-nums}
+.ftitle{position:absolute;left:12px;right:12px;bottom:9px;font-size:13px;font-weight:600;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.fnote{margin:9px 2px 0;font-size:12.5px;color:var(--muted)}
+
+.takes{margin-top:20px}
+.kick{margin:0 0 12px;display:flex;align-items:center;gap:14px;font:600 12.5px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--seal)}
+.kick::after{content:"";flex:1;height:1px;background:var(--line)}
+.takelist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.take{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 22px 15px;display:flex;flex-direction:column;border-top:4px solid var(--accent)}
+.tn{position:absolute;right:16px;top:14px;font:700 13px/1 var(--text);color:#b9c2c0;font-variant-numeric:tabular-nums}
+.tn::before{content:"0"}
+.tk{margin-top:7px;font:600 18.5px/1.25 var(--disp);color:var(--ink);text-wrap:pretty}
+.tbig{margin-top:0;padding-right:26px;font:700 40px/1.08 var(--disp);letter-spacing:-.015em;color:var(--head);white-space:nowrap;font-variant-numeric:lining-nums}
+.tbig.md{font-size:40px}
+.tbig.sm{font-size:34px;line-height:1.2;padding:3px 0}
+.tpre{font:400 .46em/1 var(--disp);letter-spacing:0;color:var(--muted);margin-right:.12em}
+.tbig.sm .tpre{font-size:.5em}
+.tl{margin-top:5px;font-size:14.5px;line-height:1.45;color:var(--muted);text-wrap:pretty}
+
+.val{margin-top:14px;background:var(--green);color:#fff;border-radius:16px;padding:20px 32px 22px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:16px 56px;align-items:center}
+.vk{margin:0;font:600 12.5px/1.2 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.vnum{margin:6px 0 0;font:700 64px/1 var(--disp);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:lining-nums}
+.val.long .vnum{font-size:46px;line-height:1.1;white-space:normal;letter-spacing:-.015em}
+.val .vrange{display:block;white-space:nowrap}
+.vabout{font-weight:400;font-size:.42em;letter-spacing:0;color:var(--mint);margin-right:.1em}
+.val.long .vabout{font-size:.5em}
+.vextra{display:block;margin-top:8px;font:500 19px/1.2 var(--text);letter-spacing:0;color:#fff}
+.vsrc{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:#d5e6e0;max-width:30em}
+.vfacts{margin:0;display:grid;gap:0}
+.vfacts div{display:grid;grid-template-columns:176px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.18)}
+.vfacts div:first-child{border-top:0}
+.vfacts dt{color:var(--mint);padding-top:3px}
+.vfacts dd{margin:0;color:#fff;font-weight:500;font-size:15px}
+.vnote{display:block;margin-top:3px;font-size:12.5px;font-weight:400;color:var(--mint)}
+.val .cref{color:var(--mint)}
+.watch{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 24px;color:var(--ink)}
+.wk{margin:0;font:600 12.5px/1.2 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--seal)}
+.watch ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}
+.watch li{display:flex;flex-direction:column;gap:1px;border-left:3px solid var(--accent);padding-left:12px}
+.watch li b{font:700 19px/1.2 var(--disp);color:var(--head)}
+.watch li span{font-size:14px;line-height:1.4;color:var(--ink2)}
+.wgo{font-size:14px;font-weight:600;color:var(--seal);white-space:nowrap;text-decoration:none}
+.wgo:hover{text-decoration:underline}
+.wgo::after{content:" ↓"}
+
+/* citations: out of sight until asked for */
+.cite,.srccol{display:none}
+body.src-on .cite{display:inline}
+body.src-on th.srccol,body.src-on td.srccol{display:table-cell}
+.cref{font-size:.74em;font-weight:600;color:var(--seal);text-decoration:none;vertical-align:.25em;margin-left:1px;white-space:nowrap}
+.cref:hover{text-decoration:underline}
+.srcsec{display:none}
+body.src-on .srcsec{display:block}
+
+/* ---------- the full report ---------- */
+.report{margin-top:56px}
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:14px}
+.rtitle h2{margin:0;font:700 30px/1.1 var(--disp);color:var(--head);letter-spacing:-.01em}
+.rsub{margin:5px 0 0;font-size:14px;color:var(--muted)}
+.rbtns{display:flex;gap:8px}
+.rbtns button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--head)}
+.rbtns button:hover{border-color:var(--seal)}
+.rbtns button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.sec>summary{list-style:none;display:grid;grid-template-columns:292px minmax(0,1fr) 22px;gap:20px;align-items:center;padding:15px 20px 15px 18px;cursor:pointer;border-radius:12px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary:hover{background:#f7faf9}
+.sec h3{margin:0;display:flex;align-items:baseline;gap:12px;font:600 20px/1.2 var(--disp);color:var(--head)}
+.hn{flex:none;width:24px;font:600 13px/1 var(--text);color:var(--accent);font-variant-numeric:tabular-nums}
+.peek{font-size:14.5px;line-height:1.4;color:var(--ink2);font-variant-numeric:lining-nums}
+.chev{width:20px;height:20px;color:var(--seal);transition:transform .15s ease}
+.sec[open]>summary .chev{transform:rotate(180deg)}
+.sec[open]>summary{border-bottom:1px solid var(--hair);border-radius:12px 12px 0 0;background:#f7faf9}
+.secbody{padding:14px 28px 26px 54px;font-size:16px;line-height:1.6;color:var(--ink)}
+.secbody>*{max-width:860px}
+.secbody p{margin:12px 0}
+.secbody ul,.secbody ol{margin:10px 0;padding-left:20px}
+.secbody li{margin:7px 0}
+.secbody li::marker{color:var(--seal)}
+.secbody li>ul{margin:6px 0}
+.secbody strong{font-weight:600;color:var(--ink)}
+.secbody a{color:var(--seal)}
+
+.tbl{margin:14px 0 18px;overflow-x:auto;border:1px solid var(--hair);border-radius:10px}
+.secbody>.tbl.narrow{max-width:460px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}
+th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#f5f8f7;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:9px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.dt{white-space:nowrap}
+td:first-child{font-weight:500}
+
+.sources{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.45}
+.sources li{padding:7px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px}
+.sources li:target{background:#fdf3dc}
+.sn{font-weight:700;color:var(--seal)}
+.surl{grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.sinfos,.skind{grid-column:2;color:var(--muted)}
+.spipe{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sinfo+.spipe+.sinfo::before{content:" · "}
+.skind{font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+
+/* prev / next */
+.pn{margin-top:36px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+.pn a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 18px}
+.pn a:hover{border-color:var(--seal)}
+.pn span{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.pn b{font:600 19px/1.2 var(--disp);color:var(--head)}
+.pn .next{text-align:right}
+.pn .up{text-align:center}
+
+.foot{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--muted)}
+.legal{margin:0;max-width:110ch}
+.copynote{margin-top:8px}
+.copynote summary{cursor:pointer;font-weight:600;color:var(--ink2)}
+.copynote p{margin:6px 0 0;max-width:100ch}
+
+/* film player */
+.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;margin:0;overflow:hidden}
+.lb::backdrop{background:#06100e}
+.lbin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1120px,94vw,calc((100dvh - 190px)*16/9));color:#fff}
+.lbx{position:absolute;right:0;top:-44px;background:rgba(255,255,255,.14);border:0;border-radius:999px;color:#fff;font-size:14px;font-weight:600;padding:7px 14px}
+.lbx:hover{background:rgba(255,255,255,.26)}
+.lbscreen{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.lbscreen iframe,.lbscreen video{width:100%;height:100%;border:0;display:block;background:#000}
+.lbcap{margin-top:12px;font-size:13.5px;line-height:1.45;color:#d5e6e0}
+.lbcap b{display:block;font:600 19px/1.25 var(--disp);color:#fff;margin:4px 0 4px}
+.lbcap .ftag{position:static;display:inline-block}
+.lbcap .ftag.gov{background:var(--gold);color:#3a2a05}
+.lbcap .ldur{margin-left:8px;font-variant-numeric:tabular-nums}
+.lbcap a{color:#fff}
+
+/* ---------- index ---------- */
+.ihero{padding-top:38px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end}
+.ihero h1{font-size:54px;line-height:1.04;max-width:12em}
+.lede{margin:0;font:400 20px/1.45 var(--disp);color:var(--ink)}
+.iasof{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.cos{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-auto-rows:1fr}
+.co{display:flex;flex-direction:column;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.co:hover{border-color:var(--seal);box-shadow:0 6px 22px rgba(21,35,59,.08)}
+.cotop{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:18px;align-items:start}
+.cohead{display:flex;flex-direction:column;gap:8px}
+.coname{font:700 36px/1.02 var(--disp);letter-spacing:-.01em;color:var(--head)}
+.codoes{font:400 16.5px/1.4 var(--disp);color:var(--ink2);text-wrap:pretty}
+.cothumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#24594d,#143a32);color:#fff}
+.cothumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cothumb img.gone{display:none}
+.cothumb .pl{width:34px;height:34px;top:50%}
+.cothumb .fdur{right:auto;left:8px;top:auto;bottom:8px;font-size:11px}
+.cov,.cot{display:block;border-top:1px solid var(--hair);padding-top:14px}
+.ck{display:block;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.cvrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:5px}
+.co .vnum{font:700 32px/1.1 var(--disp);letter-spacing:-.01em;color:var(--head);white-space:normal}
+.co .vrange{display:inline-block;white-space:nowrap}
+.co .vabout{font-size:.5em;color:var(--muted)}
+.cnote{font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.c3{display:grid;grid-template-columns:176px minmax(0,1fr);gap:14px;align-items:baseline;margin-top:7px}
+.c3 b{font:700 18px/1.25 var(--disp);color:var(--head);white-space:nowrap;font-variant-numeric:lining-nums}
+.c3 span{font-size:14.5px;line-height:1.35;color:var(--ink)}
+.cofoot{display:flex;justify-content:flex-end;border-top:1px solid var(--hair);padding-top:12px;margin-top:auto}
+.go{font-size:14.5px;font-weight:600;color:var(--seal)}
+.go::after{content:" →"}
+
+/* ---------- tablet ---------- */
+@media (max-width:1040px){
+  .hero{gap:32px}
+  h1{font-size:58px}
+  .does{font-size:22px}
+  .tbig{font-size:42px}.tbig.md{font-size:34px}.tbig.sm{font-size:26px}
+  .vnum{font-size:54px}
+  .val{gap:16px 36px}
+  .sec>summary{grid-template-columns:270px minmax(0,1fr) 22px}
+  .cotop{grid-template-columns:minmax(0,1fr) 132px}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:22px}
+  .takelist{grid-template-columns:1fr;gap:10px}
+  .take{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);column-gap:18px;align-items:center;padding:14px 18px 16px}
+  .tk{grid-column:1/-1;font-size:17.5px}
+  .watch{grid-template-columns:1fr;padding:14px 18px}
+  .wgo{display:none}
+  .tbig{grid-column:1/-1}
+  .tl{grid-column:1/-1}
+  .val{grid-template-columns:1fr}
+  .cos{grid-template-columns:1fr;grid-auto-rows:auto}
+  .ihero{grid-template-columns:1fr;gap:14px;align-items:start}
+}
+/* ---------- phone ---------- */
+@media (max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .topin{flex-direction:column;align-items:stretch;gap:4px;padding-top:10px;padding-bottom:8px}
+  .tabs{margin:0}
+  .tabs{justify-content:space-between}
+  .tabs a{padding:6px 7px;font-size:13px}
+  .films,.films.n3{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+  .films::-webkit-scrollbar{display:none}
+  .films .film,.films.n3 .film:first-child{flex:0 0 43.5%;aspect-ratio:16/9.6;scroll-snap-align:start}
+  .ftitle{-webkit-line-clamp:2}
+  .nopen{display:none}
+  .nmore{font-size:0}
+  .nmore::before{content:"Read";font-size:12.5px}
+  .nmore::after{font-size:12.5px}
+  .glance{padding-top:22px}
+  .eyebrow{font-size:10.5px;letter-spacing:.07em;margin-bottom:10px}
+  .eyebrow .e2,.eyebrow .e2+i{display:none}
+  h1{font-size:46px}
+  .does{font-size:19.5px;margin-top:12px}
+  .hero{gap:16px}
+  .who .names{display:none}
+  .namesbox{display:block;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 16px}
+  .names.lower{margin-top:10px;padding-top:0;border-top:0;gap:12px 18px}
+  .fnote,.films.n3+.fnote{display:block;font-size:11px;margin-top:5px}
+  .tn{display:none}
+  .ntext>span{display:none}
+  .glance{padding-top:16px}
+  .fcell{display:none}
+  .tblhint{display:block;margin:-12px 2px 16px;font-size:12px;font-weight:600;color:var(--seal)}
+  .tblhint::after{content:" →"}
+  .fn1{display:none}
+  .watch ul{grid-template-columns:1fr;gap:10px}
+  dd{font-size:14px}
+  .films{gap:8px}
+  .film{border-radius:10px}
+  .pl{width:28px;height:28px;top:40%}
+  .ftag{left:7px;top:7px;font-size:9px;padding:2px 5px}
+  .fdur{right:7px;top:7px;font-size:10.5px}
+  .ftitle{left:8px;right:8px;bottom:6px;font-size:11px;line-height:1.25}
+  .fnote{font-size:11.5px}
+  .takes{margin-top:14px}
+  .take{grid-template-columns:1fr;row-gap:0;padding:9px 15px 10px}
+  .tk{font-size:15.5px;margin-top:3px}
+  .tbig,.tbig.md{font-size:28px}.tbig.sm{font-size:25px;padding:0}
+  .tl{font-size:13px;line-height:1.4;margin-top:2px}
+  .takelist{gap:8px}
+  .kick{margin-bottom:10px}
+  .val{padding:20px 20px 16px;border-radius:14px;gap:10px}
+  .vnum{font-size:50px}
+  .val.long .vnum{font-size:32px}
+  .vfacts div{grid-template-columns:1fr;gap:1px;padding:9px 0}
+  .vfacts div:first-child{border-top:1px solid rgba(255,255,255,.18)}
+  .report{margin-top:40px}
+  .rtitle h2{font-size:26px}
+  .rbtns{width:100%}
+  .rbtns button{flex:1;padding:9px 10px;font-size:13.5px;white-space:nowrap}
+  .rbtns #openall{flex:none;padding:9px 16px}
+  .sec>summary{grid-template-columns:minmax(0,1fr) 20px;gap:2px 10px;padding:13px 14px}
+  .sec h3{font-size:18.5px;gap:8px}
+  .hn{width:20px}
+  .peek{grid-column:1;grid-row:2;font-size:13.5px;padding-left:28px;color:var(--muted)}
+  .chev{grid-column:2;grid-row:1}
+  .secbody{padding:8px 14px 18px}
+  .secbody{font-size:15.5px}
+  /* wide tables become one card per row */
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr{padding:9px 12px;border-bottom:1px solid var(--line)}
+  table.stack td.sh{display:inline-block;width:auto;margin-right:14px;padding:1px 0;font-size:14px}
+  table.stack td.sh::before{display:inline;padding:0;margin-right:5px;font-size:10px}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:2px 0;text-align:left!important;white-space:normal!important;display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}
+  table.stack td::before{content:attr(data-label);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  table.stack td:first-child{font-weight:600;font-size:15px;display:block;padding-bottom:2px}
+  table.stack td:first-child::before{display:none}
+  table.stack td.srccol{display:none}
+  body.src-on table.stack td.srccol{display:grid}
+  table.stack td.sh.srccol{display:none}
+  body.src-on table.stack td.sh.srccol{display:inline-block}
+  table.plain td,table.plain th{padding:8px 10px}
+  /* short-celled tables stay tables: columns can still be read down */
+  .tbl:has(table.grid){overflow-x:auto;background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left/36px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/36px 100% no-repeat local,linear-gradient(to left,rgba(21,35,59,.16),rgba(21,35,59,0)) right/14px 100% no-repeat scroll}
+  table.grid{font-size:13.5px;width:max-content;min-width:100%}
+  table.grid th,table.grid td{padding:8px 9px;white-space:nowrap;background:transparent}
+  table.grid th:first-child,table.grid td:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 0 var(--line)}
+  table.grid th:first-child{background:#f5f8f7}
+  .nb{white-space:nowrap}
+  table.grid td{line-height:1.3}
+  table.grid th{font-size:10px}
+  table.grid th:first-child,table.grid td:first-child{padding-left:10px}
+  table.grid th:last-child,table.grid td:last-child{padding-right:10px}
+  .pn{grid-template-columns:1fr 1fr}
+  .pn .up{grid-column:1/-1;grid-row:2}
+  .ihero{padding-top:24px}
+  .ihero h1{font-size:36px}
+  .lede{font-size:17.5px}
+  .co{padding:18px 18px 12px;gap:14px}
+  .coname{font-size:30px}
+  .cotop{grid-template-columns:minmax(0,1fr) 104px;gap:12px}
+  .codoes{font-size:15px}
+  .c3{grid-template-columns:146px minmax(0,1fr);gap:10px}
+  .c3 b{font-size:15.5px}
+  .c3 span{font-size:13.5px}
+  .cothumb .pl{display:none}
+  .co .vnum{font-size:27px}
+  .lbin{width:100vw}
+  .lbscreen{border-radius:0}
+  .lbcap{padding:0 14px}
+  .lbx{right:10px}
+}
+@media print{
+  .top,.notice>summary .nmore,.filmsbox,.rbtns,.pn,.chev,.lb{display:none!important}
+  body{background:#fff}
+  .sealed{position:static!important;width:auto;height:auto;clip:auto;white-space:normal}
+  .lab{display:none}
+  .cite,.srcsec{display:inline}
+  .srcsec{display:block}
+  .sec{break-inside:auto;border:0}
+  .val{background:#fff;color:#000;border:2px solid #000}
+  .val *{color:#000!important}
+}
+</style>
 </head>
 <body>
-<div id="crs-closed" style="font:17px/1.5 system-ui,sans-serif;color:#14284b;max-width:36em;margin:48px auto;padding:0 16px"><b>CRS · Private companies</b><br>This page was open for a limited time and is now closed.</div>
+<div id="crs-closed" class="closed"><b>CRS · Private companies</b><br>This page was open for a limited time and is now closed.</div>
 <div id="crs-open" hidden>
-<main>
-<div class="crs-bar" style="font:600 14px/1.4 system-ui,sans-serif;letter-spacing:.04em;color:#14284b;border-bottom:2px solid #14284b;padding:0 0 8px;margin:0 0 18px">CRS · Private companies · Research on public records</div>
-<h1>Four private companies, from the public record</h1><p class="lede">Each report opens with the latest reported valuation, then what the public record shows, what the company says, and what cannot be shown. Each has films: the company&rsquo;s own video and, where it exists, public-domain government footage.</p>
-<div class="crs-disclosure" style="font:15px/1.5 system-ui,sans-serif;color:#1a1a1a;background:#fff7e6;border:1px solid #e3b25a;border-radius:6px;padding:12px 16px;margin:0 0 22px"><b>Important: please read first.</b> This page is an experimental test of gathering information from public records. It is for information only, and it is open until 25 December 2026.<ul style="margin:8px 0 0;padding-left:20px"><li>It is not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.</li><li>It is not an offer to sell, or a request for an offer to buy, any security. Shares of private companies are generally open only to eligible investors, and they can be hard or impossible to sell.</li><li>It gives no view on what any company is worth. Any valuation shown is a figure reported by others (the company, the press or fund filings) and has not been verified.</li><li>It may be incomplete, wrong or out of date. It speaks as of the date shown and will not be updated.</li><li>No company named here has reviewed or approved this page, and CRS is not paid by any of them.</li><li>Films are the company&rsquo;s own (its claims) or US government footage in the public domain. Neither implies endorsement.</li><li>Do your own research, and speak with a licensed professional before any investment decision.</li></ul></div>
-<div class="grid"><div class="card"><h2>Shield AI</h2><p class="asof">As of 2026-12-17. Public records only.</p><p><b>Latest reported valuation: $28.8 billion, announced by the company on 5 November 2026</b> [S1] and reported by Washington Technology [S2].</p><p><a class="btn" href="reports/shield-ai.html">Read the report and watch the films</a></p></div><div class="card"><h2>Anduril</h2><p class="asof">As of 2026-12-17. Public records only.</p><p><b>Latest reported valuation: about $90 billion, or $94.80 a share.</b> CNBC reported it on 14 October 2026, following Bloomberg, and says the company confirmed the report [S1].</p><p><a class="btn" href="reports/anduril.html">Read the report and watch the films</a></p></div><div class="card"><h2>Blue Origin</h2><p class="asof">As of 2026-12-17. Public records only.</p><p><b>Latest reported valuation: about $140 billion, announced by the company on 7 December 2026.</b> CNBC [S1] and Reuters [S2] reported it that day.</p><p><a class="btn" href="reports/blue-origin.html">Read the report and watch the films</a></p></div><div class="card"><h2>Apptronik</h2><p class="asof">As of 2026-12-17. Public records only.</p><p><b>Latest reported valuation: about $5 billion to more than $5.5 billion, set by the round announced on 11 February 2026.</b> TechCrunch put it at about $5.3 billion including the new money [S1]. Bloomberg said over $5.5 billion [S2], and CNBC said $5 billion [S3]. The company gave no dollar figure, only &quot;a 3x multiple of the Series A valuation&quot; [S4].</p><p><a class="btn" href="reports/apptronik.html">Read the report and watch the films</a></p></div></div>
-<div class="crs-legal" style="font:13px/1.5 system-ui,sans-serif;color:#5b6475;border-top:1px solid #d5dae3;margin-top:32px;padding-top:12px">CRS, the Conviction Research System. Research on public records. Not investment advice. Nothing on this page is an offer of any security or service. Films play from YouTube and DVIDS, not from this site.</div>
-</main>
+<header class="top">
+<div class="wrap topin">
+<a class="mark" href="index.html" aria-label="CRS, Conviction Research System: all four reports"><svg class="sealmark" data-fp="c13fd8dc" data-size="34" aria-hidden="true" viewBox="0 0 100 100" width="30" height="30"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="5"></circle><line x1="50" y1="30" x2="50" y2="9" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="53.90180644032257" y1="30.38429439193539" x2="57.99870320266126" y2="9.78780350346755" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="61.86318640331778" y1="21.35973449215011" x2="65.69002072696868" y2="12.120939167037243" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="67.22267722360768" y1="24.224442018621097" x2="72.77837955380369" y2="15.909745895595648" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="71.92031021678298" y1="28.079689783217027" x2="78.99137802864846" y2="21.008621971351555" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="75.77555798137891" y1="32.77732277639233" x2="84.09025410440435" y2="27.22162044619631" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="78.64026550784989" y1="38.13681359668222" x2="87.87906083296275" y2="34.30997927303132" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="69.61570560806462" y1="46.09819355967743" x2="90.21219649653244" y2="42.00129679733874" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="81" y1="50" x2="91" y2="50" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="80.40434369250013" y1="56.047799982499974" x2="90.21219649653244" y2="57.99870320266126" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="68.47759065022574" y1="57.6536686473018" x2="87.87906083296275" y2="65.69002072696868" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="66.62939224605091" y1="61.11140466039204" x2="84.09025410440435" y2="72.77837955380369" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="64.14213562373095" y1="64.14213562373095" x2="78.99137802864846" y2="78.99137802864844" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="61.11140466039204" y1="66.62939224605091" x2="72.77837955380369" y2="84.09025410440435" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="57.6536686473018" y1="68.47759065022574" x2="65.69002072696868" y2="87.87906083296275" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="53.901806440322574" y1="69.61570560806462" x2="57.99870320266127" y2="90.21219649653244" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="50" y1="70" x2="50" y2="91" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="46.09819355967743" y1="69.61570560806462" x2="42.00129679733874" y2="90.21219649653244" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.13681359668222" y1="78.64026550784989" x2="34.30997927303132" y2="87.87906083296275" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.88859533960796" y1="66.62939224605091" x2="27.22162044619632" y2="84.09025410440437" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="35.85786437626905" y1="64.14213562373095" x2="21.008621971351555" y2="78.99137802864846" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="24.224442018621094" y1="67.22267722360766" x2="15.909745895595641" y2="72.77837955380369" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="21.359734492150118" y1="61.8631864033178" x2="12.12093916703725" y2="65.6900207269687" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="19.59565630749986" y1="56.04779998249999" x2="9.78780350346755" y2="57.998703202661275" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="30" y1="50" x2="9" y2="50.00000000000001" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="30.38429439193539" y1="46.09819355967743" x2="9.78780350346755" y2="42.00129679733874" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="21.359734492150114" y1="38.13681359668221" x2="12.12093916703725" y2="34.30997927303131" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="33.37060775394909" y1="38.88859533960796" x2="15.909745895595634" y2="27.22162044619632" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="35.85786437626905" y1="35.85786437626905" x2="21.008621971351545" y2="21.008621971351555" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.88859533960796" y1="33.370607753949095" x2="27.22162044619631" y2="15.909745895595648" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.1368135966822" y1="21.359734492150118" x2="34.309979273031296" y2="12.12093916703725" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="43.95220001750001" y1="19.59565630749986" x2="42.001296797338725" y2="9.787803503467558" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><circle cx="50" cy="50" r="7" fill="none" stroke="currentColor" stroke-width="4"></circle></svg><span class="brand"><b>CRS</b><span>Conviction Research System</span></span></a>
+<nav class="tabs" aria-label="Reports"><a class="all" href="index.html" aria-current="page">All four</a><a href="reports/shield-ai.html">Shield AI</a><a href="reports/anduril.html">Anduril</a><a href="reports/blue-origin.html">Blue Origin</a><a href="reports/apptronik.html">Apptronik</a></nav>
 </div>
+</header><details class="notice wrap" id="notice">
+<summary><span class="nicon" aria-hidden="true">!</span><span class="ntext"><b>Important: please read first.</b> <span>Not investment advice.</span> <span class="nopen">This link works until 25 December 2026.</span></span><span class="nmore">Read the notice</span></summary>
+<div class="nbody"><p><b>Important: please read first.</b> This page is an experimental test of gathering information from public records. It is for information only, and it is open until 25 December 2026.</p><ul><li>It is not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.</li><li>It is not an offer to sell, or a request for an offer to buy, any security. Shares of private companies are generally open only to eligible investors, and they can be hard or impossible to sell.</li><li>It gives no view on what any company is worth. Any valuation shown is a figure reported by others (the company, the press or fund filings) and has not been verified.</li><li>It may be incomplete, wrong or out of date. It speaks as of the date shown and will not be updated.</li><li>No company named here has reviewed or approved this page, and CRS is not paid by any of them.</li><li>Films are the company’s own (its claims) or US government footage in the public domain. Neither implies endorsement.</li><li>Do your own research, and speak with a licensed professional before any investment decision.</li></ul></div>
+</details><main>
+<section class="ihero wrap"><h1>Four private companies, from the public record</h1><div><p class="lede ui">What each company does, on film. Three takeaways. The latest reported valuation. Then the full report.</p><p class="iasof">As of 17 December 2026. Public records only: SEC filings, fund reports, federal award records and press reports. Every source is listed.</p></div></section>
+<section class="cos wrap"><a class="co" href="reports/shield-ai.html">
+<span class="cotop"><span class="cohead"><span class="coname">Shield AI</span><span class="codoes">Military drones and the software that flies them.</span></span>
+<span class="cothumb"><img src="assets/posters/dvids-995397.jpg" alt="" loading="lazy" decoding="async"><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="fdur">4 films</span></span></span>
+<span class="cot"><span class="ck">Three key takeaways</span><span class="c3"><b>50+ crashes</b><span>Safety is a live issue</span></span><span class="c3"><b>About $300m</b><span>2025 revenue, by the company’s account</span></span><span class="c3"><b>Almost 15 months</b><span>How late the last SEC notice came</span></span></span>
+<span class="cov"><span class="ck">Latest reported valuation</span><span class="cvrow"><span class="vnum">$28.8 billion</span><span class="cnote">Priced round. Closing not shown</span></span></span>
+<span class="cofoot"><span class="go">Open the report</span></span>
+</a><a class="co" href="reports/anduril.html">
+<span class="cotop"><span class="cohead"><span class="coname">Anduril</span><span class="codoes">Weapons for the US and its allies: drone fighters, counter-drone systems, undersea drones, missiles.</span></span>
+<span class="cothumb"><img src="assets/posters/dvids-949666.jpg" alt="" loading="lazy" decoding="async"><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="fdur">4 films</span></span></span>
+<span class="cot"><span class="ck">Three key takeaways</span><span class="c3"><b>$0</b><span>The &quot;$20 billion&quot; Army contract is a ceiling</span></span><span class="c3"><b>$2.0 billion</b><span>The company&#x27;s 2025 revenue claim has outside support</span></span><span class="c3"><b>$996.5m</b><span>The drone-fighter money has not come</span></span></span>
+<span class="cov"><span class="ck">Latest reported valuation</span><span class="cvrow"><span class="vnum"><span class="vabout">about</span> $90 billion</span><span class="cnote">Employee share sale. No new money</span></span></span>
+<span class="cofoot"><span class="go">Open the report</span></span>
+</a><a class="co" href="reports/blue-origin.html">
+<span class="cotop"><span class="cohead"><span class="coname">Blue Origin</span><span class="codoes">Rockets, rocket engines and a Moon lander for NASA crews.</span></span>
+<span class="cothumb"><img class="yt" src="https://i.ytimg.com/vi/lVvURVG_b10/mqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="fdur">4 films</span></span></span>
+<span class="cot"><span class="ck">Three key takeaways</span><span class="c3"><b>Until January 2027</b><span>The rocket is grounded</span></span><span class="c3"><b>$2.59 billion</b><span>NASA is the firmest support</span></span><span class="c3"><b>$155m to $160m</b><span>Its last flight failed the customer</span></span></span>
+<span class="cov"><span class="ck">Latest reported valuation</span><span class="cvrow"><span class="vnum"><span class="vabout">about</span> $140 billion</span><span class="cnote">Priced round. The company says closed</span></span></span>
+<span class="cofoot"><span class="go">Open the report</span></span>
+</a><a class="co" href="reports/apptronik.html">
+<span class="cotop"><span class="cohead"><span class="coname">Apptronik</span><span class="codoes">Apollo, a humanoid robot for warehouses and car plants. Not yet a product.</span></span>
+<span class="cothumb"><img class="yt" src="https://i.ytimg.com/vi/iPyxwELiD9Q/mqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="fdur">3 films</span></span></span>
+<span class="cot"><span class="ck">Three key takeaways</span><span class="c3"><b>Up to 1,000 robots</b><span>The biggest commercial plan is not an order</span></span><span class="c3"><b>2024 → 2026 → 2027</b><span>The date for a commercial robot has moved twice</span></span><span class="c3"><b>65%</b><span>A new US rule turns on where robots are made</span></span></span>
+<span class="cov"><span class="ck">Latest reported valuation</span><span class="cvrow"><span class="vnum"><span class="vabout">about</span> $5 billion <span class="vrange"><span class="vabout">to more than</span> $5.5 billion</span></span><span class="cnote">Priced round. Valuation from press only</span></span></span>
+<span class="cofoot"><span class="go">Open the report</span></span>
+</a></section>
+</main><footer class="foot"><div class="wrap">
+<p class="legal">CRS, the Conviction Research System. Research on public records. Not investment advice. Nothing on this page is an offer of any security or service. Company films play from the company&rsquo;s own YouTube channel and are the company&rsquo;s word, not checked here. US government films (DVIDS, public domain) play from this site. The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.</p>
+</div></footer></div>
+<dialog class="lb" id="lb" aria-label="Film player"><div class="lbin"><button type="button" class="lbx" id="lbx" aria-label="Close the film">Close ✕</button><div class="lbscreen" id="lbscreen"></div><div class="lbcap" id="lbcap"></div></div></dialog>
 <script>(function(){var c=Date.parse("2026-12-25T23:59:59-07:00");if(Date.now()<c){document.getElementById("crs-closed").remove();document.getElementById("crs-open").hidden=false;}})();</script>
+<script>(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Film pictures from YouTube: if one does not load, the tile keeps its plain green face.
+  $$('img.yt').forEach(function (img) {
+    var gone = function () { img.classList.add('gone'); };
+    img.addEventListener('error', gone);
+    img.addEventListener('load', function () { if (img.naturalWidth && img.naturalWidth < 200) gone(); });
+    if (img.complete && !img.naturalWidth) gone();
+  });
+
+  // One button shows or hides every source and citation.
+  var srcbtn = $('#srcbtn');
+  function setSources(on) {
+    document.body.classList.toggle('src-on', on);
+    if (srcbtn) {
+      srcbtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      srcbtn.textContent = on ? 'Hide sources & citations' : 'Show sources & citations';
+    }
+  }
+  if (srcbtn) srcbtn.addEventListener('click', function () { setSources(!document.body.classList.contains('src-on')); });
+
+  // Open all / close all sections.
+  var openall = $('#openall');
+  if (openall) openall.addEventListener('click', function () {
+    var on = openall.getAttribute('aria-pressed') !== 'true';
+    $$('details.sec').forEach(function (d) { d.open = on; });
+    openall.setAttribute('aria-pressed', on ? 'true' : 'false');
+    openall.textContent = on ? 'Close all' : 'Open all';
+  });
+
+  // A citation tag opens the source list at that source.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.cref');
+    if (!a) return;
+    var li = document.getElementById(a.getAttribute('href').slice(1));
+    if (!li) return;
+    e.preventDefault();
+    setSources(true);
+    var sec = $('#sources');
+    if (sec) sec.open = true;
+    li.scrollIntoView({ block: 'center' });
+    li.style.background = '#fdf3dc';
+    setTimeout(function () { li.style.background = ''; }, 2400);
+  });
+
+  // A link to a section opens it.
+  function openHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (id.indexOf('src-') === 0) { setSources(true); var s = $('#sources'); if (s) s.open = true; }
+    var d = el.closest('details.sec');
+    if (d) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+
+  // Film player: a tile opens the film large.
+  var lb = $('#lb'), screen = $('#lbscreen'), cap = $('#lbcap'), lbx = $('#lbx');
+  function closeFilm() {
+    if (!lb) return;
+    screen.innerHTML = '';
+    if (lb.open) lb.close();
+  }
+  function openFilm(btn) {
+    var kind = btn.getAttribute('data-kind'), title = btn.getAttribute('data-title');
+    var player;
+    if (kind === 'gov') {
+      player = document.createElement('video');
+      player.controls = true; player.autoplay = true; player.playsInline = true;
+      player.src = btn.getAttribute('data-src');
+      var p = $('img', btn); if (p) player.poster = p.src;
+    } else {
+      player = document.createElement('iframe');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+    }
+    player.title = title;
+    screen.innerHTML = '';
+    screen.appendChild(player);
+    var tag = btn.getAttribute('data-tag'), dur = btn.getAttribute('data-dur');
+    var credit = $('template.fcredit', btn);
+    cap.innerHTML = '';
+    var t = document.createElement('span'); t.className = 'ftag ' + kind; t.textContent = tag; cap.appendChild(t);
+    if (dur) { var d = document.createElement('span'); d.className = 'ldur'; d.textContent = dur; cap.appendChild(d); }
+    var b = document.createElement('b'); b.textContent = title; cap.appendChild(b);
+    if (credit) { var c = document.createElement('span'); c.innerHTML = credit.innerHTML; cap.appendChild(c); }
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+  }
+  $$('button.film').forEach(function (btn) { btn.addEventListener('click', function () { openFilm(btn); }); });
+  if (lbx) lbx.addEventListener('click', closeFilm);
+  if (lb) {
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeFilm(); });
+    lb.addEventListener('close', function () { screen.innerHTML = ''; });
+    lb.addEventListener('cancel', function () { screen.innerHTML = ''; });
+  }
+
+  // Paper: print the whole report, sources included.
+  window.addEventListener('beforeprint', function () {
+    $$('details.sec').forEach(function (d) { d.open = true; });
+    setSources(true);
+  });
+})();
+</script>
 </body>
 </html>
