@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Shield AI: the public record (reading copy)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  body{font-family:Georgia,'Times New Roman',serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1b1b1b}
+  h1{font-size:1.9rem;margin-bottom:.2rem} h2{font-size:1.25rem;margin-top:2rem;border-top:1px solid #ccc;padding-top:.8rem}
+  table{border-collapse:collapse;font-size:.9rem} td,th{border:1px solid #ddd;padding:.25rem .45rem;vertical-align:top}
+  .copy-note{font-size:.85rem;color:#555;border:1px solid #ddd;padding:.5rem .7rem;margin:1rem 0}
+  .films{border-left:4px solid #8a8a8a;background:#f6f6f4;padding:.6rem .9rem;margin:1.2rem 0}
+  .films.company{border-left-color:#b5651d} .films.record{border-left-color:#2f5d8a}
+  .films .label{font-weight:bold;font-size:.9rem}
+  .film{margin:.8rem 0} .film .screen{width:100%;aspect-ratio:16/9;border:0}
+  .film .meta{font-size:.85rem} .film .print{display:none}
+  @media print{.film .screen,.film > .meta{display:none}.film .print{display:flex;gap:.8rem;align-items:center}.film .print img{width:24mm;height:24mm}
+   a{color:#1b1b1b;text-decoration:none} body{margin:0;max-width:none}}
+  </style>
+</head>
+<body>
+<div id="crs-closed" style="font:17px/1.5 system-ui,sans-serif;color:#14284b;max-width:36em;margin:48px auto;padding:0 16px"><b>CRS · Private companies</b><br>This page was open for a limited time and is now closed.</div>
+<div id="crs-open" hidden>
+<div class="crs-bar" style="font:600 14px/1.4 system-ui,sans-serif;letter-spacing:.04em;color:#14284b;border-bottom:2px solid #14284b;padding:0 0 8px;margin:0 0 18px">CRS · Private companies · Research on public records · <a href="../index.html" style="color:#14284b">All four reports</a></div>
+<div class="crs-disclosure" style="font:15px/1.5 system-ui,sans-serif;color:#1a1a1a;background:#fff7e6;border:1px solid #e3b25a;border-radius:6px;padding:12px 16px;margin:0 0 22px"><b>Important: please read first.</b> This page is an experimental test of gathering information from public records. It is for information only, and it is open until 25 December 2026.<ul style="margin:8px 0 0;padding-left:20px"><li>It is not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.</li><li>It is not an offer to sell, or a request for an offer to buy, any security. Shares of private companies are generally open only to eligible investors, and they can be hard or impossible to sell.</li><li>It gives no view on what any company is worth. Any valuation shown is a figure reported by others (the company, the press or fund filings) and has not been verified.</li><li>It may be incomplete, wrong or out of date. It speaks as of the date shown and will not be updated.</li><li>The company has not reviewed or approved this page, and CRS is not paid by it.</li><li>Films are the company&rsquo;s own (its claims) or US government footage in the public domain. Neither implies endorsement.</li><li>Do your own research, and speak with a licensed professional before any investment decision.</li></ul></div>
+<h1 id="shield-ai">Shield AI</h1>
+<p>As of 2026-12-17. Public records only.</p>
+<div class="copy-note">
+Reading copy with films, made 18 Dec 2026. The text is the sealed report
+unchanged (sha256 8401680a05e0e916); only the film boxes are added. This
+is not the copy scored in the blind tests. Public records only. Not a
+view on value. Not advice.
+</div>
+<h2 id="page-one">1. Page one</h2>
+<p><strong>Latest reported valuation: $28.8 billion, announced by the
+company on 5 November 2026</strong> [S1] and reported by Washington
+Technology [S2]. - <strong>Kind:</strong> a priced round, a $1 billion
+Series H, counting the new money. It comes with $1 billion of
+"structured equity" from Blackstone funds and $500 million of debt [S1].
+- <strong>Closed? Not shown.</strong> The company said it "is raising"
+the money, mainly to acquire the radar maker Echodyne for up to $5.3
+billion. That purchase should close in early 2027 [S1]. - <strong>Newer
+readings, of other kinds:</strong> a resale marketplace showed $242.94 a
+share on 16 December 2026 [S3]. One fund carried its common shares at
+about $155 on 30 November [S4].</p>
+<p>What matters most in the record: 1. <strong>The reported valuation
+has moved fast.</strong> It was $12.7 billion, also counting new money,
+in March 2026 [S5]. 2. <strong>The two largest rounds left no notice
+with the SEC</strong> [S6]. The last one filed covers a sale that began
+in February 2025, and came almost 15 months later [S7]. The normal limit
+is 15 days [S8]. 3. <strong>Revenue was about $300 million in 2025, by
+the company's account</strong> (Fortune) [S9]. US awards total $106.8
+million over all years in the public database [S10]. 4. <strong>Safety
+is a live issue.</strong> Reuters reported more than 50 crashes in an
+internal fleet of about 200 V-BAT drones in 18 months, a finger injury
+and a whistleblower complaint [S11]. 5. <strong>The next aircraft has
+not flown.</strong> X-BAT is due to fly free in February or March 2027,
+after a delay [S12]. 6. <strong>Who runs it:</strong> Gary Steele, chief
+executive since May 2025 [S9]. Founders Ryan Tseng and Brandon Tseng
+both hold the title of president; the third founder is Andrew Reiter
+[S13].</p>
+<h2 id="what-the-public-record-shows">2. What the public record
+shows</h2>
+<p><strong>SEC number: 0001675769 (Shield AI Inc).</strong> Found by
+searching the SEC's filer list for the name [S14]. It has 27 matching
+lines. The other 26 appear, from their names, to be investment vehicles.
+This one is the operating company: a Delaware company at 600 West
+Broadway, San Diego, filing its own notices [S6].</p>
+<p>Two fund filings name a "Shield AI Holdings, Inc." instead [S4][S15].
+The filer list has no line for that name [S14]. An investor should ask
+which company issues the shares.</p>
+<p><strong>Its own notices of share sales (Form D)</strong> [S6]:</p>
+<table>
+<thead>
+<tr>
+<th>Filed</th>
+<th>Form</th>
+<th>First sale</th>
+<th>Offered</th>
+<th>Sold</th>
+<th>Investors</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 May 2026</td>
+<td>D</td>
+<td>7 Feb 2025</td>
+<td>$591.8m</td>
+<td>$591.8m</td>
+<td>32</td>
+<td>[S7]</td>
+</tr>
+<tr>
+<td>8 Jan 2024</td>
+<td>D/A</td>
+<td>13 Sep 2023</td>
+<td>$305.0m</td>
+<td>$281.3m</td>
+<td>21</td>
+<td>[S16]</td>
+</tr>
+<tr>
+<td>27 Oct 2023</td>
+<td>D/A</td>
+<td>13 Sep 2023</td>
+<td>$225.0m</td>
+<td>$199.2m</td>
+<td>20</td>
+<td>[S17]</td>
+</tr>
+<tr>
+<td>22 Sep 2023</td>
+<td>D</td>
+<td>13 Sep 2023</td>
+<td>$150.0m</td>
+<td>$114.4m</td>
+<td>5</td>
+<td>[S18]</td>
+</tr>
+<tr>
+<td>31 May 2022</td>
+<td>D</td>
+<td>16 May 2022</td>
+<td>$150.0m</td>
+<td>$73.0m</td>
+<td>11</td>
+<td>[S19]</td>
+</tr>
+<tr>
+<td>12 Nov 2020</td>
+<td>D</td>
+<td>27 Oct 2020</td>
+<td>$75.0m</td>
+<td>$52.9m</td>
+<td>13</td>
+<td>[S20]</td>
+</tr>
+<tr>
+<td>14 Aug 2019</td>
+<td>D</td>
+<td>13 Aug 2019</td>
+<td>$25.0m</td>
+<td>$22.2m</td>
+<td>6</td>
+<td>[S21]</td>
+</tr>
+<tr>
+<td>31 Dec 2018</td>
+<td>D</td>
+<td>20 Dec 2018</td>
+<td>$10.0m</td>
+<td>$10.0m</td>
+<td>5</td>
+<td>[S22]</td>
+</tr>
+<tr>
+<td>28 Mar 2017</td>
+<td>D</td>
+<td>21 Mar 2017</td>
+<td>$10.5m</td>
+<td>$10.5m</td>
+<td>11</td>
+<td>[S23]</td>
+</tr>
+<tr>
+<td>31 May 2016</td>
+<td>D</td>
+<td>19 May 2016</td>
+<td>$2.6m</td>
+<td>$2.6m</td>
+<td>19</td>
+<td>[S24]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The three 2023 and 2024 lines are one offering, updated twice, so
+they are not added together.</li>
+<li><strong>The 2026 notice appears to be the Series F-1.</strong> Its
+first sale date is the day a lender acquired Series F-1 shares [S25]. It
+is not the March 2026 round. On revenue it says "Decline to Disclose"
+[S7].</li>
+<li><strong>No notice was found for the Series G or Series H</strong>
+[S6]. Some rounds never produce one, so this does not show that the
+money was not raised.</li>
+</ul>
+<p><strong>Funds and lenders that hold it.</strong> Each value is the
+holder's own mark, not a market price. The share classes differ, so the
+prices should not be set against each other.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Holder</th>
+<th>As of</th>
+<th>Position</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hercules Capital [S25]</td>
+<td>30 Sep 2026</td>
+<td>Senior secured loan, $148.1m principal, due Feb 2029</td>
+<td>$151.7m</td>
+</tr>
+<tr>
+<td>Hercules Capital [S25]</td>
+<td>30 Sep 2026</td>
+<td>28,900 Series F-1 shares</td>
+<td>$2.8m, or $97.75 each</td>
+</tr>
+<tr>
+<td>ARK Venture Fund [S26]</td>
+<td>31 Jul 2026</td>
+<td>143,760 shares in three lines, one labelled "Tender"</td>
+<td>$22.1m, or $153.68 each</td>
+</tr>
+<tr>
+<td>Destiny Tech100, through a vehicle [S27]</td>
+<td>30 Sep 2026</td>
+<td>Series F-1; cost $16.2m</td>
+<td>$31.9m</td>
+</tr>
+<tr>
+<td>Powerlaw Corp., through a vehicle [S15]</td>
+<td>30 Sep 2026</td>
+<td>Cost $26.1m, from June 2026</td>
+<td>$25.1m</td>
+</tr>
+<tr>
+<td>Fundrise Innovation Fund [S4]</td>
+<td>30 Nov 2026</td>
+<td>About 33,000 common shares</td>
+<td>$5.1m, or about $155 each</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>One holder's mark over time:</strong> Hercules carried the
+same 28,900 Series F-1 shares at $1.28 million on 31 December 2025 and
+$2.83 million on 30 September 2026, a rise of $1.54 million (arithmetic)
+[S25].</li>
+<li><strong>Lenders come first.</strong> The Hercules loan grew from
+$116.7 million to $148.1 million in the same nine months [S25]. It ranks
+ahead of every shareholder.</li>
+</ul>
+<p><strong>US government awards, as amounts committed to the
+company.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fiscal year</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022 [S28]</td>
+<td>$16.9m</td>
+</tr>
+<tr>
+<td>2023 [S29]</td>
+<td>$6.0m</td>
+</tr>
+<tr>
+<td>2024 [S30]</td>
+<td>$13.1m</td>
+</tr>
+<tr>
+<td>2025 [S31]</td>
+<td>$14.1m</td>
+</tr>
+<tr>
+<td>2026 [S32]</td>
+<td>$49.3m</td>
+</tr>
+<tr>
+<td>All years, 103 transactions [S10]</td>
+<td>$106.8m</td>
+</tr>
+</tbody>
+</table>
+<p>From 2025 to 2026 the amount rose by $35.1 million (arithmetic)
+[S31][S32].</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Contract</th>
+<th>Agency</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V-BAT service for Coast Guard cutters, June 2024 to Sept 2029
+[S33]</td>
+<td>Coast Guard</td>
+<td>ceiling $229.3m, up from $198.1m when announced [S34]; nothing
+committed on the umbrella contract itself</td>
+</tr>
+<tr>
+<td>Order under it for extra sensors, 28 Sep 2026 [S35]</td>
+<td>Coast Guard</td>
+<td>$4.7m</td>
+</tr>
+<tr>
+<td>V-BAT aircraft, 3 Sep 2025 [S36]</td>
+<td>Navy</td>
+<td>$11.6m</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The database may miss classified, subcontract and special-agreement
+work.</li>
+<li><strong>Echodyne brings a ceiling, not an order.</strong> In
+September 2026 a Pentagon counter-drone group gave it a contract worth
+up to $250 million. Nine other firms hold similar ones, seven of them
+for $500 million [S37].</li>
+<li><strong>The Navy surveillance pool is shared.</strong>
+AeroVironment, a listed rival, says it was picked for the same kind of
+work [S38].</li>
+<li><strong>The Air Force contest goes on.</strong> In June 2026 the Air
+Force gave production options for the software that flies its drone
+fighters to three firms: Shield AI, Anduril and Collins. Each got six
+months. The field then drops to two or one, with a single choice in
+summer 2027 [S39].</li>
+<li><strong>The stopgap budget runs to 19 March 2027.</strong> Its final
+text has no mention of drone fighters or autonomy, in two searches
+[S40].</li>
+</ul>
+<p><strong>Other records.</strong> A former product manager sued the
+company and a senior director in federal court in Texas in May 2026. The
+suit alleges harassment, and says safety and fraud concerns were not
+properly dealt with [S41]. These are claims, not findings.</p>
+<div class="films record">
+<div class="label">
+On film: government footage, public domain.
+</div>
+<div class="meta">
+The web copy plays these clips; a printed copy reaches them by the link
+or the code. The appearance of U.S. Department of War (DoW) visual
+information does not imply or constitute DoW endorsement.
+</div>
+<div class="film">
+<iframe class="screen" src="https://www.dvidshub.net/video/embed/995397" title="B-Roll: 11th MEU Marines, Sailors and Contractors Conduct V-BAT Flight Aboard USS Portland" loading="lazy" allowfullscreen>
+</iframe>
+<div class="meta">
+B-Roll: 11th MEU Marines, Sailors and Contractors Conduct V-BAT Flight
+Aboard USS Portland. U.S. Marine Corps video on DVIDS. Public domain.
+<a href="https://www.dvidshub.net/video/995397">www.dvidshub.net/video/995397</a>
+</div>
+<div class="print">
+<img alt="QR code for https://www.dvidshub.net/video/995397" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5OSIgaGVpZ2h0PSI5OSIgY2xhc3M9InNlZ25vIj48cGF0aCB0cmFuc2Zvcm09InNjYWxlKDMpIiBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMwMDAiIGQ9Ik0yIDIuNWg3bTEgMGg0bTIgMGgxbTMgMGgzbTEgMGg3bS0yOSAxaDFtNSAwaDFtMSAwaDNtMSAwaDJtMiAwaDNtMSAwaDFtMSAwaDFtNSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0zIDBoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgybTQgMGgybTEgMGgxbTIgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMiAwaDFtMSAwaDFtMiAwaDJtMSAwaDNtMiAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW01IDBoMW00IDBoMW0xIDBoMW00IDBoMm0yIDBoMW01IDBoMW0tMjkgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yMSAxaDFtMyAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtLTIwIDFoMW0xIDBoMm0xIDBoM20xIDBoM20xIDBoMW0zIDBoMW00IDBoMW0yIDBoMW0xIDBoMm0tMjcgMWgxbTEgMGgybTEgMGgxbTEgMGgxbTIgMGgybTMgMGgzbTEgMGg0bTMgMGgxbS0yOSAxaDFtMSAwaDFtMiAwaDRtMSAwaDFtMSAwaDJtMiAwaDFtMSAwaDFtMSAwaDJtMSAwaDJtMSAwaDJtLTI4IDFoMW0yIDBoMm01IDBoM201IDBoMW0zIDBoM20zIDBoMW0tMjkgMWgybTQgMGgybTMgMGgybTEgMGg0bTcgMGgybS0yNyAxaDFtMyAwaDFtMiAwaDFtNCAwaDFtMSAwaDJtMSAwaDNtMSAwaDNtMiAwaDNtLTI3IDFoMm0yIDBoMm0xIDBoMm0yIDBoMW0zIDBoOG0xIDBoM20tMjggMWg0bTIgMGgxbTMgMGgxbTIgMGgybTIgMGgxbTEgMGg1bTIgMGgxbS0yOCAxaDFtMyAwaDFtMSAwaDRtMSAwaDFtMiAwaDNtMSAwaDFtMiAwaDFtMiAwaDJtMSAwaDFtLTI3IDFoMW03IDBoM20yIDBoNG0yIDBoMW0yIDBoMW0xIDBoM20tMjggMWgxbTEgMGgybTIgMGgxbTMgMGgxbTIgMGg0bTEgMGgxbTIgMGgzbTIgMGgxbS0yNSAxaDRtMiAwaDFtNCAwaDJtMiAwaDJtMSAwaDJtNCAwaDFtLTI2IDFoNm0xIDBoMW0xIDBoMW0xIDBoNG0xIDBoMm0xIDBoN20tMTkgMWgxbTEgMGgybTYgMGgxbTEgMGgxbTMgMGg1bS0yOSAxaDdtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDVtMSAwaDFtMSAwaDJtMSAwaDFtLTI4IDFoMW01IDBoMW0xIDBoM20yIDBoM200IDBoMW0zIDBoMm0xIDBoMm0tMjkgMWgxbTEgMGgzbTEgMGgxbTIgMGgxbTEgMGgybTQgMGgxbTIgMGg1bTEgMGgxbS0yNyAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtNSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDJtMiAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0xIDBoMm0xIDBoMW02IDBoMm0zIDBoMW0yIDBoMW0xIDBoMW0tMjkgMWgxbTUgMGgxbTMgMGgxbTIgMGgxbTIgMGgxbTIgMGgybTIgMGgxbTEgMGgxbTEgMGgxbS0yOCAxaDdtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDNtNCAwaDFtMSAwaDEiLz48L3N2Zz4K"/>
+<div class="meta">
+B-Roll: 11th MEU Marines, Sailors and Contractors Conduct V-BAT Flight
+Aboard USS Portland. U.S. Marine Corps video on DVIDS. Public
+domain.<br/>www.dvidshub.net/video/995397
+</div>
+</div>
+</div>
+<div class="film">
+<iframe class="screen" src="https://www.dvidshub.net/video/embed/850819" title="USS Michael Monsoor conducts flight operations with V-BAT 118" loading="lazy" allowfullscreen>
+</iframe>
+<div class="meta">
+USS Michael Monsoor conducts flight operations with V-BAT 118. U.S. Navy
+video on DVIDS. Public domain.
+<a href="https://www.dvidshub.net/video/850819">www.dvidshub.net/video/850819</a>
+</div>
+<div class="print">
+<img alt="QR code for https://www.dvidshub.net/video/850819" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5OSIgaGVpZ2h0PSI5OSIgY2xhc3M9InNlZ25vIj48cGF0aCB0cmFuc2Zvcm09InNjYWxlKDMpIiBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMwMDAiIGQ9Ik0yIDIuNWg3bTEgMGgzbTIgMGgybTMgMGgzbTEgMGg3bS0yOSAxaDFtNSAwaDFtMSAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtMSAwaDFtMSAwaDFtNSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0yIDBoMW0xIDBoNG0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTIgMGgxbTMgMGgzbTEgMGgxbTIgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtNCAwaDFtMiAwaDJtMSAwaDNtMiAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW01IDBoMW0zIDBoNG0yIDBoMW0xIDBoMm0yIDBoMW01IDBoMW0tMjkgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yMSAxaDNtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtLTIwIDFoMW0xIDBoMm0xIDBoM20yIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW00IDBoMW0yIDBoMW0xIDBoMm0tMjkgMWgybTYgMGg0bTEgMGgxbTMgMGgzbTEgMGg0bTMgMGgxbS0yOSAxaDNtMiAwaDJtMiAwaDFtMSAwaDNtNCAwaDFtMSAwaDJtMSAwaDJtMSAwaDJtLTI4IDFoMm01IDBoMm0zIDBoMW0zIDBoMW0xIDBoMW0zIDBoM20zIDBoMW0tMjkgMWgzbTMgMGg2bTIgMGg0bTcgMGgybS0yNSAxaDFtMiAwaDFtMSAwaDFtMSAwaDRtMSAwaDJtMSAwaDNtMSAwaDNtMiAwaDNtLTI4IDFoMW0xIDBoMm0xIDBoM200IDBoMW0zIDBoOG0xIDBoM20tMjYgMWgybTIgMGgzbTEgMGgxbTIgMGgzbTEgMGgxbTEgMGg1bTIgMGgxbS0yNSAxaDFtMSAwaDJtMSAwaDFtMiAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMiAwaDJtMSAwaDFtLTI1IDFoMW0xIDBoMW00IDBoMW0zIDBoNG0yIDBoMW0yIDBoMW0xIDBoM20tMjggMWgxbTIgMGgybTEgMGgybTEgMGgybTEgMGg0bTIgMGgxbTIgMGgzbTIgMGgxbS0yNSAxaDFtMSAwaDJtMyAwaDFtMiAwaDNtMiAwaDJtMSAwaDJtNCAwaDFtLTI2IDFoMW0yIDBoMW0xIDBoM20xIDBoMm0xIDBoM20xIDBoMm0xIDBoN20tMTkgMWgybTIgMGgxbTUgMGgxbTEgMGgxbTMgMGg1bS0yOSAxaDdtMSAwaDFtMiAwaDJtMSAwaDFtMSAwaDVtMSAwaDFtMSAwaDJtMSAwaDFtLTI4IDFoMW01IDBoMW0xIDBoMW0yIDBoNW00IDBoMW0zIDBoMm0xIDBoMm0tMjkgMWgxbTEgMGgzbTEgMGgxbTMgMGgzbTQgMGgxbTIgMGg1bTEgMGgxbS0yNyAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDJtMiAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0xIDBoMm0xIDBoMW0yIDBoMW0zIDBoMm0zIDBoMW0yIDBoMW0xIDBoMW0tMjkgMWgxbTUgMGgxbTMgMGgxbTEgMGgxbTMgMGgxbTIgMGgybTIgMGgxbTEgMGgxbTEgMGgxbS0yOCAxaDdtMSAwaDFtNiAwaDFtMiAwaDNtNCAwaDFtMSAwaDEiLz48L3N2Zz4K"/>
+<div class="meta">
+USS Michael Monsoor conducts flight operations with V-BAT 118. U.S. Navy
+video on DVIDS. Public domain.<br/>www.dvidshub.net/video/850819
+</div>
+</div>
+</div>
+</div>
+<h2 id="what-the-company-says">3. What the company says</h2>
+<ul>
+<li><strong>"$2.5 billion at a $28.8 billion valuation"</strong>
+(release, 5 November 2026) [S1]. No notice or fund mark at the new price
+was found.</li>
+<li><strong>Both companies "expect triple-digit revenue growth this
+fiscal year"</strong> (same release) [S1]. In March it told Fortune to
+expect more than 80% growth in 2026, or at least $540 million [S42]. No
+record supports or contradicts either.</li>
+<li><strong>More than half of this year's business would be
+foreign</strong> (chief executive, December 2025) [S9]. That would help
+explain the small US total. Recent orders fit it: Poland signed in June
+[S43] and Greece ordered more through a NATO agency in November [S44].
+Neither gave a size. On 9 December 2026 it announced an agreement with
+the Dutch economics ministry to share work with Dutch industry, with no
+amount given [S45].</li>
+<li><strong>It will bid for Taiwan's navy order</strong> (president,
+October 2026) [S46]. See section 4.</li>
+<li><strong>The Air Force gave it "a production contract"</strong> for
+drone fighter software (release, 17 June 2026) [S47]. Air &amp; Space
+Forces Magazine describes it as a production option with a six-month
+first stage [S39].</li>
+<li><strong>X-BAT has $400 million behind it: $200 million from the
+government and $200 million of its own</strong> (release, 8 October
+2026) [S48]. No record of the government half was found among the awards
+read.</li>
+<li><strong>X-BAT will hover on a tether by the end of 2026 and enter
+production in 2029</strong> (through DroneXL) [S12].</li>
+<li><strong>The V-BAT has a strong safety record, with only 10 customer
+"operational mishaps" since early 2025</strong> (to Reuters) [S11].
+Reuters's count covers the company's own fleet, so both can be
+true.</li>
+<li><strong>It can compete for up to $800 million of Navy surveillance
+orders</strong> (release, 20 April 2026) [S49]. That is a shared pool,
+not an order.</li>
+<li><strong>A new finance chief was named on 10 November 2026</strong>,
+five days after the round was announced [S50]. A different person held
+the post in March [S42]. The release gives no reason.</li>
+</ul>
+<div class="films company">
+<div class="label">
+Company video, their claims.
+</div>
+<div class="meta">
+Anything it says is the company's word, not checked here. Played from the company's own YouTube channel, Shield (@Shield_AI), which links to shield.ai. Not copied.
+</div>
+<div class="film">
+<iframe class="screen" src="https://www.youtube-nocookie.com/embed/FfYEy5SuYOo?rel=0" title="V-BAT: Deep Recce-Strike for GPS and Comms Denied Battlefields" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen>
+</iframe>
+<div class="meta">
+<b>V-BAT, the vertical take-off drone in service.</b> V-BAT: Deep Recce-Strike for GPS and Comms Denied Battlefields. Shield (@Shield_AI) on YouTube
+<a href="https://www.youtube.com/watch?v=FfYEy5SuYOo">www.youtube.com/watch?v=FfYEy5SuYOo</a>
+</div>
+</div>
+<div class="film">
+<iframe class="screen" src="https://www.youtube-nocookie.com/embed/53LfxCxgwfk?rel=0" title="X-BAT 001." loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen>
+</iframe>
+<div class="meta">
+<b>X-BAT, the jet the company says is coming.</b> X-BAT 001.. Shield (@Shield_AI) on YouTube
+<a href="https://www.youtube.com/watch?v=53LfxCxgwfk">www.youtube.com/watch?v=53LfxCxgwfk</a>
+</div>
+</div>
+</div>
+<h2 id="what-cannot-be-shown">4. What cannot be shown</h2>
+<ul>
+<li><strong>The share count.</strong> Two sites turn nearly the same
+price into very different totals: $242.94 a share is $30.55 billion on
+one [S3], and $239.43 is about $19.8 billion on the other [S51]. A third
+puts $194.22 a share at $16.05 billion for October [S52]. They must be
+using different counts. No filing read gives the true one.</li>
+<li><strong>Audited revenue, profit, cash or spending.</strong> Even the
+year is unclear: Fortune says the company changed the reporting period
+behind its 2025 figures [S9]. Sacra dates the $300 million to the year
+ended March 2025 [S53].</li>
+<li><strong>Whether the Series H money has been received.</strong> One
+research site says the financing goes ahead only if the Echodyne
+purchase does [S51]. The final close of the March round had a similar
+link to another purchase [S42]. That one, the simulation company
+Aechelon, was completed on 22 June 2026, according to Sacra [S53].</li>
+<li><strong>The terms of Blackstone's $1 billion</strong> [S1], and of
+its earlier $500 million of preferred equity [S5].</li>
+<li><strong>Taiwan's result.</strong> Liberty Times reported a tender
+for 280 drones worth about NT$36 billion [S54]. Army Recognition put the
+program at about $1.1 billion [S55]. Bids were due to open on 15
+December 2026. No result was found in two searches.</li>
+<li><strong>The Air Force's first cut of the three software
+firms.</strong> No news of it was found.</li>
+<li><strong>More money needed.</strong> Sacra says the chief executive
+plans to raise over $1 billion more in early 2027 for X-BAT [S53].</li>
+<li>The outcome of the whistleblower complaint and the lawsuit. The
+court papers were not read. One report that the company asked for a
+dismissal could not be opened [S56].</li>
+</ul>
+<h2 id="the-next-dated-records">5. The next dated records</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Record</th>
+<th>Expected</th>
+<th>What it would show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taiwan navy drone award, or a failed tender</td>
+<td>any day from 15 December 2026 [S54]</td>
+<td>Whether the largest order in sight goes ahead, and to whom</td>
+</tr>
+<tr>
+<td>Air Force's first cut of the three software firms</td>
+<td>around now to early 2027 [S39]</td>
+<td>Whether the company is still in the contest</td>
+</tr>
+<tr>
+<td>X-BAT tethered hover</td>
+<td>by the end of 2026 [S12]</td>
+<td>That the engine and controls work on a crane</td>
+</tr>
+<tr>
+<td>X-BAT free take-off and landing</td>
+<td>February or March 2027 [S12]</td>
+<td>Whether the aircraft's main claim is real</td>
+</tr>
+<tr>
+<td>Hercules Capital's annual report</td>
+<td>about February 2027 (estimate)</td>
+<td>The first lender mark after the November price</td>
+</tr>
+<tr>
+<td>ARK and Destiny holdings at 31 December 2026</td>
+<td>about late February to March 2027 (estimate)</td>
+<td>The first fund marks after the round was announced</td>
+</tr>
+<tr>
+<td>Echodyne closing</td>
+<td>early 2027 [S1]</td>
+<td>Whether the Series H money arrives</td>
+</tr>
+<tr>
+<td>End of the stopgap budget</td>
+<td>19 March 2027 [S40]</td>
+<td>Whether new US drone programs get money</td>
+</tr>
+<tr>
+<td>A new Form D</td>
+<td>no date</td>
+<td>What was sold in the Series G or H</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-a-pm-would-do">6. What a PM would do</h2>
+<p><strong>Watch trigger: two events, with a review on 31 March
+2027.</strong> - The Echodyne closing, due in early 2027 [S1]. The
+record to watch is a notice or fund filing that shows Series H shares
+issued at the November price. - X-BAT's first free take-off and landing,
+due in February or March 2027 [S12]. The record to watch is confirmation
+from the Navy, or from a report outside the company.</p>
+<p>Why these two: the new money is tied to a purchase that has not
+closed [S51], and the newest aircraft has not flown [S12].</p>
+<p><strong>Diligence step:</strong> ask the company, or anyone offering
+its shares, for five things: 1. the full share count after the Series H
+and Echodyne; 2. the name of the company that issues the shares, and the
+class on offer; 3. the terms of the Blackstone money; 4. audited
+accounts, with the dates of the fiscal year; 5. the crash log for the
+V-BAT.</p>
+<p>Without the first, a price per share cannot be turned into a company
+total, or the reverse.</p>
+<p><strong>What would prove this caution wrong (the falsifier):</strong>
+by 30 June 2027, both - the Echodyne purchase closes, and a notice or
+fund filing shows Series H shares issued at the November price; and -
+X-BAT completes a free vertical take-off and landing, confirmed by the
+Navy or by a report from outside the company.</p>
+<p>Together they would mean that the main risks named here had
+cleared.</p>
+<h2 id="people-founders-leaders-board">7. People: founders, leaders,
+board</h2>
+<p><strong>Founders.</strong> The first SEC notice, filed in May 2016,
+names three executives: Ryan Tseng, Brandon Tseng and Andrew Reiter
+[S24]. Fortune dates the start to 2015 [S9].</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Person</th>
+<th>Role, and since when</th>
+<th>What the record shows of earlier work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ryan Tseng</td>
+<td>Founder; officer and director on all ten notices since 2016
+[S24][S7]. Chief executive until May 2025 [S57]. Now president and
+strategy chief [S13]</td>
+<td>Founded WiPower, a wireless charging company that Qualcomm acquired
+(own word) [S58]. Fortune also reports the sale to Qualcomm [S9]</td>
+</tr>
+<tr>
+<td>Brandon Tseng</td>
+<td>Founder; officer and director on all ten notices [S24][S7]. Now
+president [S13]</td>
+<td>Seven years in the Navy, as a SEAL and surface warfare officer (own
+word) [S13]. No earlier company was found</td>
+</tr>
+<tr>
+<td>Andrew Reiter</td>
+<td>Founder; on the 2016 [S24] and 2018 [S22] notices as an executive.
+Now works on V-BAT navigation [S13]</td>
+<td>Worked at Draper Laboratory (own word) [S13]. Left after seven years
+and came back at the start of 2026 [S59]</td>
+</tr>
+<tr>
+<td>Gary Steele</td>
+<td>Chief executive and director since 13 May 2025 [S57]</td>
+<td>Led Splunk, and was its sole director when Cisco's purchase, worth
+about $28 billion, closed in March 2024 [S60]. Founded and ran
+Proofpoint (company's word) [S57]</td>
+</tr>
+<tr>
+<td>Matt Ofilos</td>
+<td>Finance chief, named 10 November 2026 [S50]</td>
+<td>Finance chief of Parsons, a listed contractor. Resigned on 23
+October 2026, effective 6 November [S61]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Other leaders</strong> (company's page, read 17 December
+2026) [S13]: Nathan Michael, technology; Frank Dimina, revenue; Michael
+Yang, legal; Armor Harris, aircraft, earlier at SpaceX; Christian
+Gutierrez, Hivemind software; Ignacio Sanz-Pastor, who co-founded
+Aechelon and ran it until the purchase; and Bob Harward, international
+business, a retired vice admiral who earlier led a Lockheed Martin
+unit.</p>
+<p><strong>What they promised, and what happened.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Who</th>
+<th>When</th>
+<th>Promise</th>
+<th>Record so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company</td>
+<td>Oct 2025</td>
+<td>X-BAT's first vertical flights in fall 2026 [S62]</td>
+<td>Slipped: free flight now February or March 2027 [S12]</td>
+</tr>
+<tr>
+<td>Brandon Tseng</td>
+<td>Dec 2026</td>
+<td>Tethered flights "by the end of the year" [S63]</td>
+<td>Open; no report of a hover was found</td>
+</tr>
+<tr>
+<td>Mr Steele</td>
+<td>Dec 2025</td>
+<td>Revenue up 70% to 100% each year, to $1 billion for 2028 [S9]</td>
+<td>Open; no audited figure exists in public</td>
+</tr>
+<tr>
+<td>Brandon Tseng and the finance chief then</td>
+<td>Mar 2026</td>
+<td>More than 80% revenue growth in 2026 [S42]</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Company</td>
+<td>Nov 2026</td>
+<td>Echodyne to close in early 2027 [S1]</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Changes, dated.</strong> - <strong>March 2017:</strong> Brian
+Losey is on the notice as an executive [S23], and is gone by December
+2018 [S22]. - <strong>13 May 2025:</strong> Mr Steele took over from
+Ryan Tseng as chief executive [S57]. - <strong>10 November
+2026:</strong> Mr Ofilos replaced Kingsley Afemikhe, who was finance
+chief in March [S42][S50].</p>
+<p><strong>The board.</strong> The notice of 1 May 2026 names twelve
+directors [S7].</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Director</th>
+<th>First on a notice</th>
+<th>Came with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ryan Tseng, Brandon Tseng</td>
+<td>May 2016 [S24]</td>
+<td>Founders</td>
+</tr>
+<tr>
+<td>Mr Levine</td>
+<td>March 2017 [S23]</td>
+<td>The Series A; general partner at Andreessen Horowitz, which led it
+[S64]</td>
+</tr>
+<tr>
+<td>Daniel Gwak</td>
+<td>November 2020 [S20]</td>
+<td>Not announced in what was read</td>
+</tr>
+<tr>
+<td>Doug Philippone</td>
+<td>May 2022 [S19]</td>
+<td>Not announced in what was read</td>
+</tr>
+<tr>
+<td>Andrew Berlin</td>
+<td>September 2023 [S18]</td>
+<td>Not announced in what was read</td>
+</tr>
+<tr>
+<td>Shivon Zilis</td>
+<td>September 2023 [S18]</td>
+<td>Announced by the company; at Neuralink then, and an early investor
+in the company [S65]</td>
+</tr>
+<tr>
+<td>Gaetano Crupi, Stephen Marcus</td>
+<td>October 2023 [S17]</td>
+<td>Not announced in what was read</td>
+</tr>
+<tr>
+<td>Gary Steele</td>
+<td>May 2026 [S7]</td>
+<td>Chief executive</td>
+</tr>
+<tr>
+<td>Keith Dunleavy</td>
+<td>May 2026 [S7]</td>
+<td>Not announced in what was read</td>
+</tr>
+<tr>
+<td>Greg Smith</td>
+<td>May 2026 [S7]</td>
+<td>Former finance chief of Boeing. Now chairman of American Airlines,
+whose 2026 proxy statement lists this seat [S66]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Announced since, not yet on a notice:</strong> David
+Mussafer, chairman of Advent, to join the board, with Todd Combs of
+JPMorganChase as an observer (March 2026) [S5].</li>
+<li><strong>Left:</strong> Satya Patel (on the notices from 2017 to
+2022) [S23][S19]. Bob Harward (2018 to 2022), now an executive
+[S22][S19][S13]. Thomas Tull, on the September 2023 notice [S18] and
+gone by October [S17]; a fund he led helped lead that round [S67].</li>
+</ul>
+<p><strong>What cannot be shown:</strong> who holds voting control, the
+rights attached to each share class, any plan for succession, and
+whether Mr Mussafer has taken the seat.</p>
+<h2 id="market-as-others-size-it">8. Market, as others size it</h2>
+<p><strong>Primary record: what the US government asked for and what
+Congress has done (fiscal 2027).</strong> None of it is final.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Budget line</th>
+<th>Requested</th>
+<th>House committee, June 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Air Force drone fighters, purchase [S68]</td>
+<td>$996.5 million</td>
+<td>$976.6 million</td>
+</tr>
+<tr>
+<td>Air Force drone fighters, advance purchase [S68]</td>
+<td>$150.5 million</td>
+<td>$150.5 million</td>
+</tr>
+</tbody>
+</table>
+<p>The wider drone effort is far larger on paper. The Pentagon asked for
+$54.6 billion for its autonomous warfare group, against $225.9 million
+in fiscal 2026. All but $1 billion of that rests on a separate bill that
+had not been written (Breaking Defense, April 2026) [S69]. The budget
+book itself was not read.</p>
+<p><strong>Outside estimates of the world military drone
+market.</strong> All three come from the publishers' free pages.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Publisher</th>
+<th>Page dated</th>
+<th>2026 size</th>
+<th>Growth a year</th>
+<th>Runs to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coherent Market Insights [S70]</td>
+<td>not dated; read 17 Dec 2026</td>
+<td>$27.20 billion</td>
+<td>11.5%</td>
+<td>2033</td>
+</tr>
+<tr>
+<td>MarketsandMarkets [S71]</td>
+<td>17 Jul 2026</td>
+<td>$34.85 billion</td>
+<td>25.7%</td>
+<td>2031</td>
+</tr>
+<tr>
+<td>Precedence Research [S72]</td>
+<td>not dated; read 17 Dec 2026</td>
+<td>$18.23 billion</td>
+<td>7.85%</td>
+<td>2035</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The spread:</strong> for the same year, 2026, the estimates
+run from $18.23 billion to $34.85 billion, and the growth rates from
+7.85% to 25.7% a year. The MarketsandMarkets release also contradicts
+itself: its headline gives $22.81 billion by 2030 at 7.6%. None of the
+three sizes the market for software that flies other makers'
+aircraft.</p>
+<p><strong>The company's own market claim:</strong> none was found with
+a figure.</p>
+<h2 id="rivals-side-by-side">9. Rivals, side by side</h2>
+<p><strong>Who names the company in their filings.</strong> -
+<strong>AeroVironment</strong>, annual report filed 29 June 2026: lists
+it among its principal competitors in drones [S73]. -
+<strong>Kratos</strong>, annual report filed 23 February 2026: lists it
+among "newer defense technology companies" it competes with [S74].</p>
+<p><strong>The table.</strong> Federal awards are by fiscal year, as
+amounts committed to the named recipient.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Company</th>
+<th>Kind</th>
+<th>Latest value, dated</th>
+<th>Federal awards by year</th>
+<th>One dated milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AeroVironment</td>
+<td>Listed; files accounts</td>
+<td>$6.58 billion market value, 17 Dec 2026 [S75]</td>
+<td>2025: $498.6m [S76]. 2026: $763.6m [S77]</td>
+<td>31 Mar 2026: says the Navy picked it for drone surveillance services
+[S38]</td>
+</tr>
+<tr>
+<td>Anduril</td>
+<td>Private; files nothing with the SEC</td>
+<td>About $90 billion, employee sale, 14 Oct 2026 [S78]</td>
+<td>2025: $442.2m [S79]. 2026: $995.5m [S80]</td>
+<td>27 Jul 2026: first Ohio-built drone fighter finished [S81]</td>
+</tr>
+<tr>
+<td>General Atomics (aeronautical unit)</td>
+<td>Private</td>
+<td>None found</td>
+<td>2025: $1,644.8m [S82]. 2026: $2,347.2m [S83]</td>
+<td>Reported Dec 2026: its drone fighter fired a live missile for the
+first time [S84]</td>
+</tr>
+<tr>
+<td>Kratos</td>
+<td>Listed; files accounts</td>
+<td>$6.07 billion market value, 17 Dec 2026 [S85]</td>
+<td>Not shown (see note) [S86]</td>
+<td>23 Feb 2026: annual report cites a Marine Corps drone contract
+[S74]</td>
+</tr>
+<tr>
+<td>Shield AI</td>
+<td>Private; files notices only</td>
+<td>$28.8 billion, company's word, 5 Nov 2026 [S1]</td>
+<td>2025: $14.1m [S31]. 2026: $49.3m [S32]</td>
+<td>5 Nov 2026: agreed to acquire Echodyne [S1]</td>
+</tr>
+</tbody>
+</table>
+<p>Notes on the rows: - The values are of different kinds. A listed
+market value moves daily; an employee sale and a priced round do not. -
+<strong>Kratos's</strong> parent record shows $0, because its awards sit
+under its operating units. Those were not added up. - <strong>Shield
+AI's</strong> record misses work done as a subcontractor or under
+special agreements.</p>
+<h2 id="sources">10. Sources</h2>
+<p>S1
+https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/
+| pinned 2026-12-16T17:16:07Z | sha256 fdebb21b | the company's word S2
+https://www.washingtontechnology.com/companies/2026/11/shield-ai-acquires-radar-maker-echodyne-53-billion-deal/417086/
+| pinned 2026-12-16T17:16:10Z | sha256 eaf308a6 | press (Washington
+Technology, Nov 2026) S3 https://stockanalysis.com/private/shield-ai/ |
+pinned 2026-12-16T18:23:01Z | sha256 ff0b13d6 | press (data site,
+showing a resale marketplace's price, 16 Dec 2026) S4
+https://www.sec.gov/Archives/edgar/data/1867090/000121390026129744/ea0315502-01_424b3.htm
+| pinned 2026-12-16T16:52:00Z | sha256 80586446 | fund filing S5
+https://shield.ai/shield-ai-to-acquire-software-simulation-company-aechelon-and-raise-2b-at-12-7b-valuation/
+| pinned 2026-12-16T17:17:30Z | sha256 c9c42f1e | the company's word S6
+https://data.sec.gov/submissions/CIK0001675769.json | pinned
+2026-12-16T17:14:26Z | sha256 c34b9023 | SEC filing (submissions record)
+S7
+https://www.sec.gov/Archives/edgar/data/1675769/000167576926000001/primary_doc.xml
+| pinned 2026-12-16T17:15:15Z | sha256 33238153 | SEC filing S8
+https://www.law.cornell.edu/cfr/text/17/230.503 | pinned
+2026-12-16T17:03:43Z | sha256 ec422c75 | government record (SEC Rule
+503, as published by Cornell) S9
+https://fortune.com/2025/12/21/shield-ai-ukraine-defense-tech-gary-steele/
+| pinned 2026-12-16T17:19:09Z | sha256 e6c7f95c | press (Fortune, 21 Dec
+2025, updated 26 Mar 2026) S10
+https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=all
+| pinned 2026-12-16T17:17:07Z | sha256 53d0f8c9 | government record S11
+https://www.timeslive.co.za/news/world/2026-06-07-drone-crashes-and-severed-fingers-at-a-13-billion-silicon-valley-military-startup/
+| pinned 2026-12-16T17:16:27Z | sha256 1c5866f5 | press (Reuters, as
+carried by TimesLIVE, 7 Jun 2026) S12
+https://dronexl.co/2026/12/08/shield-ai-x-bat-engine-kansas-first-flight-2027/
+| pinned 2026-12-16T17:16:18Z | sha256 67b9910b | press (DroneXL, 8 Dec
+2026), quoting the company's word S13
+https://shield.ai/company-leadership/ | pinned 2026-12-17T17:40:32Z |
+sha256 942bec63 | the company's word S14
+https://www.sec.gov/Archives/edgar/cik-lookup-data.txt | pinned
+2026-12-16T16:50:27Z | sha256 24258efa | government record (SEC filer
+name list) S15
+https://www.sec.gov/Archives/edgar/data/2052053/000199937126026785/pwrl-ncsr_093026.htm
+| pinned 2026-12-16T17:15:35Z | sha256 2f002cf0 | fund filing S16
+https://www.sec.gov/Archives/edgar/data/1675769/000167576924000001/primary_doc.xml
+| pinned 2026-12-17T17:41:16Z | sha256 5571b2f2 | SEC filing S17
+https://www.sec.gov/Archives/edgar/data/1675769/000167576923000002/primary_doc.xml
+| pinned 2026-12-17T17:41:26Z | sha256 7fd6c2f6 | SEC filing S18
+https://www.sec.gov/Archives/edgar/data/1675769/000167576923000001/primary_doc.xml
+| pinned 2026-12-17T17:41:36Z | sha256 e488b90b | SEC filing S19
+https://www.sec.gov/Archives/edgar/data/1675769/000167576922000001/primary_doc.xml
+| pinned 2026-12-17T17:41:46Z | sha256 d08f3bf8 | SEC filing S20
+https://www.sec.gov/Archives/edgar/data/1675769/000167576920000002/primary_doc.xml
+| pinned 2026-12-17T17:41:56Z | sha256 692282ce | SEC filing S21
+https://www.sec.gov/Archives/edgar/data/1675769/000167576919000001/primary_doc.xml
+| pinned 2026-12-17T17:42:06Z | sha256 7ca92675 | SEC filing S22
+https://www.sec.gov/Archives/edgar/data/1675769/000167576918000002/primary_doc.xml
+| pinned 2026-12-17T17:42:16Z | sha256 a665b35c | SEC filing S23
+https://www.sec.gov/Archives/edgar/data/1675769/000167576917000002/primary_doc.xml
+| pinned 2026-12-17T17:42:26Z | sha256 78d92010 | SEC filing S24
+https://www.sec.gov/Archives/edgar/data/1675769/000167576916000001/primary_doc.xml
+| pinned 2026-12-17T17:42:37Z | sha256 cc3835d7 | SEC filing S25
+https://www.sec.gov/Archives/edgar/data/1280784/000128078426000054/htgc-20260930.htm
+| pinned 2026-12-16T17:15:26Z | sha256 a465f0b4 | fund filing S26
+https://www.sec.gov/Archives/edgar/data/1905088/000094040026036464/primary_doc.xml
+| pinned 2026-12-16T17:00:04Z | sha256 454b138d | fund filing S27
+https://www.sec.gov/Archives/edgar/data/1843974/000089418926030445/destiny4.htm
+| pinned 2026-12-16T17:15:45Z | sha256 884971ef | fund filing S28
+https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2022
+| pinned 2026-12-17T17:39:56Z | sha256 fa8a6c81 | government record S29
+https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2023
+| pinned 2026-12-17T17:39:59Z | sha256 7c2c633a | government record S30
+https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2024
+| pinned 2026-12-17T17:40:04Z | sha256 6460ad84 | government record S31
+https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2025
+| pinned 2026-12-16T17:17:29Z | sha256 27319bcb | government record S32
+https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2026
+| pinned 2026-12-16T17:17:21Z | sha256 6350f133 | government record S33
+https://api.usaspending.gov/api/v2/awards/CONT_IDV_70Z02324D93130001_7008/
+| pinned 2026-12-16T17:16:04Z | sha256 6a9827ca | government record S34
+https://www.dcms.uscg.mil/Our-Organization/Assistant-Commandant-for-Acquisitions-CG-9/Newsroom/Latest-Acquisition-News/Article/3820338/coast-guard-awards-contract-to-procure-cutter-based-unmanned-aircraft-system-ca/
+| pinned 2026-12-16T18:22:04Z | sha256 47767437 | government record (US
+Coast Guard, 2024) S35
+https://api.usaspending.gov/api/v2/awards/CONT_AWD_70Z02326F93130011_7008_70Z02324D93130001_7008/
+| pinned 2026-12-16T17:18:58Z | sha256 56fd3f12 | government record S36
+https://api.usaspending.gov/api/v2/awards/CONT_AWD_N0001925F0971_9700_FA865621DA045_9700/
+| pinned 2026-12-16T17:15:55Z | sha256 4007de1f | government record S37
+https://www.army.mil/article/295771/jiatf_401_advances_domestic_shield_with_counter_uas_contract_awards
+| pinned 2026-12-16T18:22:08Z | sha256 59bfe0ed | government record (US
+Army, Sep 2026) S38
+https://www.avinc.com/2026/03/31/av-selected-to-deliver-intelligence-surveillance-and-reconnaissance-services-to-u-s-navy-with-jump-20-x-advanced-payload-integrations/
+| pinned 2026-12-16T18:22:56Z | sha256 84296feb | a rival's release (31
+Mar 2026) S39
+https://www.airandspaceforces.com/air-force-general-atomics-anduril-cca-production-contracts/
+| pinned 2026-12-16T18:22:31Z | sha256 1bc897b9 | press (Air &amp; Space
+Forces Magazine, 17 Jun 2026) S40
+https://www.congress.gov/119/bills/hr1520/BILLS-119hr1520enr.htm |
+pinned 2026-12-17T17:04:14Z | sha256 6ac91e14 | government record (final
+text as passed by both houses) S41
+https://www.claimsjournal.com/news/national/2026/06/01/337889.htm |
+pinned 2026-12-17T17:44:18Z | sha256 b3015a80 | press (Claims Journal, 1
+Jun 2026) S42
+https://fortune.com/2026/03/26/shield-ai-revenue-series-g-funding-12-billion-valuation/
+| pinned 2026-12-16T18:21:57Z | sha256 95b2e785 | press (Fortune, 26 Mar
+2026), relaying the company's word S43
+https://www.naval-technology.com/news/shield-ai-poland-vbat/ | pinned
+2026-12-16T18:22:52Z | sha256 a6771f50 | press (Naval Technology, 24 Jun
+2026) S44
+https://thedefensepost.com/2026/11/16/greece-shield-ai-vbat-drones/ |
+pinned 2026-12-16T18:22:45Z | sha256 f305856d | press (The Defense Post,
+16 Nov 2026) S45
+https://shield.ai/shield-signs-industrial-participation-agreement-to-strengthen-collaboration-with-netherlands-defence-technological-and-industrial-base/
+| pinned 2026-12-17T17:45:59Z | sha256 41454008 | the company's word S46
+https://world.storm.mg/articles/1170381 | pinned 2026-12-16T18:23:42Z |
+sha256 787d40b6 | press (The Storm Media, 7 Oct 2026), quoting the
+company's word S47
+https://shield.ai/shield-ai-awarded-u-s-air-force-production-contract/ |
+pinned 2026-12-17T17:44:40Z | sha256 7452f033 | the company's word S48
+https://shield.ai/shield-ai-and-u-s-government-investment-in-x-bat-reaches-400-million/
+| pinned 2026-12-16T18:21:58Z | sha256 97152a10 | the company's word S49
+https://shield.ai/shield-ai-selected-by-u-s-navy-to-compete-for-800m-in-isr-services-with-v-bat/
+| pinned 2026-12-16T18:22:01Z | sha256 11a40ea7 | the company's word S50
+https://shield.ai/shield-names-matt-ofilos-chief-financial-officer/ |
+pinned 2026-12-16T18:25:44Z | sha256 a7172a56 | the company's word S51
+https://quantlogix.ai/quantlogix-ipo-brief-shield-ai-2026-12-04 | pinned
+2026-12-16T17:18:17Z | sha256 78b540ef | press (QuantLogix research
+site, 4 Dec 2026) S52 https://www.caplight.com/company/shield-ai |
+pinned 2026-12-16T18:23:03Z | sha256 55df08db | press (resale data
+firm's estimate, Oct 2026) S53 https://sacra.com/c/shield-ai/ | pinned
+2026-12-16T18:24:58Z | sha256 2b5f17b8 | press (Sacra research site,
+undated) S54 https://def.ltn.com.tw/article/breakingnews/5643200 |
+pinned 2026-12-16T18:22:11Z | sha256 155166af | press (Liberty Times, 17
+Nov 2026, in Chinese) S55
+https://www.armyrecognition.com/news/army-news/2026/taiwan-v-bat-drone-deal-shield-ai-navy-1bn-procurement
+| pinned 2026-12-16T18:22:22Z | sha256 2f48420f | press (Army
+Recognition, 1 Sep 2026) S56
+https://news.bloomberglaw.com/daily-labor-report/shield-ai-seeks-to-dismiss-ex-managers-hostile-workplace-suit
+| unfetched (robots) S57
+https://shield.ai/shield-ai-appoints-gary-steele-as-ceo-ryan-tseng-named-president/
+| pinned 2026-12-17T17:40:37Z | sha256 c093ca23 | the company's word (12
+Mar 2025) S58 https://aiaa.org/people/ryan-tseng/ | pinned
+2026-12-17T17:44:39Z | sha256 d03679c2 | speaker's page (own word) S59
+https://thenextweb.com/news/shield-ai-andrew-reiter-interview-war-never-starts
+| pinned 2026-12-17T17:40:41Z | sha256 9b7603c4 | press (The Next Web
+interview, 16 Dec 2026) S60
+https://www.sec.gov/Archives/edgar/data/1353283/000110465924035289/tm248979d1_8k.htm
+| pinned 2026-12-17T17:43:46Z | sha256 41a13d74 | SEC filing (Splunk, 18
+Mar 2024) S61
+https://www.sec.gov/Archives/edgar/data/275880/000119312526435047/psn-20261023.htm
+| pinned 2026-12-17T17:44:38Z | sha256 ff6c50bf | SEC filing (Parsons,
+28 Oct 2026) S62
+https://dronexl.co/2026/12/08/shield-ai-x-bat-engine-kansas-tethered-flight-2027/
+| pinned 2026-12-17T17:40:39Z | sha256 d2faef6d | press (DroneXL, 8 Dec
+2026) S63
+https://www.airandspaceforces.com/x-bat-vertical-take-off-fighter-drone-nears-first-flight/
+| pinned 2026-12-17T17:40:38Z | sha256 53ab530b | press (Air &amp; Space
+Forces Magazine, Dec 2026) S64
+https://dronelife.com/2017/04/04/andresson-horowitz-invests-10-5-million-ai-drone-firm/
+| pinned 2026-12-17T17:50:23Z | sha256 6cccc244 | press (DroneLife, 4
+Apr 2017), relaying the company's word S65
+https://shield.ai/shield-ai-welcomes-shivon-zilis-to-board-of-directors/
+| pinned 2026-12-17T17:40:34Z | sha256 8a5b234e | the company's word (26
+Sep 2023) S66
+https://www.sec.gov/Archives/edgar/data/6201/000119312526187096/d83928ddef14a.htm
+| pinned 2026-12-17T17:46:28Z | sha256 0ee00ef1 | SEC filing (American
+Airlines proxy statement, 28 Apr 2026) S67
+https://techcrunch.com/2023/10/31/shield-ai-raises-200m-at-a-2-7b-valuation-to-scale-military-autonomous-flying-tech/
+| pinned 2026-12-16T18:22:37Z | sha256 ec38fa6a | press (TechCrunch, 31
+Oct 2023) S68
+https://www.congress.gov/119/crpt/hrpt715/CRPT-119hrpt715.htm | pinned
+2026-12-17T17:11:51Z | sha256 9e66c22b | government record (House Report
+119-715) S69
+https://breakingdefense.com/2026/04/pentagon-officials-broadly-detail-55-billion-drone-plan-under-dawg/
+| pinned 2026-12-17T17:05:22Z | sha256 ea64e8ce | press (Breaking
+Defense, Apr 2026) S70
+https://www.coherentmarketinsights.com/industry-reports/military-drone-market
+| pinned 2026-12-17T17:05:26Z | sha256 092d4c92 | outside estimate
+(Coherent Market Insights) S71
+https://www.globenewswire.com/news-release/2026/07/17/3329117/0/en/Military-Drone-UAV-Market-to-Reach-USD-22-81-Billion-by-2030-Growing-at-7-6-CAGR-Says-MarketsandMarkets.html
+| pinned 2026-12-17T17:05:23Z | sha256 845cbbae | outside estimate
+(MarketsandMarkets release) S72
+https://www.precedenceresearch.com/military-drones-market | pinned
+2026-12-17T17:05:30Z | sha256 2d3b779d | outside estimate (Precedence
+Research) S73
+https://www.sec.gov/Archives/edgar/data/1368622/000110465926078906/avav-20260430x10k.htm
+| pinned 2026-12-17T17:06:05Z | sha256 8fd2bd0a | SEC filing S74
+https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+| pinned 2026-12-17T17:06:41Z | sha256 c82c49a9 | SEC filing S75
+https://stockanalysis.com/stocks/avav/market-cap/ | pinned
+2026-12-17T17:08:18Z | sha256 6b441c15 | press (market data site, 17 Dec
+2026) S76
+https://api.usaspending.gov/api/v2/recipient/5c230f88-bf30-19f8-5853-79c1472f53a9-P/?year=2025
+| pinned 2026-12-17T17:10:19Z | sha256 587498d4 | government record S77
+https://api.usaspending.gov/api/v2/recipient/5c230f88-bf30-19f8-5853-79c1472f53a9-P/?year=2026
+| pinned 2026-12-17T17:10:22Z | sha256 a3e3434e | government record S78
+https://www.cnbc.com/2026/10/14/anduril-tender-offer-valuation.html |
+pinned 2026-12-16T16:51:28Z | sha256 090ef084 | press (CNBC, 14 Oct
+2026) S79
+https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2025
+| pinned 2026-12-16T16:57:26Z | sha256 eb2616b3 | government record S80
+https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2026
+| pinned 2026-12-16T16:57:28Z | sha256 bd77ea1d | government record S81
+https://www.jobsohio.com/newsroom/news-press/first-ohio-built-fury-rolls-off-andurils-arsenal-1-production-line
+| pinned 2026-12-16T17:49:04Z | sha256 c2a09098 | state development
+agency's release (27 Jul 2026) S82
+https://api.usaspending.gov/api/v2/recipient/e262465b-a9eb-8206-020a-98327ae917fa-C/?year=2025
+| pinned 2026-12-17T17:08:47Z | sha256 7251e676 | government record S83
+https://api.usaspending.gov/api/v2/recipient/e262465b-a9eb-8206-020a-98327ae917fa-C/?year=2026
+| pinned 2026-12-17T17:08:54Z | sha256 b2c52647 | government record S84
+https://breakingdefense.com/2026/12/general-atomics-drone-wingman-marks-first-live-shot/
+| pinned 2026-12-17T17:10:49Z | sha256 6fec04a8 | press (Breaking
+Defense, Dec 2026) S85 https://stockanalysis.com/stocks/ktos/market-cap/
+| pinned 2026-12-17T17:08:21Z | sha256 87f27977 | press (market data
+site, 17 Dec 2026) S86
+https://api.usaspending.gov/api/v2/recipient/6ed33a3b-1910-7875-9717-c4b6701f032b-P/?year=2025
+| pinned 2026-12-17T17:09:41Z | sha256 7e445970 | government record S87
+https://www.businesswire.com/news/home/20261117448003/en/Innovation-X-Co-Leads-Shield-Series-H-to-Fund-Echodyne-Acquisition
+| unfetched (HTTP 403) S88 https://forgeglobal.com/shield-ai_ipo/ |
+unfetched (robots unread) S89 https://www.taiwannews.com.tw/news/6477261
+| unfetched (HTTP 403)</p>
+<div class="crs-legal" style="font:13px/1.5 system-ui,sans-serif;color:#5b6475;border-top:1px solid #d5dae3;margin-top:32px;padding-top:12px">CRS, the Conviction Research System. Research on public records. Not investment advice. Nothing on this page is an offer of any security or service. Films play from YouTube and DVIDS, not from this site.</div>
+</div>
+<script>(function(){var c=Date.parse("2026-12-25T23:59:59-07:00");if(Date.now()<c){document.getElementById("crs-closed").remove();document.getElementById("crs-open").hidden=false;}})();</script>
+</body>
+</html>

@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Anduril: the public record (reading copy)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  body{font-family:Georgia,'Times New Roman',serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1b1b1b}
+  h1{font-size:1.9rem;margin-bottom:.2rem} h2{font-size:1.25rem;margin-top:2rem;border-top:1px solid #ccc;padding-top:.8rem}
+  table{border-collapse:collapse;font-size:.9rem} td,th{border:1px solid #ddd;padding:.25rem .45rem;vertical-align:top}
+  .copy-note{font-size:.85rem;color:#555;border:1px solid #ddd;padding:.5rem .7rem;margin:1rem 0}
+  .films{border-left:4px solid #8a8a8a;background:#f6f6f4;padding:.6rem .9rem;margin:1.2rem 0}
+  .films.company{border-left-color:#b5651d} .films.record{border-left-color:#2f5d8a}
+  .films .label{font-weight:bold;font-size:.9rem}
+  .film{margin:.8rem 0} .film .screen{width:100%;aspect-ratio:16/9;border:0}
+  .film .meta{font-size:.85rem} .film .print{display:none}
+  @media print{.film .screen,.film > .meta{display:none}.film .print{display:flex;gap:.8rem;align-items:center}.film .print img{width:24mm;height:24mm}
+   a{color:#1b1b1b;text-decoration:none} body{margin:0;max-width:none}}
+  </style>
+</head>
+<body>
+<div id="crs-closed" style="font:17px/1.5 system-ui,sans-serif;color:#14284b;max-width:36em;margin:48px auto;padding:0 16px"><b>CRS · Private companies</b><br>This page was open for a limited time and is now closed.</div>
+<div id="crs-open" hidden>
+<div class="crs-bar" style="font:600 14px/1.4 system-ui,sans-serif;letter-spacing:.04em;color:#14284b;border-bottom:2px solid #14284b;padding:0 0 8px;margin:0 0 18px">CRS · Private companies · Research on public records · <a href="../index.html" style="color:#14284b">All four reports</a></div>
+<div class="crs-disclosure" style="font:15px/1.5 system-ui,sans-serif;color:#1a1a1a;background:#fff7e6;border:1px solid #e3b25a;border-radius:6px;padding:12px 16px;margin:0 0 22px"><b>Important: please read first.</b> This page is an experimental test of gathering information from public records. It is for information only, and it is open until 25 December 2026.<ul style="margin:8px 0 0;padding-left:20px"><li>It is not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.</li><li>It is not an offer to sell, or a request for an offer to buy, any security. Shares of private companies are generally open only to eligible investors, and they can be hard or impossible to sell.</li><li>It gives no view on what any company is worth. Any valuation shown is a figure reported by others (the company, the press or fund filings) and has not been verified.</li><li>It may be incomplete, wrong or out of date. It speaks as of the date shown and will not be updated.</li><li>The company has not reviewed or approved this page, and CRS is not paid by it.</li><li>Films are the company&rsquo;s own (its claims) or US government footage in the public domain. Neither implies endorsement.</li><li>Do your own research, and speak with a licensed professional before any investment decision.</li></ul></div>
+<h1 id="anduril">Anduril</h1>
+<p>As of 2026-12-17. Public records only.</p>
+<div class="copy-note">
+Reading copy with films, made 18 Dec 2026. The text is the sealed report
+unchanged (sha256 76cbdcdf069d1a5b); only the film boxes are added. This
+is not the copy scored in the blind tests. Public records only. Not a
+view on value. Not advice.
+</div>
+<h2 id="page-one">1. Page one</h2>
+<p><strong>Latest reported valuation: about $90 billion, or $94.80 a
+share.</strong> CNBC reported it on 14 October 2026, following
+Bloomberg, and says the company confirmed the report [S1]. -
+<strong>Kind:</strong> employees selling existing shares (a tender
+offer). It is not a priced round, and the company receives no new money.
+- <strong>Closed?</strong> Not known. The window ran from 13 October to
+9 November with a $1.3 billion cap [S1]. No report of the result was
+found. - <strong>Last priced round:</strong> $5 billion at $61 billion,
+in May 2026, led by Thrive Capital and Andreessen Horowitz. The
+company's law firm for the deal published the figures [S2]. -
+<strong>Talk of more:</strong> a round near $100 billion (Reuters, July)
+[S3], then near $120 billion, hoped for in early 2027 (Dealroom, 28
+October, relaying other press) [S4]. Neither is reported as closed.</p>
+<p>What matters most in the record: 1. <strong>The drone-fighter money
+has not come.</strong> A stopgap law signed on 12 December runs to 19
+March 2027 [S5][S6]. Its final text adds money for submarines, missiles
+and software, and never mentions combat aircraft [S5]. The company has
+said it cannot start production work without fiscal 2027 funds [S7]. The
+Air Force asked for $996.5 million; a House committee put in $976.6
+million [S8]. 2. <strong>Funds disagree on the price.</strong> For the
+same day, 30 September 2026, five managers carried the shares at
+anything from $68.95 to $94.80 [S9][S10][S11][S12][S13]. 3. <strong>The
+"$20 billion" Army contract is a ceiling.</strong> The federal record
+shows $0 obligated on the contract itself [S14] and $142.0 million on
+its first order [S15]. 4. <strong>The company's 2025 revenue claim has
+outside support.</strong> Stockholm's arms research institute, SIPRI,
+puts its 2025 arms revenue at $2.0 billion [S16]. The company says $2.2
+billion in total [S17]. 5. <strong>A loss is expected:</strong> a $1.2
+billion operating loss on $4.3 billion of 2026 revenue [S18]. These are
+press-reported projections, not accounts. 6. <strong>Who runs
+it:</strong> Brian Schimpf is chief executive. He founded it with Palmer
+Luckey, Trae Stephens, Matt Grimm and Joe Chen [S19]. Mr Luckey also
+helps lead a Pentagon study of future weapons [S20].</p>
+<h2 id="what-the-public-record-shows">2. What the public record
+shows</h2>
+<p><strong>SEC number: none found for the operating company.</strong>
+The SEC's full list of filer names has 88 lines containing "anduril"
+[S21]. All 22 names that begin with the word are outside investment
+vehicles, such as "Anduril Industries Jun 2022, a series of CGF2021
+LLC".</p>
+<p><strong>Its own sale notices (Form D): none found</strong>, since
+there is no filer number to look under. A missing notice does not mean
+no money was raised: the May round shows up in fund filings
+[S22][S23].</p>
+<p><strong>Funds that hold the shares.</strong> Each price is the fund's
+own mark (value divided by shares), not a market price.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Holder</th>
+<th>As of</th>
+<th>Class</th>
+<th>Shares</th>
+<th>Value</th>
+<th>Per share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T. Rowe Price Blue Chip Growth [S9]</td>
+<td>30 Sep 2026</td>
+<td>Series H</td>
+<td>800,361</td>
+<td>$75.87m</td>
+<td>$94.80</td>
+</tr>
+<tr>
+<td>Franklin Growth [S10]</td>
+<td>30 Sep 2026</td>
+<td>Series F</td>
+<td>1,150,134</td>
+<td>$109.03m</td>
+<td>$94.80</td>
+</tr>
+<tr>
+<td>StepStone's private venture fund [S24]</td>
+<td>30 Sep 2026</td>
+<td>preferred</td>
+<td>162,337</td>
+<td>$15.39m</td>
+<td>$94.80</td>
+</tr>
+<tr>
+<td>Fidelity Contrafund [S11]</td>
+<td>30 Sep 2026</td>
+<td>Series G</td>
+<td>161,900</td>
+<td>$14.62m</td>
+<td>$90.31</td>
+</tr>
+<tr>
+<td>BlackRock Science &amp; Technology Trust [S12]</td>
+<td>30 Sep 2026</td>
+<td>Series F</td>
+<td>920,107</td>
+<td>$82.39m</td>
+<td>$89.54</td>
+</tr>
+<tr>
+<td>JPMorgan Growth Advantage [S13]</td>
+<td>30 Sep 2026</td>
+<td>not stated</td>
+<td>307,352</td>
+<td>$21.19m</td>
+<td>$68.95</td>
+</tr>
+<tr>
+<td>A Coatue-managed fund [S22]</td>
+<td>30 Jun 2026</td>
+<td>Series H</td>
+<td>725,134</td>
+<td>$50.00m</td>
+<td>$68.95</td>
+</tr>
+<tr>
+<td>AMCAP Fund [S23]</td>
+<td>31 May 2026</td>
+<td>"Class H"</td>
+<td>1,371,946</td>
+<td>$94.60m</td>
+<td>$68.95</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The May round price was $68.95 a share.</strong> Both Series
+H holders that list a cost carry the shares at that cost. Coatue's fund
+gives a purchase date of 12 May 2026 [S22]. AMCAP gives 1 April 2026,
+six weeks before the round was announced [S23].</li>
+<li><strong>The $94.80 marks came first.</strong> They are dated 30
+September, two weeks before the employee sale opened at the same price
+[S1].</li>
+</ul>
+<p><strong>US government records.</strong> - <strong>Army
+contract</strong> W9128Z26DA001: signed 13 March 2026, not competed,
+runs to 12 March 2036, ceiling $20.0 billion, $0 obligated at contract
+level [S14]. - <strong>First order</strong> W9128Z26FA005: signed 16
+March 2026, for the counter-drone task force. $142.0 million is
+obligated, rising to $194.7 million with all options [S15]. -
+<strong>Federal awards to the parent company:</strong> $644.6 million
+for 2024 [S25], $442.2 million for 2025 [S26], $995.5 million for 2026
+[S27], and $2.49 billion over all years [S28]. The responses do not
+define the year. Awards are commitments, not revenue, and foreign,
+classified and subcontract work may be missing. -
+<strong>Kuwait:</strong> the government told Congress on 5 June 2026 of
+a possible $1.98 billion sale of counter-drone systems and named the
+company as principal contractor [S29]. This is permission to negotiate,
+not an order. - <strong>The stopgap law.</strong> For defense, the final
+text names Columbia- and Virginia-class submarines, carriers, two Air
+Force missiles, the Maven software, an Army interceptor, and a $2
+billion fund for cybersecurity and artificial intelligence [S5].</p>
+<p><strong>Foreign government records.</strong> -
+<strong>Australia:</strong> A$1.7 billion for a fleet of Ghost Shark
+undersea drones under a five-year contract, announced 10 September 2025
+[S30]. - <strong>United Kingdom:</strong> £27 million in December 2026
+for a drone to fly with Army Apache helicopters, with service aimed for
+2030 [S31].</p>
+<p><strong>Others' records.</strong> - Ohio's development agency says
+the first drone fighter built at the Ohio plant was finished on 27 July
+2026. It records company commitments of $910.5 million and 4,008 jobs by
+2035 [S32]. - Archer Aviation's second-quarter 2026 report calls Anduril
+its "strategic partner" on a vertical-lift aircraft [S33]. That is not
+an order.</p>
+<p>Several large awards were read only in the press. They are listed in
+section 4.</p>
+<h2 id="what-the-company-says">3. What the company says</h2>
+<ul>
+<li><strong>2025 revenue doubled to $2.2 billion</strong> (chief
+executive's investor letter, May 2026, as reported) [S17]. SIPRI's
+figure is consistent: $2.0 billion of arms revenue, up 115% [S16]. SIPRI
+may lean on company statements, so this is support, not an audit.
+Recorded US awards for 2025 were $442.2 million [S26].</li>
+<li><strong>The May round closed at $61 billion</strong> (company
+announcement, as reported) [S17]. Supported for the sale itself by the
+fund filings [S22][S23]. The $61 billion total rests on the word of the
+company and its law firm [S2].</li>
+<li><strong>"No decisions have been made about any future
+financing"</strong> (July 2026) [S34]. Nothing in the record contradicts
+it. Press reports since then say senior staff have told investors to
+expect a raise early next year [S4].</li>
+<li><strong>Production cannot start without fiscal 2027 money</strong>
+(company officials, September 2026) [S7]. The record supports the
+concern: the money has not been voted [S5]. Its rival General Atomics
+says it is paying for its own early production while it waits
+[S35].</li>
+<li><strong>The Ohio line can build up to 150 drone fighters a year, and
+orders are below that</strong> (company executive, September 2026) [S7].
+The record does not show the order size.</li>
+<li><strong>At least 3,000 cruise missiles for the Army from 2027, 1,000
+or more a year</strong> (company release, May 2026, as reported) [S36].
+No price was found, and no federal award record was read for it.</li>
+<li><strong>"We're not in any rush" to list</strong> (chief executive,
+July 2026) [S37]. This fits the lack of any SEC number.</li>
+<li><strong>Test failures are an "unavoidable part of the development
+process"</strong> (company post, November 2025) [S38]. An Air Force test
+summary cited by Reuters describes two Altius drones crashing [S38]. The
+Wall Street Journal, as relayed by TechCrunch, also reported failed
+drone boats in a Navy exercise and Ukrainian units dropping Altius
+[S39].</li>
+<li><strong>"There's no money attached to it"</strong> (the president,
+March 2026, on the $20.0 billion Army contract) [S40]. The federal
+record supports this: $0 is obligated at contract level [S14].</li>
+</ul>
+<div class="films company">
+<div class="label">
+Company video, their claims.
+</div>
+<div class="meta">
+Anything it says is the company's word, not checked here. Linked from
+the company's own channel, not copied.
+</div>
+<div class="film">
+<iframe class="screen" src="https://www.youtube-nocookie.com/embed/vhczBn2Yu-8" title="YFQ-44A: The Road to First Flight" loading="lazy" allowfullscreen>
+</iframe>
+<div class="meta">
+YFQ-44A: The Road to First Flight. Anduril Industries (<span
+class="citation" data-cites="Anduril">@Anduril</span>) on YouTube
+<a href="https://www.youtube.com/watch?v=vhczBn2Yu-8">www.youtube.com/watch?v=vhczBn2Yu-8</a>
+</div>
+<div class="print">
+<img alt="QR code for https://www.youtube.com/watch?v=vhczBn2Yu-8" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTEiIGhlaWdodD0iMTExIiBjbGFzcz0ic2Vnbm8iPjxwYXRoIHRyYW5zZm9ybT0ic2NhbGUoMykiIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzAwMCIgZD0iTTIgMi41aDdtMiAwaDJtMiAwaDJtMSAwaDFtMSAwaDFtMiAwaDJtMyAwaDdtLTMzIDFoMW01IDBoMW0xIDBoMW0zIDBoMm0yIDBoMm0xIDBoMW0xIDBoMW00IDBoMW01IDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTIgMGgybTEgMGgxbTEgMGgybTEgMGgybTIgMGgybTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMiAwaDFtMyAwaDJtMSAwaDJtMSAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMm0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0yIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTUgMGgxbTIgMGgzbTQgMGgxbTQgMGgxbTEgMGgybTEgMGgxbTUgMGgxbS0zMyAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTI1IDFoM20zIDBoMm0zIDBoMm0xIDBoM20tMjQgMWgxbTEgMGg0bTEgMGgybTQgMGg0bTEgMGgxbTMgMGgxbTEgMGgybTEgMGgybTEgMGgxbS0zMiAxaDRtNSAwaDJtNCAwaDJtMSAwaDJtMSAwaDFtMSAwaDFtNCAwaDNtLTMxIDFoMW0yIDBoMm0xIDBoM20xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0xIDBoNW0xIDBoNW0tMzAgMWgxbTEgMGgxbTEgMGgybTEgMGgxbTEgMGgxbTIgMGgzbTEgMGgybTEgMGgxbTMgMGgybTIgMGgzbS0zMyAxaDJtNCAwaDVtMSAwaDFtMyAwaDNtMSAwaDFtMSAwaDFtMiAwaDJtNSAwaDFtLTMzIDFoMm0xIDBoMm01IDBoNW00IDBoMm0xIDBoMm0zIDBoMW0yIDBoMW0tMzEgMWgybTMgMGgzbTEgMGgxbTYgMGgxbTIgMGgxbTEgMGgxbTQgMGgxbTIgMGgybS0yMyAxaDRtMiAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtLTMzIDFoNG0yIDBoMm0zIDBoNG00IDBoMm0xIDBoN20tMjkgMWgybTUgMGgxbTIgMGgzbTIgMGgxbTEgMGgzbTQgMGgzbTEgMGgxbTEgMGgzbS0zMyAxaDFtMiAwaDJtMSAwaDFtMSAwaDJtMSAwaDJtMiAwaDFtMSAwaDNtMiAwaDJtMyAwaDFtMSAwaDJtMSAwaDFtLTMzIDFoMm0xIDBoMW0xIDBoMW0xIDBoMW02IDBoMm0zIDBoMW0zIDBoMW0yIDBoMW0xIDBoM20tMzAgMWg0bTEgMGg2bTIgMGgxbTIgMGgxbTEgMGgzbTIgMGgxbTQgMGgxbTIgMGgxbS0zMyAxaDJtMSAwaDNtMSAwaDFtMSAwaDJtMiAwaDFtMSAwaDJtMSAwaDNtMiAwaDFtMSAwaDFtMiAwaDNtLTMxIDFoMW0xIDBoMW0zIDBoMW0zIDBoMW0yIDBoMm0xIDBoMW0xIDBoMW0yIDBoN20xIDBoNG0tMzMgMWgxbTEgMGg0bTEgMGg1bTQgMGgxbTMgMGgxbTEgMGg1bTMgMGgzbS0zMyAxaDJtMSAwaDJtMSAwaDNtMSAwaDZtMSAwaDJtMSAwaDFtMyAwaDZtMSAwaDFtLTI0IDFoMm0yIDBoMm0xIDBoMW0xIDBoMW0zIDBoNG0zIDBoMW0xIDBoMm0tMzIgMWg3bTIgMGgybTMgMGgybTEgMGgzbTEgMGg0bTEgMGgxbTEgMGgxbTEgMGgybS0zMiAxaDFtNSAwaDFtMSAwaDFtMyAwaDFtNiAwaDJtMiAwaDJtMyAwaDVtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoNG0zIDBoMm0zIDBoMW0xIDBoN20yIDBoMW0tMzIgMWgxbTEgMGgzbTEgMGgxbTEgMGgzbTEgMGgxbTIgMGg1bTUgMGgxbTEgMGgxbTEgMGgybTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMiAwaDJtMSAwaDFtNCAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMiAwaDJtMiAwaDJtLTMzIDFoMW01IDBoMW0xIDBoNW0yIDBoMm0xIDBoMm0yIDBoMW0zIDBoN20tMzMgMWg3bTIgMGgybTMgMGgzbTEgMGgybTMgMGg2Ii8+PC9zdmc+Cg=="/>
+<div class="meta">
+YFQ-44A: The Road to First Flight. Anduril Industries (<span
+class="citation" data-cites="Anduril">@Anduril</span>) on
+YouTube<br/>www.youtube.com/watch?v=vhczBn2Yu-8
+</div>
+</div>
+</div>
+</div>
+<h2 id="what-cannot-be-shown">4. What cannot be shown</h2>
+<p><strong>Orders and events reported only by the press.</strong> No
+contract record was read for any of these: - <strong>Drone-fighter
+production</strong>, June 2026, shared with General Atomics (The War
+Zone) [S41]. Neither the Air Force nor the companies will say how many
+aircraft [S7]. - <strong>Army command software</strong>, 30 September
+2026: $162.8 million to start, up to $1.8 billion over five years
+(Defense News) [S42]. - <strong>Navy submarine parts</strong>, October
+2026: up to $2.9 billion (CNBC). The company says it will put $3.7
+billion into a Maryland yard that opens in 2030 [S43]. The county voted
+on 2 November for a tax break worth up to $210 million over 30 years
+(The Banner) [S49]. - <strong>Homeland Security counter-drone
+contract</strong>, worth up to $1.5 billion across all winners. Left out
+of the product half in August, the company protested and was added in
+September (Washington Technology, citing the federal contract site)
+[S46]. - <strong>Taiwan</strong>, August 2026: more than 2,000 Altius
+drones for about $847 million, with delivery through June 2033 (UAS
+Vision) [S48]. - <strong>A larger long-range drone:</strong> one of
+seven firms picked on 5 December 2026. A design review is due in early
+2027 (Aerospace America) [S47]. No value was given. - <strong>Orbital
+interceptors:</strong> one of 12 firms sharing up to $3.2 billion of
+prototype awards (Air &amp; Space Forces Magazine, April 2026) [S44].
+Its own share is not given. - <strong>Space Force data network:</strong>
+one of three firms picked in December 2026, value not given
+(DefenseScoop) [S45]. - <strong>Two losses.</strong> It is leaving a
+Seattle shipyard after the Navy cancelled the program the yard was for,
+having spent "tens of millions" there (Orange County Business Journal,
+August 2026) [S50]. In September Iran said it had captured an underwater
+drone, and the company confirmed losing one in the region (The War Zone)
+[S51].</p>
+<p><strong>Not shown at all:</strong> - Audited revenue, margins, cash,
+debt or backlog. The 2026 revenue and loss figures are press-reported
+projections [S18]. - Whether the employee sale filled, or who took the
+other side. - Whether either reported round will happen. The second was
+read only as a summary of a paywalled report [S4]. - The share count.
+$94.80 a share cannot be turned into $90 billion from the record. - The
+number, price or delivery dates of drone fighters on order. - Why press
+reports put the first Army order at $87 million [S40], when the federal
+record shows more [S15]. - Whether the explanatory statement that goes
+with the stopgap gives the Air Force any room to start production. It
+was not read. - Whether a conflict-of-interest review covers Mr Luckey's
+role in the Pentagon study. The department did not answer questions on
+that point, but said the nonprofit running the study will apply
+safeguards (NPR) [S20]. - Who sits on the board, and who holds voting
+control (section 7).</p>
+<h2 id="the-next-dated-records">5. The next dated records</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Record</th>
+<th>Expected</th>
+<th>What it would show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Findings of the Pentagon study Mr Luckey helps lead</td>
+<td>about 28 January 2027 (120 days from 30 September) [S20]</td>
+<td>Whether the advice favours drones, and whether the conflict question
+grows</td>
+</tr>
+<tr>
+<td>Design review for the larger long-range drone</td>
+<td>early 2027 [S47]</td>
+<td>Whether it stays in a seven-firm contest</td>
+</tr>
+<tr>
+<td>Fund holdings for 31 December 2026</td>
+<td>about late February to early March 2027</td>
+<td>Whether the $68.95 mark moves up, or the $94.80 marks move down</td>
+</tr>
+<tr>
+<td>End of the stopgap, or a full-year defense bill</td>
+<td>19 March 2027 [S5]</td>
+<td>Whether drone-fighter production money exists</td>
+</tr>
+<tr>
+<td>A new priced round</td>
+<td>first quarter of 2027, if press reports hold [S4]</td>
+<td>The first price since May that brings in new money</td>
+</tr>
+<tr>
+<td>First federal obligation for drone-fighter production</td>
+<td>after the funding; date not known</td>
+<td>Order size</td>
+</tr>
+<tr>
+<td>Choice of the aircraft's main autonomy software: Anduril, Shield AI
+or Collins</td>
+<td>by summer 2027 [S41]</td>
+<td>Whether it keeps the software as well as the airframe</td>
+</tr>
+<tr>
+<td>First Army cruise-missile deliveries</td>
+<td>during 2027 [S36]</td>
+<td>Whether it can mass-produce a second product</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-a-pm-would-do">6. What a PM would do</h2>
+<p><strong>Watch trigger: 19 March 2027, when the stopgap law
+ends</strong> [S5]. The record to watch is a signed fiscal 2027 defense
+bill: does it carry the drone-fighter line that the House committee set
+at $976.6 million [S8]? The record after that is a first production
+obligation to the company in the federal award record, date not
+known.</p>
+<p>Why this one: the best-known program cannot start production until
+Congress acts [S7], and the stopgap does not mention it [S5]. Meanwhile
+managers looking at the same shares on the same day are at $68.95 and at
+$94.80 [S9][S13].</p>
+<p><strong>What would prove this trigger wrong (the falsifier):</strong>
+by 19 March 2027, either - the federal award record shows a
+drone-fighter production obligation to the company made under the
+stopgap; or - a new round is announced as closed above $94.80 a share,
+with new money paid to the company.</p>
+<p>The first would mean the program did not need the full-year bill. The
+second would mean new money had come in above the tender price before
+the bill settled the question.</p>
+<p><strong>Diligence step:</strong> ask the company, or any employee
+offering shares, how much of the $1.3 billion employee sale was taken
+up, and by whom [S1]. The answer would be proved wrong by a fund filing
+that shows shares acquired in the sale on other terms.</p>
+<h2 id="people-founders-leaders-board">7. People: founders, leaders,
+board</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Person</th>
+<th>Role now, and since when</th>
+<th>What the record shows before</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brian Schimpf</td>
+<td>Co-founder and chief executive. Named as such in June 2025 [S19] and
+May 2026 [S2]</td>
+<td>No record found beyond press accounts</td>
+</tr>
+<tr>
+<td>Palmer Luckey</td>
+<td>Co-founder [S19]. Named on 30 September 2026 to help lead a 120-day
+Pentagon study [S20]</td>
+<td>Co-founded Oculus. Facebook's annual report says it completed the
+purchase in July 2014, paying $400 million in cash and 23 million shares
+[S53]. He left Facebook at the end of March 2017 (CNBC) [S54]</td>
+</tr>
+<tr>
+<td>Trae Stephens</td>
+<td>Co-founder and executive chairman [S52]</td>
+<td>Early Palantir employee; partner at Founders Fund (own word, his
+firm's page) [S52]</td>
+</tr>
+<tr>
+<td>Matt Grimm</td>
+<td>Co-founder [S19]. Director of the UK company since 14 November 2019
+(UK register) [S56]</td>
+<td>No record found beyond press accounts</td>
+</tr>
+<tr>
+<td>Joe Chen</td>
+<td>Co-founder [S19]. Current role not read</td>
+<td>Not read</td>
+</tr>
+<tr>
+<td>Matthew Steckman</td>
+<td>President and chief business officer, announced 23 January 2025
+[S57]</td>
+<td>Revenue chief at Zipline, then posts at Palantir (own word)
+[S58]</td>
+</tr>
+<tr>
+<td>Christian Brose</td>
+<td>President and chief strategy officer, announced 23 January 2025
+[S57]</td>
+<td>Not read</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A court record from before this company.</strong> In
+<em>ZeniMax v. Oculus</em>, a Texas federal jury on 1 February 2017
+found for ZeniMax on copyright, contract, trademark and
+false-designation claims, and against it on the rest, which included
+trade secrets. The award was $500 million in all. Facebook said it would
+appeal [S55]. The final outcome was not read.</p>
+<p><strong>Promises made by name</strong> - <strong>Mr Brose, January
+2025:</strong> production in Ohio would begin in July 2026 [S60].
+<strong>Kept.</strong> The state's agency says work began in March 2026
+and the first aircraft was finished on 27 July [S32]. - <strong>Mr
+Schimpf, July 2026:</strong> no rush to go public [S37].
+<strong>Open.</strong> No listing document was found.</p>
+<p><strong>Joined and left, dated</strong> - 24 September 2026: at the
+UK company, director Richard Drake resigned and David Arthurton was
+appointed the same day [S56]. - 4 August 2026: Mr Steckman joined the
+board of Air, a separate defense software company [S58]. - December
+2026: former Israeli air force commander Amikam Norkin was named to run
+a new Tel Aviv office (Jerusalem Post) [S59].</p>
+<p><strong>The board, seat by seat.</strong> No company list of
+directors was found, and there is no SEC notice to read one from. -
+<strong>Trae Stephens</strong>, executive chairman, is a partner at
+Founders Fund [S52], which is an investor. No release was found that
+ties the seat to a round. - <strong>Katherine Boyle</strong> of
+Andreessen Horowitz is listed as a director by an encyclopedia page
+[S62]. Her firm's own page lists her board seats and does not include
+this one [S61]. Treat the seat as unconfirmed. - Whether Thrive Capital
+took a seat in May is not announced in anything read.</p>
+<p><strong>Cannot be shown:</strong> who holds voting control.</p>
+<h2 id="market-as-others-size-it">8. Market, as others size it</h2>
+<p><strong>Primary record: what the US government asked for and what
+Congress has done (fiscal 2027)</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Budget line</th>
+<th>Requested</th>
+<th>House committee, June 2026</th>
+<th>Enacted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Air Force drone fighters, purchase [S8]</td>
+<td>$996.5 million</td>
+<td>$976.6 million</td>
+<td>not yet</td>
+</tr>
+<tr>
+<td>Air Force drone fighters, advance purchase [S8]</td>
+<td>$150.5 million</td>
+<td>$150.5 million</td>
+<td>not yet</td>
+</tr>
+<tr>
+<td>Army counter-small-drone systems [S8]</td>
+<td>$994.1 million</td>
+<td>$998.2 million</td>
+<td>not yet</td>
+</tr>
+</tbody>
+</table>
+<p>The wider drone effort is far larger on paper. The Pentagon asked for
+$54.6 billion for its autonomous warfare group, against $225.9 million
+received in fiscal 2026. All but $1 billion of that depends on a
+separate bill that had not been written (Breaking Defense, April 2026)
+[S63]. The budget book itself was not read.</p>
+<p><strong>Outside estimates of the world military drone
+market</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Publisher</th>
+<th>2026 size</th>
+<th>Growth a year</th>
+<th>Runs to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coherent Market Insights, undated page [S65]</td>
+<td>$27.20 billion</td>
+<td>11.5%</td>
+<td>2033</td>
+</tr>
+<tr>
+<td>MarketsandMarkets, 17 July 2026 [S64]</td>
+<td>$34.85 billion</td>
+<td>25.7%</td>
+<td>2031</td>
+</tr>
+<tr>
+<td>Precedence Research, undated page [S66]</td>
+<td>$18.23 billion</td>
+<td>7.85%</td>
+<td>2035</td>
+</tr>
+</tbody>
+</table>
+<p>The spread is wide: $18.23 billion to $34.85 billion for the same
+year, and 7.85% to 25.7% for growth. The MarketsandMarkets release also
+contradicts itself: its headline gives $22.81 billion by 2030 at 7.6%.
+None of the three covers the company's submarines, missiles or
+software.</p>
+<p><strong>The company's own market claim:</strong> none found. In
+February 2026 Mr Luckey said he would like to see the US get what it
+needs for under $500 billion a year in place of the $1.5 trillion then
+proposed (own word, CNBC) [S67].</p>
+<h2 id="rivals-side-by-side">9. Rivals, side by side</h2>
+<p><strong>Who names the company in their filings</strong> -
+<strong>AeroVironment</strong>, annual report filed 29 June 2026: lists
+it among principal competitors in drones, in loitering munitions, in
+counter-drone and electronic warfare, and in cyber and mission systems
+[S68]. - <strong>Kratos</strong>, annual report filed 23 February 2026:
+lists it first among "newer defense technology companies" it competes
+with [S69].</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Company</th>
+<th>Kind</th>
+<th>Latest value, dated</th>
+<th>Federal awards, 2025</th>
+<th>Federal awards, 2026</th>
+<th>One dated milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AeroVironment</td>
+<td>Listed</td>
+<td>$6.58 billion market value, 17 Dec 2026 [S70]</td>
+<td>$498.6 million [S71]</td>
+<td>$763.6 million [S72]</td>
+<td>31 Mar 2026: says the Navy picked it for drone surveillance services
+[S82]</td>
+</tr>
+<tr>
+<td>Anduril</td>
+<td>Private, files nothing with the SEC</td>
+<td>About $90 billion, employee sale, 14 Oct 2026 [S1]</td>
+<td>$442.2 million [S26]</td>
+<td>$995.5 million [S27]</td>
+<td>27 Jul 2026: first Ohio-built drone fighter finished [S32]</td>
+</tr>
+<tr>
+<td>General Atomics (aeronautical unit)</td>
+<td>Private</td>
+<td>None found</td>
+<td>$1.64 billion [S73]</td>
+<td>$2.35 billion [S74]</td>
+<td>Nov 2026: its drone fighter fired a live missile for the first time
+[S75]</td>
+</tr>
+<tr>
+<td>Kratos</td>
+<td>Listed</td>
+<td>$6.07 billion market value, 17 Dec 2026 [S76]</td>
+<td>not shown (see note) [S77]</td>
+<td>not shown (see note) [S78]</td>
+<td>23 Feb 2026: annual report cites a $34.8 million Marine Corps drone
+contract [S69]</td>
+</tr>
+<tr>
+<td>Shield AI</td>
+<td>Private, files sale notices only</td>
+<td>$28.8 billion, company's word, 5 Nov 2026 [S79]</td>
+<td>$14.1 million [S80]</td>
+<td>$49.3 million [S81]</td>
+<td>5 Nov 2026: agreed to acquire radar maker Echodyne for $5.3 billion
+[S79]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes.</strong> Order is alphabetical. The values are of
+different kinds and should not be set against each other: a listed
+market value moves daily, an employee sale and a priced round do not.
+Award figures come from one federal database and one parent record each,
+and the year is not defined there. The Kratos parent record shows $0
+because its awards sit under its operating units, which were not added
+up. The Shield AI record misses work done as a subcontractor.</p>
+<h2 id="sources">10. Sources</h2>
+<p>S1
+https://www.cnbc.com/2026/10/14/anduril-tender-offer-valuation.html |
+pinned 2026-12-16T16:51:28Z | sha256 090ef084 | press (CNBC, 14 Oct
+2026) S2
+https://catalyze.gunder.com/en/news-insights/client-news/anduril-raises-5-billion-usd-series-h-at-61-billion-usd-valuation
+| pinned 2026-12-17T17:07:47Z | sha256 6afeeaa9 | company's word (its
+law firm's notice, May 2026) S3
+https://www.defensenews.com/industry/techwatch/2026/07/24/anduril-in-talks-to-raise-funding-at-about-100-billion-valuation/
+| pinned 2026-12-16T16:51:36Z | sha256 902490b3 | press (Reuters in
+Defense News, 24 Jul 2026) S4
+https://dealroom.co/news/167559-anduril-eyes-new-round-at-120b-nearly-double-its-may-valuation/
+| pinned 2026-12-16T17:50:18Z | sha256 cd5c462c | press (Dealroom, 28
+Oct 2026, relaying other press) S5
+https://www.congress.gov/119/bills/hr1520/BILLS-119hr1520enr.htm |
+pinned 2026-12-17T17:04:14Z | sha256 6ac91e14 | government record (final
+text as passed by both houses) S6
+https://www.crfb.org/blogs/appropriations-watch-fy-2027 | pinned
+2026-12-16T16:55:33Z | sha256 297d74eb | press (budget research group's
+tracker, updated 14 Dec 2026) S7
+https://breakingdefense.com/2026/09/anduril-officials-say-company-cant-start-on-cca-production-contract-without-fy27-budget/
+| pinned 2026-12-16T16:54:19Z | sha256 c8ca7de3 | press (Breaking
+Defense, Sep 2026), relaying the company's word S8
+https://www.congress.gov/119/crpt/hrpt715/CRPT-119hrpt715.htm | pinned
+2026-12-17T17:11:51Z | sha256 9e66c22b | government record (House Report
+119-715, 26 Jun 2026) S9
+https://www.sec.gov/Archives/edgar/data/902259/000109926326011833/primary_doc.xml
+| pinned 2026-12-16T16:53:34Z | sha256 bfbd8b5c | fund filing S10
+https://www.sec.gov/Archives/edgar/data/38721/000207169126028392/primary_doc.xml
+| pinned 2026-12-16T16:53:44Z | sha256 094b297b | fund filing S11
+https://www.sec.gov/Archives/edgar/data/24238/000003540226007494/primary_doc.xml
+| pinned 2026-12-16T16:53:54Z | sha256 8bb73542 | fund filing S12
+https://www.sec.gov/Archives/edgar/data/1616678/000141036826124244/primary_doc.xml
+| pinned 2026-12-16T16:54:04Z | sha256 81afd26c | fund filing S13
+https://www.sec.gov/Archives/edgar/data/803747/000207169126029210/primary_doc.xml
+| pinned 2026-12-16T16:54:14Z | sha256 8e473f61 | fund filing S14
+https://api.usaspending.gov/api/v2/awards/CONT_IDV_W9128Z26DA001_9700/ |
+pinned 2026-12-16T16:55:43Z | sha256 da066420 | government record S15
+https://api.usaspending.gov/api/v2/awards/CONT_AWD_W9128Z26FA005_9700_W9128Z26DA001_9700/
+| pinned 2026-12-16T16:52:56Z | sha256 5ae777c7 | government record S16
+https://www.sipri.org/publications/2026/sipri-fact-sheets/sipri-top-100-arms-producing-and-military-services-companies-2025
+| pinned 2026-12-16T17:51:29Z | sha256 dbafa0b5 | research institute
+fact sheet, Dec 2026 S17
+https://www.washingtontechnology.com/companies/2026/05/anduril-hauls-5b-series-h-round/413515/
+| pinned 2026-12-16T17:48:28Z | sha256 da143b47 | press (Washington
+Technology, 13 May 2026), quoting the company's word S18
+https://research.contrary.com/report/anduril-doubles-revenue-to-4-3-billion
+| pinned 2026-12-16T16:55:40Z | sha256 e6bdd5e9 | press (Contrary
+Research, Mar 2026, relaying a press report) S19
+https://www.cnbc.com/2025/06/10/anduril-cnbc-disruptor-50.html | pinned
+2026-12-17T17:10:56Z | sha256 ea612ef7 | press (CNBC, 10 Jun 2025) S20
+https://www.kmuw.org/2026-10-06/elon-musk-and-palmer-luckeys-new-pentagon-roles-raise-ethics-worries
+| pinned 2026-12-16T17:49:23Z | sha256 5717b5b1 | press (NPR via KMUW, 6
+Oct 2026) S21 https://www.sec.gov/Archives/edgar/cik-lookup-data.txt |
+pinned 2026-12-16T16:50:27Z | sha256 24258efa | government record (SEC
+filer name list) S22
+https://www.sec.gov/Archives/edgar/data/2044519/000110465926105127/tm2622046d1_ncsrs.htm
+| pinned 2026-12-16T16:51:40Z | sha256 85cc4cf8 | fund filing S23
+https://www.sec.gov/Archives/edgar/data/4405/000119312526323076/edgar.htm
+| pinned 2026-12-16T16:51:50Z | sha256 a3f4bf82 | fund filing S24
+https://www.sec.gov/Archives/edgar/data/1918642/000121390026126849/ea0313881-01_ncsrs.htm
+| pinned 2026-12-16T16:52:10Z | sha256 eceb84c2 | fund filing S25
+https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2024
+| pinned 2026-12-17T17:08:09Z | sha256 35d06361 | government record S26
+https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2025
+| pinned 2026-12-16T16:57:26Z | sha256 eb2616b3 | government record S27
+https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=2026
+| pinned 2026-12-16T16:57:28Z | sha256 bd77ea1d | government record S28
+https://api.usaspending.gov/api/v2/recipient/7bd32b33-cfcf-89fd-1af4-56debbb1342f-P/?year=all
+| pinned 2026-12-16T16:55:52Z | sha256 637a4972 | government record S29
+https://www.federalregister.gov/documents/full_text/text/2026/07/22/2026-14768.txt
+| pinned 2026-12-17T17:07:48Z | sha256 6460ef5b | government record
+(arms sale notice 26-74) S30
+https://www.minister.defence.gov.au/media-releases/2025-09-10/equipping-royal-australian-navy-next-generation-autonomous-undersea-vehicles
+| pinned 2026-12-16T17:49:16Z | sha256 162384ac | government record
+(Australia) S31
+https://www.gov.uk/government/news/apache-drone-loyal-wingmen-to-be-delivered-by-anduril-uk-as-defence-signs-latest-uncrewed-contract
+| pinned 2026-12-16T16:56:52Z | sha256 0cdd17b1 | government record (UK)
+S32
+https://www.jobsohio.com/newsroom/news-press/first-ohio-built-fury-rolls-off-andurils-arsenal-1-production-line
+| pinned 2026-12-16T17:49:04Z | sha256 c2a09098 | government record
+(Ohio development agency release, 27 Jul 2026) S33
+https://www.sec.gov/Archives/edgar/data/1824502/000182450226000059/achr-20260630.htm
+| pinned 2026-12-16T16:52:20Z | sha256 c55db3c8 | SEC filing S34
+https://techcrunch.com/2026/07/24/anduril-reportedly-in-talks-to-raise-funding-at-100b-valuation-more-than-3x-last-years-mark/
+| pinned 2026-12-16T16:51:32Z | sha256 be00500e | press (TechCrunch, 24
+Jul 2026), quoting the company's word S35
+https://www.airandspaceforces.com/cca-builders-rev-production-await2027-budget/
+| pinned 2026-12-16T17:51:24Z | sha256 70af4471 | press (Air &amp; Space
+Forces Magazine, Sep 2026) S36
+https://www.militarytimes.com/industry/techwatch/2026/05/15/us-army-to-receive-thousands-of-barracuda-500m-cruise-missiles-in-anduril-deal/
+| pinned 2026-12-16T17:49:09Z | sha256 ae480f3c | press (Military Times,
+15 May 2026), relaying the company's word S37
+https://www.ocbj.com/defense-2/no-rush-for-listing-says-anduril-ceo/ |
+pinned 2026-12-16T16:56:49Z | sha256 a0449758 | press (Orange County
+Business Journal, Jul 2026), quoting the company's word S38
+https://kfgo.com/2025/11/27/exclusive-us-defense-firm-anduril-faces-setbacks-from-drone-crashes/
+| pinned 2026-12-16T16:56:32Z | sha256 e68b08f3 | press (Reuters via
+KFGO, 27 Nov 2025) S39
+https://techcrunch.com/2025/11/27/andurils-autonomous-weapons-stumble-in-tests-and-combat-wsj-reports/
+| pinned 2026-12-16T16:56:51Z | sha256 95aa5b7f | press (TechCrunch, 27
+Nov 2025) S40
+https://breakingdefense.com/2026/03/army-awards-anduril-counter-drone-task-order-as-first-in-new-20b-contract-vehicle/
+| pinned 2026-12-16T17:48:56Z | sha256 8290462f | press (Breaking
+Defense, Mar 2026), quoting the company's word S41
+https://www.twz.com/air/usaf-orders-both-general-atomics-fq-42-and-andurils-fq-44-into-production
+| pinned 2026-12-16T17:48:55Z | sha256 ef797b81 | press (The War Zone,
+Jun 2026), quoting the Air Force S42
+https://www.defensenews.com/industry/techwatch/2026/10/13/anduril-awarded-contract-to-expand-us-armys-next-gen-battlefield-command-system/
+| pinned 2026-12-16T16:51:39Z | sha256 8f6a90d7 | press (Defense News,
+13 Oct 2026) S43
+https://www.cnbc.com/2026/10/06/anduril-navy-submarine-shipyard-contract.html
+| pinned 2026-12-16T16:55:43Z | sha256 573ec35f | press (CNBC, 6 Oct
+2026) S44
+https://www.airandspaceforces.com/space-force-reveals-space-based-interceptor-awards-golden-dome/
+| pinned 2026-12-16T17:50:29Z | sha256 288968b4 | press (Air &amp; Space
+Forces Magazine, Apr 2026) S45
+https://defensescoop.com/2026/12/04/diu-space-force-tap-3-companies-tactical-c2-prototyping/
+| pinned 2026-12-16T17:50:26Z | sha256 831ddf04 | press (DefenseScoop, 4
+Dec 2026) S46
+https://www.washingtontechnology.com/contracts/2026/09/anduril-now-covers-both-halves-15b-dhs-counter-uas-contract/416027/
+| pinned 2026-12-17T17:07:43Z | sha256 060c7ab5 | press (Washington
+Technology, Sep 2026) S47
+https://aerospaceamerica.aiaa.org/air-force-diu-select-seven-to-move-forward-in-massed-modular-aircraft-program/
+| pinned 2026-12-17T17:06:52Z | sha256 9e2fb784 | press (Aerospace
+America, Dec 2026), quoting the Air Force S48
+https://www.uasvision.com/2026/09/01/taiwan-to-acquire-more-than-2000-altius-drones-from-anduril/
+| pinned 2026-12-17T17:06:58Z | sha256 8d9c51bc | press (UAS Vision, 1
+Sep 2026) S49
+https://www.thebanner.com/politics-power/local-government/county-council-anduril-tax-credit-2MJ44IN4UNHXXPWEGGN2SKCCPQ/
+| pinned 2026-12-17T17:07:57Z | sha256 bbdc02cd | press (The Banner, Nov
+2026) S50
+https://www.ocbj.com/defense-2/anduril-pulling-out-of-foss-shipyard-project-seattle-times/
+| pinned 2026-12-16T17:50:27Z | sha256 2b1e2d84 | press (Orange County
+Business Journal, Aug 2026) S51
+https://www.twz.com/sea/everything-we-know-about-the-u-s-navys-submersible-drone-iran-just-captured
+| pinned 2026-12-17T17:11:21Z | sha256 c59deb99 | press (The War Zone,
+Sep 2026), quoting the company's word S52
+https://foundersfund.com/team/trae-stephens/ | pinned
+2026-12-17T17:05:21Z | sha256 eaa28faa | own word (investor's page) S53
+https://www.sec.gov/Archives/edgar/data/1326801/000132680115000006/fb-12312014x10k.htm
+| pinned 2026-12-17T17:08:11Z | sha256 65775ade | SEC filing (acquirer's
+annual report) S54
+https://www.cnbc.com/2017/03/30/oculus-co-founder-palmer-luckey-to-leave-facebook.html
+| pinned 2026-12-17T17:10:48Z | sha256 8e696d4b | press (CNBC, 30 Mar
+2017) S55
+https://www.sec.gov/Archives/edgar/data/1326801/000132680117000007/fb-12312016x10k.htm
+| pinned 2026-12-17T17:10:53Z | sha256 03478a7c | SEC filing (acquirer's
+annual report) S56
+https://find-and-update.company-information.service.gov.uk/company/12316056/officers
+| pinned 2026-12-17T17:06:42Z | sha256 8d151972 | government record (UK
+company register) S57
+https://intelligencecommunitynews.com/anduril-promotes-key-leaders/ |
+pinned 2026-12-17T17:09:00Z | sha256 c3c1420c | press (Intelligence
+Community News, Jan 2025), relaying the company's word S58
+https://www.prnewswire.com/news-releases/air-welcomes-matthew-steckman-anduril-president-and-chief-business-officer-to-its-board-of-directors-302841909.html
+| pinned 2026-12-17T17:04:54Z | sha256 b1bb347b | another company's
+release, 4 Aug 2026 S59
+https://www.jpost.com/defense-and-tech/article-917003 | pinned
+2026-12-17T17:09:04Z | sha256 9c8934ad | press (Jerusalem Post, 3 Dec
+2026) S60
+https://www.defensenews.com/industry/2025/01/16/anduril-to-build-arsenal-1-autonomous-weapons-plant-in-central-ohio/
+| pinned 2026-12-16T17:49:35Z | sha256 caa4acec | press (Defense News,
+16 Jan 2025), quoting the company's word S61
+https://a16z.com/author/katherine-boyle/ | pinned 2026-12-17T17:08:01Z |
+sha256 0d8c8a50 | own word (investor's page) S62
+https://en.wikipedia.org/wiki/Katherine_Boyle_(venture_capitalist) |
+pinned 2026-12-17T17:08:02Z | sha256 f974302a | encyclopedia page, not a
+primary source S63
+https://breakingdefense.com/2026/04/pentagon-officials-broadly-detail-55-billion-drone-plan-under-dawg/
+| pinned 2026-12-17T17:05:22Z | sha256 ea64e8ce | press (Breaking
+Defense, Apr 2026) S64
+https://www.globenewswire.com/news-release/2026/07/17/3329117/0/en/Military-Drone-UAV-Market-to-Reach-USD-22-81-Billion-by-2030-Growing-at-7-6-CAGR-Says-MarketsandMarkets.html
+| pinned 2026-12-17T17:05:23Z | sha256 845cbbae | outside estimate
+(publisher's release) S65
+https://www.coherentmarketinsights.com/industry-reports/military-drone-market
+| pinned 2026-12-17T17:05:26Z | sha256 092d4c92 | outside estimate
+(publisher's page) S66
+https://www.precedenceresearch.com/military-drones-market | pinned
+2026-12-17T17:05:30Z | sha256 2d3b779d | outside estimate (publisher's
+page) S67
+https://www.cnbc.com/2026/02/06/us-can-spend-billions-less-on-defense-says-anduril-industries-founder.html
+| pinned 2026-12-17T17:10:52Z | sha256 9eff3230 | press (CNBC, 6 Feb
+2026), quoting the company's word S68
+https://www.sec.gov/Archives/edgar/data/1368622/000110465926078906/avav-20260430x10k.htm
+| pinned 2026-12-17T17:06:05Z | sha256 8fd2bd0a | SEC filing S69
+https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm
+| pinned 2026-12-17T17:06:41Z | sha256 c82c49a9 | SEC filing S70
+https://stockanalysis.com/stocks/avav/market-cap/ | pinned
+2026-12-17T17:08:18Z | sha256 6b441c15 | market data page S71
+https://api.usaspending.gov/api/v2/recipient/5c230f88-bf30-19f8-5853-79c1472f53a9-P/?year=2025
+| pinned 2026-12-17T17:10:19Z | sha256 587498d4 | government record S72
+https://api.usaspending.gov/api/v2/recipient/5c230f88-bf30-19f8-5853-79c1472f53a9-P/?year=2026
+| pinned 2026-12-17T17:10:22Z | sha256 a3e3434e | government record S73
+https://api.usaspending.gov/api/v2/recipient/e262465b-a9eb-8206-020a-98327ae917fa-C/?year=2025
+| pinned 2026-12-17T17:08:47Z | sha256 7251e676 | government record S74
+https://api.usaspending.gov/api/v2/recipient/e262465b-a9eb-8206-020a-98327ae917fa-C/?year=2026
+| pinned 2026-12-17T17:08:54Z | sha256 b2c52647 | government record S75
+https://breakingdefense.com/2026/12/general-atomics-drone-wingman-marks-first-live-shot/
+| pinned 2026-12-17T17:10:49Z | sha256 6fec04a8 | press (Breaking
+Defense, Dec 2026) S76 https://stockanalysis.com/stocks/ktos/market-cap/
+| pinned 2026-12-17T17:08:21Z | sha256 87f27977 | market data page S77
+https://api.usaspending.gov/api/v2/recipient/6ed33a3b-1910-7875-9717-c4b6701f032b-P/?year=2025
+| pinned 2026-12-17T17:09:41Z | sha256 7e445970 | government record S78
+https://api.usaspending.gov/api/v2/recipient/6ed33a3b-1910-7875-9717-c4b6701f032b-P/?year=2026
+| pinned 2026-12-17T17:09:45Z | sha256 18c82b52 | government record S79
+https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/
+| pinned 2026-12-16T17:16:07Z | sha256 fdebb21b | another company's
+release, 5 Nov 2026 S80
+https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2025
+| pinned 2026-12-16T17:17:29Z | sha256 27319bcb | government record S81
+https://api.usaspending.gov/api/v2/recipient/4c75a234-1efb-a412-cbcd-eab2e4fca1ed-P/?year=2026
+| pinned 2026-12-16T17:17:21Z | sha256 6350f133 | government record S82
+https://www.avinc.com/2026/03/31/av-selected-to-deliver-intelligence-surveillance-and-reconnaissance-services-to-u-s-navy-with-jump-20-x-advanced-payload-integrations/
+| pinned 2026-12-16T18:22:56Z | sha256 84296feb | another company's
+release, 31 Mar 2026 S83 https://www.anduril.com/news | unfetched
+(robots unread) S84
+https://www.war.gov/News/Releases/Release/Article/4674249/department-of-war-announces-autonomous-vehicle-orchestrator-challenge-results/
+| unfetched (robots unread) S85
+https://news.usni.org/2026/10/06/anduril-to-build-submarine-component-facility
+| unfetched (HTTP 403) S86
+https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/FY2027_Budget_Request_Overview_Book.pdf
+| unfetched (robots unread)</p>
+<div class="crs-legal" style="font:13px/1.5 system-ui,sans-serif;color:#5b6475;border-top:1px solid #d5dae3;margin-top:32px;padding-top:12px">CRS, the Conviction Research System. Research on public records. Not investment advice. Nothing on this page is an offer of any security or service. Films play from YouTube and DVIDS, not from this site.</div>
+</div>
+<script>(function(){var c=Date.parse("2026-12-25T23:59:59-07:00");if(Date.now()<c){document.getElementById("crs-closed").remove();document.getElementById("crs-open").hidden=false;}})();</script>
+</body>
+</html>

@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Apptronik: the public record (reading copy)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  body{font-family:Georgia,'Times New Roman',serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1b1b1b}
+  h1{font-size:1.9rem;margin-bottom:.2rem} h2{font-size:1.25rem;margin-top:2rem;border-top:1px solid #ccc;padding-top:.8rem}
+  table{border-collapse:collapse;font-size:.9rem} td,th{border:1px solid #ddd;padding:.25rem .45rem;vertical-align:top}
+  .copy-note{font-size:.85rem;color:#555;border:1px solid #ddd;padding:.5rem .7rem;margin:1rem 0}
+  .films{border-left:4px solid #8a8a8a;background:#f6f6f4;padding:.6rem .9rem;margin:1.2rem 0}
+  .films.company{border-left-color:#b5651d} .films.record{border-left-color:#2f5d8a}
+  .films .label{font-weight:bold;font-size:.9rem}
+  .film{margin:.8rem 0} .film .screen{width:100%;aspect-ratio:16/9;border:0}
+  .film .meta{font-size:.85rem} .film .print{display:none}
+  @media print{.film .screen,.film > .meta{display:none}.film .print{display:flex;gap:.8rem;align-items:center}.film .print img{width:24mm;height:24mm}
+   a{color:#1b1b1b;text-decoration:none} body{margin:0;max-width:none}}
+  </style>
+</head>
+<body>
+<div id="crs-closed" style="font:17px/1.5 system-ui,sans-serif;color:#14284b;max-width:36em;margin:48px auto;padding:0 16px"><b>CRS · Private companies</b><br>This page was open for a limited time and is now closed.</div>
+<div id="crs-open" hidden>
+<div class="crs-bar" style="font:600 14px/1.4 system-ui,sans-serif;letter-spacing:.04em;color:#14284b;border-bottom:2px solid #14284b;padding:0 0 8px;margin:0 0 18px">CRS · Private companies · Research on public records · <a href="../index.html" style="color:#14284b">All four reports</a></div>
+<div class="crs-disclosure" style="font:15px/1.5 system-ui,sans-serif;color:#1a1a1a;background:#fff7e6;border:1px solid #e3b25a;border-radius:6px;padding:12px 16px;margin:0 0 22px"><b>Important: please read first.</b> This page is an experimental test of gathering information from public records. It is for information only, and it is open until 25 December 2026.<ul style="margin:8px 0 0;padding-left:20px"><li>It is not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.</li><li>It is not an offer to sell, or a request for an offer to buy, any security. Shares of private companies are generally open only to eligible investors, and they can be hard or impossible to sell.</li><li>It gives no view on what any company is worth. Any valuation shown is a figure reported by others (the company, the press or fund filings) and has not been verified.</li><li>It may be incomplete, wrong or out of date. It speaks as of the date shown and will not be updated.</li><li>The company has not reviewed or approved this page, and CRS is not paid by it.</li><li>Films are the company&rsquo;s own (its claims) or US government footage in the public domain. Neither implies endorsement.</li><li>Do your own research, and speak with a licensed professional before any investment decision.</li></ul></div>
+<h1 id="apptronik">Apptronik</h1>
+<p>As of 2026-12-17. Public records only.</p>
+<div class="copy-note">
+Reading copy with films, made 18 Dec 2026. The text is the sealed report
+unchanged (sha256 47cd03070674b68c); only the film boxes are added. This
+is not the copy scored in the blind tests. Public records only. Not a
+view on value. Not advice.
+</div>
+<h2 id="page-one">1. Page one</h2>
+<p><strong>Latest reported valuation: about $5 billion to more than $5.5
+billion, set by the round announced on 11 February 2026.</strong>
+TechCrunch put it at about $5.3 billion including the new money [S1].
+Bloomberg said over $5.5 billion [S2], and CNBC said $5 billion [S3].
+The company gave no dollar figure, only "a 3x multiple of the Series A
+valuation" [S4]. - <strong>Kind:</strong> a priced round, a $520 million
+extension of the Series A. CNBC says B Capital and Google led it
+together [S3]. - <strong>Closed?</strong> The company says it closed
+[S4]. An SEC notice confirms $331.4 million of it [S5]. - <strong>Newer
+readings:</strong> a resale marketplace showed $37.24 a share on 16
+December 2026, implying $5.35 billion [S6]. A second platform estimated
+$35.63 on 1 December [S7]. These are thin-market estimates, not
+deals.</p>
+<p>What matters most in the record: 1. <strong>The biggest commercial
+plan is not an order.</strong> GXO signed a letter of intent for up to
+1,000 robots over four years. It depends on trials that start in 2027
+[S8]. 2. <strong>The date for a commercial robot has moved
+twice.</strong> In 2023 it was the end of 2024 [S9]. In February 2025 it
+was 2026 [S10]. A fund that holds the shares now points to 2027 [S11].
+3. <strong>A new US rule turns on where robots are made.</strong> Since
+28 July 2026, new robot models made abroad cannot get the approval
+needed to enter the US market, with exceptions [S12]. A robot counts as
+American only if US parts make up at least 65% of component cost [S13].
+The company has not said whether its robots pass. 4. <strong>No revenue
+figure was found anywhere.</strong> On its SEC notice the company chose
+"Decline to Disclose" [S5]. 5. <strong>Three fund managers carry the
+shares at $35.50 to $36.81</strong>, at dates from July to September
+2026 [S11][S14][S15]. 6. <strong>Who runs it:</strong> founders Jeff
+Cardenas, chief executive, and Nick Paine, technology chief. They hold
+two of the four board seats [S16].</p>
+<h2 id="what-the-public-record-shows">2. What the public record
+shows</h2>
+<p><strong>SEC number: 0001918029 (Apptronik, Inc).</strong> The SEC's
+list of filer names has 40 lines with the company's name [S17]. The
+other 39 appear, from their names, to be investment vehicles. This one
+is the operating company: a Delaware company at 11701 Stonehollow Drive,
+Austin, filing its own notices [S18].</p>
+<p><strong>Its own notices of share sales (Form D)</strong> [S18]:</p>
+<table>
+<thead>
+<tr>
+<th>Filed</th>
+<th>Form</th>
+<th>First sale</th>
+<th>Offered</th>
+<th>Sold</th>
+<th>Investors</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 Nov 2025</td>
+<td>D</td>
+<td>21 Oct 2025</td>
+<td>$500.0m</td>
+<td>$331.4m</td>
+<td>44</td>
+<td>[S5]</td>
+</tr>
+<tr>
+<td>18 Mar 2025</td>
+<td>D/A</td>
+<td>31 Jan 2025</td>
+<td>$415.0m</td>
+<td>$403.0m</td>
+<td>53</td>
+<td>[S19]</td>
+</tr>
+<tr>
+<td>18 Feb 2025</td>
+<td>D</td>
+<td>31 Jan 2025</td>
+<td>$350.0m</td>
+<td>$231.2m</td>
+<td>31</td>
+<td>[S20]</td>
+</tr>
+<tr>
+<td>21 Feb 2023</td>
+<td>D</td>
+<td>3 Feb 2023</td>
+<td>$15.0m</td>
+<td>$10.0m</td>
+<td>1</td>
+<td>[S21]</td>
+</tr>
+<tr>
+<td>23 Mar 2022</td>
+<td>D</td>
+<td>9 Mar 2022</td>
+<td>$16.7m</td>
+<td>$8.0m</td>
+<td>8</td>
+<td>[S22]</td>
+</tr>
+</tbody>
+</table>
+<p>The notices state what was sold. They never state a valuation. The
+March 2025 notice updates the February one, so the two are not added
+together.</p>
+<p><strong>What the notices add up to.</strong> The two Series A
+offerings show $734.4 million sold ($403.0 million plus $331.4 million).
+That is about $200 million less than the total the company claims
+(section 3). Section 4 gives a likely reason.</p>
+<p><strong>Has the round ended?</strong> An offering that is still
+running needs a yearly amendment [S23]. The anniversary was 5 November
+2026, and none appears [S18]. That suggests the round is finished. A new
+round would need a notice within 15 days of its first sale [S23], and
+none appears after November 2025 [S18].</p>
+<p><strong>Funds that hold it.</strong> Each price is the fund's own
+mark (value divided by shares), not a market price.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Holder</th>
+<th>As of</th>
+<th>Security</th>
+<th>Shares</th>
+<th>Value</th>
+<th>Per share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RoboStrategy, direct [S11]</td>
+<td>31 Aug 2026</td>
+<td>Series 1 Seed preferred</td>
+<td>513,046</td>
+<td>$18.83m</td>
+<td>$36.70</td>
+</tr>
+<tr>
+<td>RoboStrategy, through a vehicle [S11]</td>
+<td>31 Aug 2026</td>
+<td>Series A-1, A-2 and Seed 1</td>
+<td>579,213</td>
+<td>$20.56m</td>
+<td>$35.50</td>
+</tr>
+<tr>
+<td>Alger Capital Appreciation Portfolio [S14]</td>
+<td>30 Sep 2026</td>
+<td>Series A-X1</td>
+<td>56,187</td>
+<td>$2.07m</td>
+<td>$36.79</td>
+</tr>
+<tr>
+<td>ARK Venture Fund [S15]</td>
+<td>31 Jul 2026</td>
+<td>not stated (two lines)</td>
+<td>277,663</td>
+<td>$10.22m</td>
+<td>$36.81</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A filing error, since corrected.</strong> RoboStrategy's
+first holdings report for 31 August showed twice the shares and twice
+the value [S25]. An amended report filed the same day, 30 October 2026,
+gives the figures in the table [S24].</li>
+<li><strong>The same holders' earlier marks were lower.</strong>
+RoboStrategy's direct holding went from $34.59 a share at 31 May [S26]
+to $36.70 at 31 August [S11], a rise of $2.11 (arithmetic). ARK's went
+from $35.40 at 30 April [S27] to $36.81 at 31 July [S15], a rise of
+$1.41 (arithmetic).</li>
+<li><strong>Newest weight:</strong> RoboStrategy says the company was
+9.7% of its fund at 30 November 2026 [S28].</li>
+</ul>
+<p><strong>What its customer tells investors.</strong> - GXO's
+investor-day slides of November 2026 list the company as the "supplier"
+for a talk on humanoids. They put humanoids in the future column of the
+technology roadmap. They expect payback in one to two years against
+labor cost, and call capability "the current limiting factor, not cost"
+[S29]. - GXO's third-quarter 2026 report never uses the words
+"humanoid", "robot" or "Apptronik" [S30]. - GXO also uses a rival's
+robots: Agility names it as a customer [S31].</p>
+<p><strong>Government awards.</strong> The federal record shows $12.29
+million in 43 transactions over all years [S32]. By year: $3.86 million
+for 2022 [S33], $923,780 for 2023 [S34], $149,136 for 2024 [S35], $0 for
+2025 [S36] and $0 in the latest period [S37]. One example is a NASA
+small-business contract of $898,745 that ended in April 2024 [S38]. NASA
+says such contracts supported the robot's development [S39].</p>
+<p><strong>New US rules on robots.</strong> - <strong>28 July
+2026:</strong> the Federal Communications Commission put foreign-made
+humanoid, four-legged and other mobile robots on its list of barred
+equipment. New models cannot be approved for import or sale. Models
+approved earlier may continue. The Department of War can grant
+exceptions [S12]. - <strong>What counts as foreign-made:</strong>
+anything that fails the government's "domestic end product" test. The
+robot must be made in the US, and US parts must be at least 65% of
+component cost, rising to 75% in 2029 [S13]. - <strong>28 October
+2026:</strong> a presidential proclamation found that imports of robots
+and their parts threaten national security. It ordered trade talks
+first, with a progress report within 180 days, and left tariffs open as
+a later step [S40].</p>
+<p>These two law-firm summaries and the proclamation were read. The
+agency's own notice could not be reached.</p>
+<p><strong>A listed company in the same field: Agility
+Robotics.</strong> It joined Nasdaq through a merger in November 2026
+[S41]. - Revenue was $360,861 in the first nine months of 2026, down
+from $1.74 million a year earlier. The filing puts the fall down mainly
+to one-time robot sales in 2025 [S31]. - Its nine-month net loss was
+$458.7 million [S31]. - A market data site put its market value at $3.00
+billion on 17 December 2026 [S42].</p>
+<h2 id="what-the-company-says">3. What the company says</h2>
+<ul>
+<li><strong>"More than $935 million" of Series A, and "nearly $1
+billion" in all</strong> (release, 11 February 2026) [S4]. The notices
+support $734.4 million of the Series A [S5][S19] and do not reach the
+rest.</li>
+<li><strong>Repeat investors include Google, Mercedes-Benz, B Capital
+and PEAK6; new ones include AT&amp;T Ventures, John Deere and Qatar's
+sovereign fund</strong> (same release) [S4]. The notices give a count of
+investors, not a list.</li>
+<li><strong>GXO plan: up to 1,000 robots, first in North America in late
+2027, paid for as a service</strong> (joint release, 12 November 2026)
+[S8]. It is "subject to the success of the deployments" and agreed
+targets. GXO's slides support the trial stage only [S29].</li>
+<li><strong>It finished a US pilot with GXO in 2026 and tested more than
+50 warehouse tasks</strong> (as reported, November 2026) [S43]. No
+performance figures were given.</li>
+<li><strong>Apollo 3 "will be a product", and the industry today is
+"essentially all prototypes"</strong> (chief executive, June 2026)
+[S44]. He would not say how many Apollo 2 robots exist, only "lots of
+robots" [S44].</li>
+<li><strong>Jabil is its worldwide manufacturing partner</strong>
+(release, February 2025) [S45]. No site, volume or start date is given.
+Where the robots and parts are made now matters under the July
+rule.</li>
+<li><strong>It has designed over 80 electric actuators (the units that
+move a robot's joints), but the US has "major shortages in things like
+gears"</strong> (chief executive, September 2026) [S46]. That is the
+company naming its own supply risk.</li>
+<li><strong>Staff: nearly 300 in February 2026 [S4], 350 in April [S47],
+nearly 500 in November [S8].</strong></li>
+<li><strong>$1 billion of orders from 2027, at about $80,000 a robot a
+year</strong> [S3]. This is the hope of Howard Morgan of B Capital, an
+investor who also sits on the company's board [S5]. No record supports
+it.</li>
+</ul>
+<p><strong>A partner's claim.</strong> Google DeepMind said on 10
+November 2026 that Apollo 2 robots sorted car parts at two Mercedes-Benz
+plants with 96% success. TechTimes notes that DeepMind gave no trial
+count and did not say how often a person stepped in. It found no
+Mercedes statement confirming the figure, and notes that Mercedes is
+also an investor [S48]. DeepMind works with a rival too, Boston Dynamics
+[S49].</p>
+<div class="films company">
+<div class="label">
+Company video, their claims.
+</div>
+<div class="meta">
+Anything it says is the company's word, not checked here. Linked from
+the company's own channel, not copied.
+</div>
+<div class="film">
+<iframe class="screen" src="https://www.youtube-nocookie.com/embed/iPyxwELiD9Q" title="Welcome to Robot Park, where Apptronik is building the future with Apollo 2" loading="lazy" allowfullscreen>
+</iframe>
+<div class="meta">
+Welcome to Robot Park, where Apptronik is building the future with
+Apollo 2. Apptronik (<span class="citation"
+data-cites="apptronikofficial">@apptronikofficial</span>) on YouTube
+<a href="https://www.youtube.com/watch?v=iPyxwELiD9Q">www.youtube.com/watch?v=iPyxwELiD9Q</a>
+</div>
+<div class="print">
+<img alt="QR code for https://www.youtube.com/watch?v=iPyxwELiD9Q" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTEiIGhlaWdodD0iMTExIiBjbGFzcz0ic2Vnbm8iPjxwYXRoIHRyYW5zZm9ybT0ic2NhbGUoMykiIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzAwMCIgZD0iTTIgMi41aDdtMiAwaDFtMSAwaDFtMSAwaDNtMSAwaDJtNCAwaDFtMiAwaDdtLTMzIDFoMW01IDBoMW0zIDBoMW0xIDBoMW0zIDBoMm0xIDBoMW0xIDBoMm0zIDBoMW01IDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGg0bTEgMGgzbTMgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMiAwaDNtMSAwaDNtMSAwaDJtMiAwaDFtMiAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoNW0xIDBoMW0yIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTUgMGgxbTEgMGgybTEgMGg3bTEgMGg0bTEgMGgxbTEgMGgxbTUgMGgxbS0zMyAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTIyIDFoMW0xIDBoMW0yIDBoM20yIDBoMW0xIDBoMW0tMjMgMWgxbTIgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTUgMGgxbTEgMGg1bTEgMGgxbTEgMGgybTEgMGgxbS0zMSAxaDFtMSAwaDNtMiAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMiAwaDFtMyAwaDJtMSAwaDFtMyAwaDNtLTMxIDFoM20xIDBoM20yIDBoMm0yIDBoMW0xIDBoMm0zIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMW0tMjggMWgxbTIgMGg0bTIgMGgybTEgMGg2bTIgMGgxbTEgMGgxbTQgMGgybS0zMyAxaDFtMiAwaDJtMSAwaDJtMiAwaDJtMyAwaDFtMiAwaDFtMSAwaDFtMSAwaDJtMSAwaDVtMiAwaDFtLTMzIDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0yIDBoMW0xIDBoMm00IDBoMm0yIDBoMW0zIDBoMW0yIDBoMW0tMjkgMWgxbTMgMGgybTEgMGgxbTEgMGgzbTEgMGg0bTEgMGgybTEgMGg0bTQgMGgxbS0zMiAxaDFtMSAwaDJtMSAwaDFtMSAwaDFtMiAwaDJtMyAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDJtLTI3IDFoMW00IDBoM20xIDBoMW0xIDBoMm0xIDBoMW0yIDBoMW0xIDBoNm0xIDBoMW0xIDBoMm0xIDBoMW0tMzIgMWgxbTEgMGgxbTIgMGgxbTIgMGgybTIgMGgxbTEgMGgzbTEgMGgxbTEgMGg1bTQgMGgybS0zMSAxaDRtMiAwaDJtMiAwaDJtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDJtMSAwaDVtMSAwaDFtMSAwaDFtLTMwIDFoMW0xIDBoMW0zIDBoMW0xIDBoM20xIDBoMW0xIDBoMW0zIDBoM20xIDBoMm0xIDBoMW0zIDBoMm0tMjggMWgzbTIgMGgybTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgybTMgMGg0bS0zMCAxaDFtMiAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDJtMyAwaDFtMSAwaDFtMyAwaDNtLTMwIDFoM20xIDBoM20yIDBoMW0xIDBoMW02IDBoMm0xIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMzAgMWgxbTEgMGgybTQgMGgxbTEgMGgxbTMgMGgxbTEgMGgxbTIgMGgzbTEgMGgzbTMgMGgybS0zMyAxaDJtMyAwaDJtMSAwaDJtMiAwaDNtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDVtMiAwaDFtLTI0IDFoMm0yIDBoMW0yIDBoMW01IDBoNG0zIDBoMW0xIDBoMm0tMzIgMWg3bTIgMGgxbTEgMGgzbTEgMGgxbTEgMGgxbTMgMGgybTEgMGgxbTEgMGgxbTEgMGgybS0zMCAxaDFtNSAwaDFtMiAwaDNtMSAwaDNtMiAwaDJtMSAwaDFtMiAwaDFtMyAwaDFtMiAwaDFtLTMyIDFoMW0xIDBoM20xIDBoMW0xIDBoMW00IDBoMW0yIDBoMm0xIDBoMW0yIDBoMW0xIDBoNm0tMzAgMWgxbTEgMGgzbTEgMGgxbTIgMGg1bTIgMGgxbTMgMGgxbTIgMGgxbTIgMGgzbTEgMGgybS0zMiAxaDFtMSAwaDNtMSAwaDFtMiAwaDEwbTIgMGgxbTMgMGg0bTEgMGgxbS0zMSAxaDFtNSAwaDFtMSAwaDFtMyAwaDRtMSAwaDFtMiAwaDJtNCAwaDFtLTI3IDFoN20xMSAwaDdtMSAwaDFtNSAwaDEiLz48L3N2Zz4K"/>
+<div class="meta">
+Welcome to Robot Park, where Apptronik is building the future with
+Apollo 2. Apptronik (<span class="citation"
+data-cites="apptronikofficial">@apptronikofficial</span>) on
+YouTube<br/>www.youtube.com/watch?v=iPyxwELiD9Q
+</div>
+</div>
+</div>
+</div>
+<h2 id="what-cannot-be-shown">4. What cannot be shown</h2>
+<ul>
+<li>Revenue, cash, spending rate, or the number of robots built or paid
+for.</li>
+<li>The valuation itself. Press figures run from $5 billion to above
+$5.5 billion, and no filing states one.</li>
+<li><strong>Whether its robots count as American-made.</strong> The
+share of US parts is not public. Neither is the state of any approval
+for Apollo 2 or Apollo 3.</li>
+<li><strong>Receipt of the last roughly $200 million of the Series
+A.</strong> It is probably late money in a running round:
+<ul>
+<li>A trading platform's list splits the $520 million into $331 million
+on 21 October 2025 and $189 million on 11 February 2026 [S7]. The first
+part matches the SEC notice to the day [S5].</li>
+<li>About $12 million more is the difference between the $415 million
+the company calls its first Series A [S4] and the $403.0 million on the
+notice [S19].</li>
+<li>The $189 million needed no new filing. SEC rules ask for an
+amendment only if the total offered grows by more than 10% [S23], and
+$500 million to $520 million is 4%.</li>
+</ul></li>
+<li><strong>A later round.</strong> One data site lists a $150 million
+"Series B extension" on 30 October 2026 [S50]. No SEC notice [S18] or
+company release [S51] supports it, so this report does not accept
+it.</li>
+<li>Any binding order from any customer. None was found.</li>
+<li>Real resale volume. One small sale of existing shares, about $4.2
+million, was reported in June 2026 [S52]. The marketplaces' other prices
+are estimates.</li>
+<li>The targets in the GXO letter. They are mentioned but not
+published.</li>
+<li>Whether Mercedes-Benz will pay for robots after the trials.</li>
+<li>How its output compares. Reuters reported that China's Agibot sold
+8,400 humanoids and Unitree 5,900 in the first half of 2026 [S53].
+Apptronik publishes no count.</li>
+</ul>
+<h2 id="the-next-dated-records">5. The next dated records</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Record</th>
+<th>Expected</th>
+<th>What it would show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fund report for 31 October 2026 (ARK)</td>
+<td>about the end of December 2026</td>
+<td>A mark before the GXO letter</td>
+</tr>
+<tr>
+<td>Fund reports for 30 November and 31 December 2026 (RoboStrategy,
+Alger)</td>
+<td>about late January to early March 2027</td>
+<td>The first marks after the GXO letter</td>
+</tr>
+<tr>
+<td>GXO's annual report for 2026</td>
+<td>early 2027; date not known</td>
+<td>Whether a listed customer gives the plan a number, or a risk
+warning</td>
+</tr>
+<tr>
+<td>Agility's first annual report as a listed company</td>
+<td>about the end of March 2027</td>
+<td>What a humanoid maker really earns, and at what cost</td>
+</tr>
+<tr>
+<td>Progress report on the robot trade talks</td>
+<td>by about 26 April 2027 (180 days from 28 October 2026) [S40]</td>
+<td>Whether tariffs on robots or parts follow</td>
+</tr>
+<tr>
+<td>GXO trials start</td>
+<td>2027 [S8]</td>
+<td>Whether the robots meet the agreed targets</td>
+</tr>
+<tr>
+<td>Apollo 3 launch</td>
+<td>2027 [S11]</td>
+<td>Whether there is a commercial product, and its terms</td>
+</tr>
+<tr>
+<td>A new Form D</td>
+<td>no date; within 15 days of a new round's first sale [S23]</td>
+<td>New money</td>
+</tr>
+<tr>
+<td>First GXO deployment</td>
+<td>late 2027 [S8]</td>
+<td>First commercial use at a named customer</td>
+</tr>
+</tbody>
+</table>
+<p>The fund report dates follow each fund's last filing pattern. They
+are estimates.</p>
+<h2 id="what-a-pm-would-do">6. What a PM would do</h2>
+<p><strong>Watch trigger: the result of GXO's trials, which start in
+2027</strong> [S8]. No result date is given, so check the record by 30
+June 2027. The record to watch is a GXO statement on whether the robots
+met the agreed targets. A binding, paid order should come after that,
+not before.</p>
+<p>Why this one: the commercial plan rests on it. The only large
+deployment on the record is a letter [S8], and the product meant for it
+is due in 2027 [S11].</p>
+<p><strong>Diligence step 1:</strong> ask the company, or anyone
+offering its shares, for three documents: - the closing statement for
+the February 2026 money; - the target sheet that goes with the GXO
+letter; - the US share of component cost for Apollo 2 and Apollo 3,
+measured against the 65% test [S13].</p>
+<p><strong>Diligence step 2:</strong> read Agility's first annual
+report, due about the end of March 2027. It files audited accounts,
+which will show what a humanoid maker earns, and at what cost.</p>
+<p><strong>What would prove this trigger wrong (the falsifier):</strong>
+by 30 June 2027, either - a filing by GXO or another listed customer
+discloses a binding order for, or paid use of, the company's robots; or
+- a new Form D shows at least $100 million sold after today.</p>
+<p>Either would mean that orders or new money arrived before the trial
+result did.</p>
+<h2 id="people-founders-leaders-board">7. People: founders, leaders,
+board</h2>
+<p><strong>Founders.</strong> The University of Texas student newspaper
+named five in 2018: Jeff Cardenas, Nicholas Paine, Bill Helmsing, Bill
+Welch and Luis Sentis, then an associate professor there. The company
+began in 2016 [S54].</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Person</th>
+<th>Role, and since when</th>
+<th>What the record shows of earlier work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jeff Cardenas</td>
+<td>Chief executive and director. Officer and director on every notice
+since March 2022 [S22][S5]</td>
+<td>Worked in the university's technology commercialization group (own
+word) [S16]. No earlier company of Cardenas's was found</td>
+</tr>
+<tr>
+<td>Nick Paine</td>
+<td>Technology chief and director. Director since at least March 2022
+[S22]; also an officer by February 2023 [S21]</td>
+<td>Named inventor on the company's patent for a spring-based robot
+joint, granted 4 July 2023 [S55]. Worked on NASA's robotics challenge
+team (own word) [S16]. NASA pictures both founders with its Valkyrie
+robot team in 2021 [S39]</td>
+</tr>
+<tr>
+<td>Luis Sentis</td>
+<td>Adviser now, not a director [S16]</td>
+<td>Led no other company found in this reading</td>
+</tr>
+<tr>
+<td>Bill Helmsing, Bill Welch</td>
+<td>Not on the company's current leadership page [S16]</td>
+<td>Departure dates not found</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Other leaders</strong> (company's page, read 17 December
+2026) [S16]. Career notes are their own word. - <strong>Kay Sheils
+Kingsbury</strong>, finance chief: earlier finance chief at ICON, the
+3-D house printer, and at Lighter, a software company. - <strong>Barry
+Phillips</strong>, commercial chief: earlier marketing chief at Fetch
+Robotics, which Zebra acquired. - <strong>Daniel Chu</strong>, product
+chief: earlier product chief at Waymo and 23andMe [S47]. - <strong>Steve
+O'Dea</strong>, operating chief: runs engineering, manufacturing and
+field service. - <strong>Rachel Salamone</strong>, people chief.</p>
+<p><strong>What they promised, and what happened.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Who</th>
+<th>When</th>
+<th>Promise</th>
+<th>Record so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company, in an interview with Mr Cardenas</td>
+<td>2023</td>
+<td>Full commercial release by the end of 2024 [S9]</td>
+<td>Not met: in June 2026 he called today's robots prototypes [S44]</td>
+</tr>
+<tr>
+<td>Company</td>
+<td>Feb 2025</td>
+<td>Start making commercial units in 2026 [S10]</td>
+<td>No record found that it has started</td>
+</tr>
+<tr>
+<td>Mr Cardenas</td>
+<td>Feb 2025</td>
+<td>"True commercialization and scaling happening in 2026 and beyond"
+[S56]</td>
+<td>Open. The GXO letter puts first deployment in late 2027 [S8]</td>
+</tr>
+<tr>
+<td>Company</td>
+<td>Feb 2026</td>
+<td>A new robot to debut in 2026 [S4]</td>
+<td>Met: Apollo 2 was shown on 30 June 2026 [S57]</td>
+</tr>
+<tr>
+<td>Mr Morgan</td>
+<td>Feb 2026</td>
+<td>Orders for $1 billion of robots from 2027 [S3]</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Changes, dated.</strong> - <strong>By February 2025:</strong>
+George Rose, a director on the 2022 and 2023 notices [S22][S21], is gone
+from the list, and Howard Morgan is on it [S20]. - <strong>24 June
+2025:</strong> the company set up a subsidiary, Elevate Robotics, for
+heavy industrial work. It is led by Paul Hvass, a co-founder of Plus One
+Robotics [S58]. - <strong>28 April 2026:</strong> five hires announced
+together: Mr Chu, plus heads of services (Kevin Garell, from Boston
+Dynamics), software (Chirag Shah, from Amazon), marketing (Dave Perry)
+and people operations (Justin Birtz) [S47].</p>
+<p><strong>The board: four seats</strong> [S5][S16].</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Director</th>
+<th>Came with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jeff Cardenas</td>
+<td>Founder</td>
+</tr>
+<tr>
+<td>Nick Paine</td>
+<td>Founder</td>
+</tr>
+<tr>
+<td>Gordon Daugherty (on the notices as Clarence Daugherty, IV)</td>
+<td>Chairman of Capital Factory, which co-led the first Series A close.
+The company calls him its first outside director [S59]</td>
+</tr>
+<tr>
+<td>Howard Morgan</td>
+<td>Chair of B Capital, which co-led that close [S59] and, per CNBC, the
+2026 extension [S3]. Earlier co-founder of First Round Capital and first
+president of Renaissance Technologies (his firm's word) [S60]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Investors that came back:</strong> B Capital, Google and
+Mercedes-Benz are in both the 2025 money [S61] and the 2026 extension
+[S4].</li>
+<li><strong>No director is shown for Google or Mercedes-Benz.</strong>
+Neither is named with a seat on the notice [S5].</li>
+</ul>
+<p><strong>What cannot be shown:</strong> who holds voting control, the
+terms of the preferred shares, any plan for succession, and when Mr
+Helmsing, Mr Welch and Mr Rose left.</p>
+<h2 id="market-as-others-size-it">8. Market, as others size it</h2>
+<p><strong>Primary records: none sizes this field.</strong> What
+Congress and the White House have put on paper: - The House report on
+the fiscal 2027 defense bill never uses the word "humanoid" [S62]. - A
+Senate bill introduced on 4 June 2026 would set up a national commission
+on robotics [S63]. It is a proposal, not law. - The October 2026
+proclamation says the US makes fewer robots and industrial machines than
+it uses. It names humanoids among the robots that support the military
+[S40]. It gives no figure for humanoids.</p>
+<p><strong>Outside estimates of the humanoid robot market.</strong> All
+three come from the publishers' free pages.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Publisher</th>
+<th>Page dated</th>
+<th>2026 figure</th>
+<th>Forecast</th>
+<th>Growth a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coherent Market Insights [S64]</td>
+<td>30 Mar 2026</td>
+<td>$6.40 billion</td>
+<td>$104.95 billion by 2033</td>
+<td>49.0%</td>
+</tr>
+<tr>
+<td>Future Market Insights [S65]</td>
+<td>14 Apr 2026</td>
+<td>$10.69 billion</td>
+<td>$248.90 billion by 2036</td>
+<td>37.0%</td>
+</tr>
+<tr>
+<td>Mordor Intelligence [S66]</td>
+<td>19 Jun 2026</td>
+<td>$3.93 billion</td>
+<td>$24.08 billion by 2032</td>
+<td>35.26%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The spread:</strong> for the same year, 2026, the estimates
+run from $3.93 billion to $10.69 billion. The growth rates run from
+35.26% to 49.0% a year. The end years differ, so the forecasts cannot be
+lined up.</p>
+<p><strong>A count, not an estimate:</strong> Reuters reported about
+19,100 humanoids shipped in the first half of 2026 [S53].</p>
+<p><strong>The company's own market claim (company's word):</strong> Mr
+Cardenas said in June 2026 that it has a chance to become "one of the
+biggest companies in the world" [S44]. No market size from the company
+was found.</p>
+<h2 id="rivals-side-by-side">9. Rivals, side by side</h2>
+<p><strong>Who names the company in their filings.</strong> -
+<strong>Agility Robotics</strong>, registration statement filed 16
+November 2026: lists it among "well-funded" humanoid companies with
+Boston Dynamics, Tesla, Figure AI and 1X. It warns that failures of
+rivals' robots, this company's included, could hurt its own standing
+[S31]. - <strong>GXO Logistics</strong>, investor slides filed November
+2026: names it as a supplier [S29]. - <strong>RoboStrategy</strong>,
+annual report filed 9 November 2026: holds it, and describes its
+facility and Apollo 3 timing [S11].</p>
+<p><strong>The table.</strong> Federal awards are for the years the
+federal site gives, as amounts committed to that recipient. "Not read"
+means no award record was reached; it does not mean zero.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Company</th>
+<th>Kind</th>
+<th>Latest value, dated</th>
+<th>Federal awards by year</th>
+<th>One dated milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1X Technologies</td>
+<td>Private</td>
+<td>About $6 billion, in reported talks for SoftBank to take a majority,
+26 Aug 2026; not confirmed [S67]</td>
+<td>Not read</td>
+<td>26 Aug 2026: those talks reported [S67]</td>
+</tr>
+<tr>
+<td>Agility Robotics</td>
+<td>Listed (Nasdaq); files accounts</td>
+<td>$3.00 billion market value, 17 Dec 2026 [S42]</td>
+<td>Not read. Its robot is part of an Air Force contract won by Asylon
+[S68]</td>
+<td>3 Dec 2026: Asylon contract announced [S68]</td>
+</tr>
+<tr>
+<td>Apptronik</td>
+<td>Private; files notices only</td>
+<td>$5 billion to over $5.5 billion, 11 Feb 2026 [S1][S2][S3]</td>
+<td>2024: $149,136 [S35]. 2025: $0 [S36]. Latest: $0 [S37]</td>
+<td>12 Nov 2026: GXO letter of intent [S8]</td>
+</tr>
+<tr>
+<td>Boston Dynamics</td>
+<td>Private; owned by Hyundai companies and their chair</td>
+<td>$880 million paid for 80% in 2021. July 2026 price for the last
+9.65% not disclosed [S69]</td>
+<td>2024: $135,847 [S70]. 2025: $5.46 million [S71]. 2026: $849,580
+[S72]</td>
+<td>July 2026: became wholly Hyundai-owned [S73]</td>
+</tr>
+<tr>
+<td>Figure AI</td>
+<td>Private; no accounts filed</td>
+<td>$39 billion including new money, 16 Sep 2025 (company's word) [S74].
+A resale platform implied $69.53 billion on 17 Dec 2026 [S75]</td>
+<td>Not read</td>
+<td>16 Sep 2025: Series C announced [S74]</td>
+</tr>
+<tr>
+<td>Tesla</td>
+<td>Listed (Nasdaq); files accounts</td>
+<td>$1.49 trillion market value, 17 Dec 2026, for the whole company
+[S76]</td>
+<td>Not read</td>
+<td>21 Oct 2026: said early production of its Optimus robot had begun in
+Fremont [S77]</td>
+</tr>
+<tr>
+<td>Unitree</td>
+<td>Listed (Shanghai); files accounts in China</td>
+<td>302.54 billion yuan market value, 17 Dec 2026 [S78]</td>
+<td>Not read</td>
+<td>19 Aug 2026: first day of trading [S79]</td>
+</tr>
+</tbody>
+</table>
+<p>Notes on the rows: - <strong>Boston Dynamics</strong> won a
+government contract in 2012 to build humanoids for the defense research
+agency's robotics challenge. $18.97 million was obligated [S80]. It
+plans for its Atlas robots to assemble car parts at Hyundai plants by
+2030 [S73]. - <strong>Tesla's</strong> 2025 annual report says it had
+"yet to commercialize" its robots [S81]. - <strong>Unitree</strong>
+reported 2025 revenue of 1.7 billion yuan, 52% of it from humanoids
+[S79].</p>
+<h2 id="sources">10. Sources</h2>
+<p>S1
+https://techcrunch.com/2026/02/11/humanoid-robot-startup-apptronik-has-now-raised-935m-at-a-5b-valuation/
+| pinned 2026-12-16T18:08:27Z | sha256 25205c0a | press (TechCrunch, 11
+Feb 2026) S2
+https://www.bloomberg.com/news/articles/2026-02-11/apptronik-raises-520-million-in-new-funding-to-build-more-humanoids
+| pinned 2026-12-16T17:02:31Z | sha256 f057a238 | press (Bloomberg, 11
+Feb 2026) S3
+https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html
+| pinned 2026-12-16T17:00:36Z | sha256 36be8a16 | press (CNBC, 11 Feb
+2026) S4
+https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a
+| pinned 2026-12-16T17:01:18Z | sha256 9ae1d463 | the company's word S5
+https://www.sec.gov/Archives/edgar/data/1918029/000191802925000006/primary_doc.xml
+| pinned 2026-12-16T16:59:24Z | sha256 a4720b57 | SEC filing S6
+https://stockanalysis.com/private/apptronik/ | pinned
+2026-12-16T18:08:20Z | sha256 c2632771 | press (data site, showing a
+resale marketplace's price) S7
+https://www.nasdaqprivatemarket.com/company/apptronik/ | pinned
+2026-12-16T18:08:23Z | sha256 fd901be1 | press (resale platform's
+estimate, 1 Dec 2026) S8
+https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment
+| pinned 2026-12-16T17:01:21Z | sha256 584b6f6d | the company's word
+(joint release with GXO) S9
+https://spectrum.ieee.org/apptronik-apollo-humanoid-robot | pinned
+2026-12-16T17:03:07Z | sha256 b7136d81 | press (IEEE Spectrum, 2023) S10
+https://techcrunch.com/2025/02/25/apptroniks-humanoid-robots-take-the-first-steps-toward-building-themselves/
+| pinned 2026-12-17T17:22:34Z | sha256 0c432142 | press (TechCrunch, 25
+Feb 2025), relaying the company's word S11
+https://www.sec.gov/Archives/edgar/data/2081119/000121390026117595/ea0307908-01_ncsr.htm
+| pinned 2026-12-16T17:01:48Z | sha256 0c7ce4f5 | fund filing S12
+https://www.klgates.com/thought-leadership/FCC-Adds-Foreign-Produced-Advanced-Robotic-Devices-to-the-Covered-List-Five-Things-to-Know-8-3-2026
+| pinned 2026-12-17T17:20:43Z | sha256 8836dac0 | law firm summary
+(K&amp;L Gates, 3 Aug 2026) S13
+https://www.sidley.com/en/insights/newsupdates/2026/08/fcc-adds-all-foreign-produced-advanced-robotic-devices-to-the-covered-list
+| pinned 2026-12-17T17:20:47Z | sha256 986f777b | law firm summary
+(Sidley, Aug 2026) S14
+https://www.sec.gov/Archives/edgar/data/832566/000094040026047250/primary_doc.xml
+| pinned 2026-12-16T17:00:14Z | sha256 671dd688 | fund filing S15
+https://www.sec.gov/Archives/edgar/data/1905088/000094040026036464/primary_doc.xml
+| pinned 2026-12-16T17:00:04Z | sha256 454b138d | fund filing S16
+https://apptronik.com/company/leadership | pinned 2026-12-17T17:16:14Z |
+sha256 72048000 | the company's word S17
+https://www.sec.gov/Archives/edgar/cik-lookup-data.txt | pinned
+2026-12-16T16:50:27Z | sha256 24258efa | government record (SEC filer
+name list) S18 https://data.sec.gov/submissions/CIK0001918029.json |
+pinned 2026-12-16T16:58:54Z | sha256 8af0ac8b | SEC filing (submissions
+record) S19
+https://www.sec.gov/Archives/edgar/data/1918029/000191802925000004/primary_doc.xml
+| pinned 2026-12-16T16:59:34Z | sha256 585a7e7d | SEC filing S20
+https://www.sec.gov/Archives/edgar/data/1918029/000191802925000002/primary_doc.xml
+| pinned 2026-12-16T16:59:44Z | sha256 2b2d8aa4 | SEC filing S21
+https://www.sec.gov/Archives/edgar/data/1918029/000191802923000002/primary_doc.xml
+| pinned 2026-12-17T17:16:18Z | sha256 42b4cc29 | SEC filing S22
+https://www.sec.gov/Archives/edgar/data/1918029/000191802922000002/primary_doc.xml
+| pinned 2026-12-17T17:16:30Z | sha256 41fb451d | SEC filing S23
+https://www.law.cornell.edu/cfr/text/17/230.503 | pinned
+2026-12-16T17:03:43Z | sha256 ec422c75 | government record (SEC Rule
+503, as published by Cornell) S24
+https://www.sec.gov/Archives/edgar/data/2081119/000089418926030076/primary_doc.xml
+| pinned 2026-12-17T17:24:02Z | sha256 2d321b8f | fund filing (amended)
+S25
+https://www.sec.gov/Archives/edgar/data/2081119/000089418926030057/primary_doc.xml
+| pinned 2026-12-16T16:59:54Z | sha256 16c380c0 | fund filing (first
+version) S26
+https://www.sec.gov/Archives/edgar/data/2081119/000089418926021712/primary_doc.xml
+| pinned 2026-12-17T17:24:12Z | sha256 3fc01e7f | fund filing S27
+https://www.sec.gov/Archives/edgar/data/1905088/000094040026025087/primary_doc.xml
+| pinned 2026-12-17T17:23:19Z | sha256 f4363dc8 | fund filing S28
+https://www.sec.gov/Archives/edgar/data/2081119/000121390026129349/ea0315458-01_497ad.htm
+| pinned 2026-12-17T17:20:51Z | sha256 afddddb9 | fund filing
+(advertising material, 14 Dec 2026) S29
+https://www.sec.gov/Archives/edgar/data/1852244/000185224426000058/gxo2026investordaypresen.htm
+| pinned 2026-12-16T17:01:27Z | sha256 b0bfb7c8 | SEC filing S30
+https://www.sec.gov/Archives/edgar/data/1852244/000185224426000055/gxo-20260930.htm
+| pinned 2026-12-16T17:01:38Z | sha256 fd6872d7 | SEC filing S31
+https://www.sec.gov/Archives/edgar/data/2074973/000121390026120832/ea0312345-s1a1_agility.htm
+| pinned 2026-12-16T17:03:04Z | sha256 f6ea7ebb | SEC filing S32
+https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=all
+| pinned 2026-12-16T17:02:16Z | sha256 a96cade2 | government record S33
+https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2022
+| pinned 2026-12-17T17:18:58Z | sha256 63e8aded | government record S34
+https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2023
+| pinned 2026-12-17T17:19:02Z | sha256 f9d1fe9e | government record S35
+https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2024
+| pinned 2026-12-17T17:16:57Z | sha256 9f1e4e8b | government record S36
+https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2025
+| pinned 2026-12-17T17:16:59Z | sha256 45047cec | government record S37
+https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=latest
+| pinned 2026-12-16T17:02:26Z | sha256 60ae70d7 | government record S38
+https://api.usaspending.gov/api/v2/awards/CONT_AWD_80NSSC22CA190_8000_-NONE-<em>-NONE-/
+| pinned 2026-12-16T17:00:41Z | sha256 5b2c1203 | government record S39
+https://www.nasa.gov/centers-and-facilities/johnson/nasa-experience-enables-advance-of-small-businesss-humanoid-robot/
+| pinned 2026-12-17T17:19:49Z | sha256 91f2cfe7 | government record
+(NASA) S40
+https://www.whitehouse.gov/presidential-actions/2026/10/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united-states/
+| pinned 2026-12-17T17:19:48Z | sha256 ef8bf85a | government record
+(proclamation, 28 Oct 2026) S41
+https://data.sec.gov/submissions/CIK0002074973.json | pinned
+2026-12-16T18:06:08Z | sha256 765fee5b | SEC filing (submissions record)
+S42 https://stockanalysis.com/stocks/aglt/market-cap/ | pinned
+2026-12-17T17:17:03Z | sha256 4710ee1c | press (market data site, 17 Dec
+2026) S43
+https://www.robotics247.com/article/gxo-apptronik-scale-humanoid-robot-deployments-as-partnership-expands
+| pinned 2026-12-16T18:05:25Z | sha256 54535b7c | press (Robotics 24/7,
+Nov 2026), relaying the company's word S44
+https://johnkoetsier.com/apptronik-ceo-on-apollo-3-robot-park-and-google-deepmind/
+| pinned 2026-12-16T17:03:11Z | sha256 8aeaa8ef | press (interview
+transcript, 30 Jun 2026), quoting the company's word S45
+https://apptronik.com/news-collection/apptronik-and-jabil-collaborate-to-scale-production
+| pinned 2026-12-16T17:01:27Z | sha256 4f32cfeb | the company's word S46
+https://www.humanoidsdaily.com/news/apptronik-cardenas-us-humanoid-parts-shortage
+| pinned 2026-12-16T18:05:16Z | sha256 27bbfd86 | press (Humanoids
+Daily, Sep 2026), quoting the company's word S47
+https://apptronik.com/news-collection/apptronik-accelerates-commercialization-with-key-executive-hires
+| pinned 2026-12-16T18:05:31Z | sha256 91753c14 | the company's word S48
+https://www.techtimes.com/articles/330432/20261111/gemini-robotics-25-reports-96-success-sorting-mercedes-car-parts-publishes-no-trial-count.htm
+| pinned 2026-12-16T18:05:35Z | sha256 6a0259a0 | press (TechTimes, 11
+Nov 2026) S49
+https://bostondynamics.com/blog/boston-dynamics-google-deepmind-form-new-ai-partnership/
+| pinned 2026-12-16T18:06:03Z | sha256 541731ea | the rival's word S50
+https://exa.ai/exapedia/apptronik-funding | pinned 2026-12-16T17:00:44Z
+| sha256 2fca644f | press (data aggregator; not relied on) S51
+https://apptronik.com/company/press-releases | pinned
+2026-12-16T17:00:39Z | sha256 4f522c62 | the company's word (its list of
+releases) S52
+https://dealroom.co/news/130759-apptronik-raises-4-2m-secondary-investment-with-aegis-capital-as-placeme/
+| pinned 2026-12-16T18:08:25Z | sha256 e42c1d20 | press (Dealroom, 1 Jun
+2026) S53
+https://www.thedailystar.net/news/technology/news/unitree-shares-surge-sixfold-shanghai-debut-valuing-robot-maker-50-billion-4251481
+| pinned 2026-12-16T18:05:59Z | sha256 d6267bd3 | press (Reuters in The
+Daily Star, 19 Aug 2026) S54
+https://thedailytexan.com/2018/09/14/ut-alumni-lead-humanoid-robotics-company-apptronik/
+| pinned 2026-12-17T17:16:36Z | sha256 de7e9021 | press (The Daily
+Texan, 14 Sep 2018) S55
+https://patents.google.com/patent/US11691269B2/en | pinned
+2026-12-17T17:21:51Z | sha256 80c80b56 | patent record (as shown by
+Google Patents) S56
+https://techcrunch.com/2025/02/13/apptronik-raises-350m-to-build-humanoid-robots-with-help-from-google/
+| pinned 2026-12-16T18:05:05Z | sha256 f7919551 | press (TechCrunch, 13
+Feb 2025), quoting the company's word S57
+https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work
+| pinned 2026-12-16T17:01:24Z | sha256 a10467c9 | the company's word S58
+https://apptronik.com/news-collection/apptronik-announces-creation-of-elevate-robotics
+| pinned 2026-12-16T18:05:35Z | sha256 26255b7b | the company's word S59
+https://apptronik.com/news-collection/apptronik-raises-350-million-in-series-a-funding
+| pinned 2026-12-17T17:22:38Z | sha256 5b37fd9c | the company's word S60
+https://b.capital/team/howard-morgan/ | pinned 2026-12-17T17:22:37Z |
+sha256 73266b40 | the investor's word S61
+https://apptronik.com/news-collection/apptronik-closes-additional-series-a-funding
+| pinned 2026-12-17T17:22:41Z | sha256 8db18577 | the company's word S62
+https://www.congress.gov/119/crpt/hrpt715/CRPT-119hrpt715.htm | pinned
+2026-12-17T17:11:51Z | sha256 9e66c22b | government record (House Report
+119-715) S63
+https://www.govinfo.gov/content/pkg/BILLS-119s4686is/html/BILLS-119s4686is.htm
+| pinned 2026-12-17T17:19:52Z | sha256 b209831d | government record
+(Senate bill 4686) S64
+https://www.coherentmarketinsights.com/industry-reports/humanoid-robot-market
+| pinned 2026-12-17T17:16:42Z | sha256 42f507c0 | outside estimate
+(Coherent Market Insights) S65
+https://www.futuremarketinsights.com/reports/humanoid-robot-market |
+pinned 2026-12-17T17:16:51Z | sha256 e5fda289 | outside estimate (Future
+Market Insights) S66
+https://www.mordorintelligence.com/industry-reports/humanoids-market |
+pinned 2026-12-17T17:16:40Z | sha256 e4ab33c9 | outside estimate (Mordor
+Intelligence) S67
+https://www.thestar.com.my/tech/tech-news/2026/08/27/softbank-in-talks-to-buy-stake-in-1x-at-6-billion-valuation-the-information-reports
+| pinned 2026-12-17T17:20:37Z | sha256 108b4a4d | press (Reuters in The
+Star, 27 Aug 2026) S68
+https://www.prnewswire.com/news-releases/asylon-robotics-wins-multi-million-dollar-us-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections-302957365.html
+| pinned 2026-12-17T17:20:02Z | sha256 1a91051c | the rivals' word
+(joint release) S69 https://www.koreaherald.com/article/10811183 |
+pinned 2026-12-17T17:21:47Z | sha256 326dd405 | press (The Korea Herald,
+Jul 2026) S70
+https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2024
+| pinned 2026-12-17T17:22:17Z | sha256 70cc6d34 | government record S71
+https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2025
+| pinned 2026-12-17T17:22:23Z | sha256 ce7f3b27 | government record S72
+https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2026
+| pinned 2026-12-17T17:22:29Z | sha256 baef1137 | government record S73
+https://www.manufacturingdive.com/news/boston-dynamics-begins-robotics-testing-hyundai-atlas-humanoid/831000/
+| pinned 2026-12-16T18:07:17Z | sha256 608885e5 | press (Manufacturing
+Dive, 2026) S74 https://www.figure.ai/news/series-c | pinned
+2026-12-16T18:05:44Z | sha256 0b4241bb | the rival's word S75
+https://stockanalysis.com/private/figure-ai/valuation/ | pinned
+2026-12-17T17:20:03Z | sha256 7bac3333 | press (data site, showing a
+resale marketplace's price) S76
+https://stockanalysis.com/stocks/tsla/market-cap/ | pinned
+2026-12-17T17:17:55Z | sha256 cdc25be7 | press (market data site, 17 Dec
+2026) S77
+https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/
+| pinned 2026-12-16T18:05:48Z | sha256 ee4d2db2 | press (call
+transcript, 21 Oct 2026), quoting the rival's word S78
+https://stockanalysis.com/quote/sha/688836/market-cap/ | pinned
+2026-12-17T17:20:47Z | sha256 ef0f4159 | press (market data site, 17 Dec
+2026) S79
+https://www.caixinglobal.com/2026-08-20/five-things-to-know-about-chinas-humanoid-robot-poster-child-102476126.html
+| pinned 2026-12-17T17:20:51Z | sha256 cc61e3b6 | press (Caixin, 20 Aug
+2026) S80
+https://api.usaspending.gov/api/v2/awards/CONT_AWD_HR001112C0106_9700</em>-NONE-_-NONE-/
+| pinned 2026-12-17T17:21:41Z | sha256 3bf8baa3 | government record S81
+https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm
+| pinned 2026-12-17T17:21:58Z | sha256 ec2af5ef | SEC filing S82
+https://docs.fcc.gov/public/attachments/DOC-423682A1.txt | unfetched
+(robots unread) S83
+https://www.therobotreport.com/apptroniks-new-cpo-chu-hire-major-step-right-direction/
+| unfetched (HTTP 403) S84
+https://www.fortunebusinessinsights.com/humanoid-robots-market-110188 |
+unfetched (robots unread) S85 https://forgeglobal.com/apptronik_ipo/ |
+unfetched (robots unread)</p>
+<div class="crs-legal" style="font:13px/1.5 system-ui,sans-serif;color:#5b6475;border-top:1px solid #d5dae3;margin-top:32px;padding-top:12px">CRS, the Conviction Research System. Research on public records. Not investment advice. Nothing on this page is an offer of any security or service. Films play from YouTube and DVIDS, not from this site.</div>
+</div>
+<script>(function(){var c=Date.parse("2026-12-25T23:59:59-07:00");if(Date.now()<c){document.getElementById("crs-closed").remove();document.getElementById("crs-open").hidden=false;}})();</script>
+</body>
+</html>
