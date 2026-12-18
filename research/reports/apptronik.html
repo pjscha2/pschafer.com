@@ -1,313 +1,550 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="generator" content="pandoc 3.12.1" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Apptronik: the public record (reading copy)</title>
-  <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
-    html {
-      color: #1a1a1a;
-      color: light-dark(#1a1a1a, #fdfdfd);
-      background-color: #fdfdfd;
-      background-color: light-dark(#fdfdfd, #1a1a1a);
-      color-scheme: light dark;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a, a:visited {
-      color: inherit;
-    }
-    img {
-      max-width: 100%;
-    }
-    svg {
-      height: auto;
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid;
-      border-color: #e6e6e6;
-      border-color: light-dark(#e6e6e6, #4c4c4c);
-      color: #606060;
-      color: light-dark(#606060, #b6b6b6);
-    }
-    code {
-      white-space: pre-wrap;
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      border: none;
-      border-top: 1px solid currentColor;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid currentColor;
-      border-bottom: 1px solid currentColor;
-    }
-    th {
-      border-top: 1px solid currentColor;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-  </style>
-  <style>
-  body{font-family:Georgia,'Times New Roman',serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1b1b1b}
-  h1{font-size:1.9rem;margin-bottom:.2rem} h2{font-size:1.25rem;margin-top:2rem;border-top:1px solid #ccc;padding-top:.8rem}
-  table{border-collapse:collapse;font-size:.9rem} td,th{border:1px solid #ddd;padding:.25rem .45rem;vertical-align:top}
-  .copy-note{font-size:.85rem;color:#555;border:1px solid #ddd;padding:.5rem .7rem;margin:1rem 0}
-  .films{border-left:4px solid #8a8a8a;background:#f6f6f4;padding:.6rem .9rem;margin:1.2rem 0}
-  .films.company{border-left-color:#b5651d} .films.record{border-left-color:#2f5d8a}
-  .films .label{font-weight:bold;font-size:.9rem}
-  .film{margin:.8rem 0} .film .screen{width:100%;aspect-ratio:16/9;border:0}
-  .film .meta{font-size:.85rem} .film .print{display:none}
-  @media print{.film .screen,.film > .meta{display:none}.film .print{display:flex;gap:.8rem;align-items:center}.film .print img{width:24mm;height:24mm}
-   a{color:#1b1b1b;text-decoration:none} body{margin:0;max-width:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Apptronik: the public record · CRS</title>
+<style>@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(../assets/fonts/plexsans-latin.woff2) format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(../assets/fonts/sourceserif4-latin.woff2) format('woff2')}
+:root{--bg:#f3f5f4;--card:#fff;--ink:#15233b;--ink2:#34405a;--muted:#525d72;--line:#d3dad8;--hair:#e6eae9;--green:#1d4a40;--head:#173d35;--seal:#2f6f62;--accent:#a84e18;--mint:#a9cfc4;--gold:#e6b655;
+--disp:'Source Serif 4','Iowan Old Style',Georgia,serif;--text:'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr,.sealed{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.closed{font:17px/1.5 var(--text);color:var(--green);max-width:36em;margin:48px auto;padding:0 16px}
+.wrap{max-width:1216px;margin-left:auto;margin-right:auto;padding-left:28px;padding-right:28px}
+:focus-visible{outline:3px solid #e0a13a;outline-offset:2px}
+
+/* top bar: same look as the site */
+.top{background:#f1f6f3;border-bottom:2px solid var(--green)}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--head);flex:none}
+.mark svg{color:var(--seal);flex:none}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font:700 20px/1.05 var(--disp);letter-spacing:.01em;color:var(--head)}
+.brand span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink2);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.tabs a:hover{background:#e3ece8}
+.tabs a[aria-current]{background:var(--green);color:#fff;font-weight:600}
+
+/* notice: one slim line, opens to the full text */
+.notice{margin-top:10px;margin-bottom:0}
+.notice>summary{list-style:none;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:2px 2px 9px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.notice>summary::-webkit-details-marker{display:none}
+.nicon{flex:none;width:15px;height:15px;border-radius:50%;background:var(--seal);color:#fff;font:700 10.5px/15px var(--text);text-align:center}
+.ntext{flex:1;min-width:0}
+.ntext b{color:var(--ink2);font-weight:600}
+.nmore{flex:none;font-weight:600;color:var(--seal);white-space:nowrap}
+.nmore::after{content:" ▾"}
+.notice[open] .nmore::after{content:" ▴"}
+.notice[open]>summary{border-bottom-color:transparent}
+.nbody{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px 14px;font-size:14px;color:var(--ink2)}
+.nbody p{margin:0 0 8px;max-width:90ch}
+.nbody ul{margin:0;padding-left:20px;max-width:90ch}
+.nbody li{margin:4px 0}
+
+/* ---------- at a glance ---------- */
+.glance{padding-top:24px}
+.hero{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:44px;align-items:start}
+.eyebrow{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--seal)}
+.eyebrow i{font-style:normal;color:#9aa5b4;margin:0 .35em}
+h1{margin:0;font:700 60px/0.98 var(--disp);letter-spacing:-.015em;color:var(--head)}
+.does{margin:12px 0 0;font:400 23px/1.32 var(--disp);color:var(--ink);max-width:26em;text-wrap:pretty}
+.names{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;border-top:1px solid var(--line);padding-top:12px}
+.names div{min-width:0}
+.namesbox{display:none}
+dt{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+dd{margin:2px 0 0;font-size:15px;font-weight:500;line-height:1.4;color:var(--ink)}
+
+.films{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.film{position:relative;display:block;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#24594d,#143a32);text-align:left;color:#fff;box-shadow:0 1px 2px rgba(21,35,59,.12)}
+.fcell{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:13px;line-height:1.45;color:var(--muted)}
+.fcell b{font:600 17px/1.2 var(--disp);color:var(--head)}
+.films.n3+.fnote{display:none}
+.tblhint{display:none}
+.fimg,.fimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fimg img{transition:transform .35s ease}
+.fimg img.gone{display:none}
+.fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,28,24,.38) 0,rgba(9,28,24,0) 34%,rgba(9,28,24,0) 40%,rgba(9,28,24,.62) 72%,rgba(9,28,24,.92) 100%)}
+.pl{position:absolute;left:50%;top:46%;width:46px;height:46px;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));transition:transform .15s ease}
+.pl circle{fill:rgba(255,255,255,.94)}
+.pl path{fill:var(--green)}
+.film:hover .pl{transform:translate(-50%,-50%) scale(1.1)}
+.film:hover .fimg img{transform:scale(1.04)}
+.ftag{position:absolute;left:10px;top:10px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;background:rgba(255,255,255,.2);backdrop-filter:blur(4px)}
+.film.gov .ftag{background:var(--gold);color:#3a2a05}
+.fdur{position:absolute;right:10px;top:10px;font-size:11.5px;font-weight:600;padding:2px 6px;border-radius:5px;background:rgba(9,28,24,.62);font-variant-numeric:tabular-nums}
+.ftitle{position:absolute;left:12px;right:12px;bottom:9px;font-size:13px;font-weight:600;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.fnote{margin:9px 2px 0;font-size:12.5px;color:var(--muted)}
+
+.takes{margin-top:20px}
+.kick{margin:0 0 12px;display:flex;align-items:center;gap:14px;font:600 12.5px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--seal)}
+.kick::after{content:"";flex:1;height:1px;background:var(--line)}
+.takelist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.take{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 22px 15px;display:flex;flex-direction:column;border-top:4px solid var(--accent)}
+.tn{position:absolute;right:16px;top:14px;font:700 13px/1 var(--text);color:#b9c2c0;font-variant-numeric:tabular-nums}
+.tn::before{content:"0"}
+.tk{margin-top:7px;font:600 18.5px/1.25 var(--disp);color:var(--ink);text-wrap:pretty}
+.tbig{margin-top:0;padding-right:26px;font:700 40px/1.08 var(--disp);letter-spacing:-.015em;color:var(--head);white-space:nowrap;font-variant-numeric:lining-nums}
+.tbig.md{font-size:40px}
+.tbig.sm{font-size:34px;line-height:1.2;padding:3px 0}
+.tpre{font:400 .46em/1 var(--disp);letter-spacing:0;color:var(--muted);margin-right:.12em}
+.tbig.sm .tpre{font-size:.5em}
+.tl{margin-top:5px;font-size:14.5px;line-height:1.45;color:var(--muted);text-wrap:pretty}
+
+.val{margin-top:14px;background:var(--green);color:#fff;border-radius:16px;padding:20px 32px 22px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:16px 56px;align-items:center}
+.vk{margin:0;font:600 12.5px/1.2 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.vnum{margin:6px 0 0;font:700 64px/1 var(--disp);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:lining-nums}
+.val.long .vnum{font-size:46px;line-height:1.1;white-space:normal;letter-spacing:-.015em}
+.val .vrange{display:block;white-space:nowrap}
+.vabout{font-weight:400;font-size:.42em;letter-spacing:0;color:var(--mint);margin-right:.1em}
+.val.long .vabout{font-size:.5em}
+.vextra{display:block;margin-top:8px;font:500 19px/1.2 var(--text);letter-spacing:0;color:#fff}
+.vsrc{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:#d5e6e0;max-width:30em}
+.vfacts{margin:0;display:grid;gap:0}
+.vfacts div{display:grid;grid-template-columns:176px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.18)}
+.vfacts div:first-child{border-top:0}
+.vfacts dt{color:var(--mint);padding-top:3px}
+.vfacts dd{margin:0;color:#fff;font-weight:500;font-size:15px}
+.vnote{display:block;margin-top:3px;font-size:12.5px;font-weight:400;color:var(--mint)}
+.val .cref{color:var(--mint)}
+.watch{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 24px;color:var(--ink)}
+.wk{margin:0;font:600 12.5px/1.2 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--seal)}
+.watch ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}
+.watch li{display:flex;flex-direction:column;gap:1px;border-left:3px solid var(--accent);padding-left:12px}
+.watch li b{font:700 19px/1.2 var(--disp);color:var(--head)}
+.watch li span{font-size:14px;line-height:1.4;color:var(--ink2)}
+.wgo{font-size:14px;font-weight:600;color:var(--seal);white-space:nowrap;text-decoration:none}
+.wgo:hover{text-decoration:underline}
+.wgo::after{content:" ↓"}
+
+/* citations: out of sight until asked for */
+.cite,.srccol{display:none}
+body.src-on .cite{display:inline}
+body.src-on th.srccol,body.src-on td.srccol{display:table-cell}
+.cref{font-size:.74em;font-weight:600;color:var(--seal);text-decoration:none;vertical-align:.25em;margin-left:1px;white-space:nowrap}
+.cref:hover{text-decoration:underline}
+.srcsec{display:none}
+body.src-on .srcsec{display:block}
+
+/* ---------- the full report ---------- */
+.report{margin-top:56px}
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:14px}
+.rtitle h2{margin:0;font:700 30px/1.1 var(--disp);color:var(--head);letter-spacing:-.01em}
+.rsub{margin:5px 0 0;font-size:14px;color:var(--muted)}
+.rbtns{display:flex;gap:8px}
+.rbtns button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--head)}
+.rbtns button:hover{border-color:var(--seal)}
+.rbtns button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.sec>summary{list-style:none;display:grid;grid-template-columns:292px minmax(0,1fr) 22px;gap:20px;align-items:center;padding:15px 20px 15px 18px;cursor:pointer;border-radius:12px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary:hover{background:#f7faf9}
+.sec h3{margin:0;display:flex;align-items:baseline;gap:12px;font:600 20px/1.2 var(--disp);color:var(--head)}
+.hn{flex:none;width:24px;font:600 13px/1 var(--text);color:var(--accent);font-variant-numeric:tabular-nums}
+.peek{font-size:14.5px;line-height:1.4;color:var(--ink2);font-variant-numeric:lining-nums}
+.chev{width:20px;height:20px;color:var(--seal);transition:transform .15s ease}
+.sec[open]>summary .chev{transform:rotate(180deg)}
+.sec[open]>summary{border-bottom:1px solid var(--hair);border-radius:12px 12px 0 0;background:#f7faf9}
+.secbody{padding:14px 28px 26px 54px;font-size:16px;line-height:1.6;color:var(--ink)}
+.secbody>*{max-width:860px}
+.secbody p{margin:12px 0}
+.secbody ul,.secbody ol{margin:10px 0;padding-left:20px}
+.secbody li{margin:7px 0}
+.secbody li::marker{color:var(--seal)}
+.secbody li>ul{margin:6px 0}
+.secbody strong{font-weight:600;color:var(--ink)}
+.secbody a{color:var(--seal)}
+
+.tbl{margin:14px 0 18px;overflow-x:auto;border:1px solid var(--hair);border-radius:10px}
+.secbody>.tbl.narrow{max-width:460px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}
+th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#f5f8f7;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:9px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.dt{white-space:nowrap}
+td:first-child{font-weight:500}
+
+.sources{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.45}
+.sources li{padding:7px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px}
+.sources li:target{background:#fdf3dc}
+.sn{font-weight:700;color:var(--seal)}
+.surl{grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.sinfos,.skind{grid-column:2;color:var(--muted)}
+.spipe{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sinfo+.spipe+.sinfo::before{content:" · "}
+.skind{font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+
+/* prev / next */
+.pn{margin-top:36px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+.pn a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 18px}
+.pn a:hover{border-color:var(--seal)}
+.pn span{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.pn b{font:600 19px/1.2 var(--disp);color:var(--head)}
+.pn .next{text-align:right}
+.pn .up{text-align:center}
+
+.foot{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--muted)}
+.legal{margin:0;max-width:110ch}
+.copynote{margin-top:8px}
+.copynote summary{cursor:pointer;font-weight:600;color:var(--ink2)}
+.copynote p{margin:6px 0 0;max-width:100ch}
+
+/* film player */
+.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;margin:0;overflow:hidden}
+.lb::backdrop{background:#06100e}
+.lbin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1120px,94vw,calc((100dvh - 190px)*16/9));color:#fff}
+.lbx{position:absolute;right:0;top:-44px;background:rgba(255,255,255,.14);border:0;border-radius:999px;color:#fff;font-size:14px;font-weight:600;padding:7px 14px}
+.lbx:hover{background:rgba(255,255,255,.26)}
+.lbscreen{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.lbscreen iframe,.lbscreen video{width:100%;height:100%;border:0;display:block;background:#000}
+.lbcap{margin-top:12px;font-size:13.5px;line-height:1.45;color:#d5e6e0}
+.lbcap b{display:block;font:600 19px/1.25 var(--disp);color:#fff;margin:4px 0 4px}
+.lbcap .ftag{position:static;display:inline-block}
+.lbcap .ftag.gov{background:var(--gold);color:#3a2a05}
+.lbcap .ldur{margin-left:8px;font-variant-numeric:tabular-nums}
+.lbcap a{color:#fff}
+
+/* ---------- index ---------- */
+.ihero{padding-top:38px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end}
+.ihero h1{font-size:54px;line-height:1.04;max-width:12em}
+.lede{margin:0;font:400 20px/1.45 var(--disp);color:var(--ink)}
+.iasof{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.cos{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-auto-rows:1fr}
+.co{display:flex;flex-direction:column;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.co:hover{border-color:var(--seal);box-shadow:0 6px 22px rgba(21,35,59,.08)}
+.cotop{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:18px;align-items:start}
+.cohead{display:flex;flex-direction:column;gap:8px}
+.coname{font:700 36px/1.02 var(--disp);letter-spacing:-.01em;color:var(--head)}
+.codoes{font:400 16.5px/1.4 var(--disp);color:var(--ink2);text-wrap:pretty}
+.cothumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#24594d,#143a32);color:#fff}
+.cothumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cothumb img.gone{display:none}
+.cothumb .pl{width:34px;height:34px;top:50%}
+.cothumb .fdur{right:auto;left:8px;top:auto;bottom:8px;font-size:11px}
+.cov,.cot{display:block;border-top:1px solid var(--hair);padding-top:14px}
+.ck{display:block;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.cvrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:5px}
+.co .vnum{font:700 32px/1.1 var(--disp);letter-spacing:-.01em;color:var(--head);white-space:normal}
+.co .vrange{display:inline-block;white-space:nowrap}
+.co .vabout{font-size:.5em;color:var(--muted)}
+.cnote{font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.c3{display:grid;grid-template-columns:176px minmax(0,1fr);gap:14px;align-items:baseline;margin-top:7px}
+.c3 b{font:700 18px/1.25 var(--disp);color:var(--head);white-space:nowrap;font-variant-numeric:lining-nums}
+.c3 span{font-size:14.5px;line-height:1.35;color:var(--ink)}
+.cofoot{display:flex;justify-content:flex-end;border-top:1px solid var(--hair);padding-top:12px;margin-top:auto}
+.go{font-size:14.5px;font-weight:600;color:var(--seal)}
+.go::after{content:" →"}
+
+/* ---------- tablet ---------- */
+@media (max-width:1040px){
+  .hero{gap:32px}
+  h1{font-size:58px}
+  .does{font-size:22px}
+  .tbig{font-size:42px}.tbig.md{font-size:34px}.tbig.sm{font-size:26px}
+  .vnum{font-size:54px}
+  .val{gap:16px 36px}
+  .sec>summary{grid-template-columns:270px minmax(0,1fr) 22px}
+  .cotop{grid-template-columns:minmax(0,1fr) 132px}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:22px}
+  .takelist{grid-template-columns:1fr;gap:10px}
+  .take{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);column-gap:18px;align-items:center;padding:14px 18px 16px}
+  .tk{grid-column:1/-1;font-size:17.5px}
+  .watch{grid-template-columns:1fr;padding:14px 18px}
+  .wgo{display:none}
+  .tbig{grid-column:1/-1}
+  .tl{grid-column:1/-1}
+  .val{grid-template-columns:1fr}
+  .cos{grid-template-columns:1fr;grid-auto-rows:auto}
+  .ihero{grid-template-columns:1fr;gap:14px;align-items:start}
+}
+/* ---------- phone ---------- */
+@media (max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .topin{flex-direction:column;align-items:stretch;gap:4px;padding-top:10px;padding-bottom:8px}
+  .tabs{margin:0}
+  .tabs{justify-content:space-between}
+  .tabs a{padding:6px 7px;font-size:13px}
+  .films,.films.n3{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+  .films::-webkit-scrollbar{display:none}
+  .films .film,.films.n3 .film:first-child{flex:0 0 43.5%;aspect-ratio:16/9.6;scroll-snap-align:start}
+  .ftitle{-webkit-line-clamp:2}
+  .nopen{display:none}
+  .nmore{font-size:0}
+  .nmore::before{content:"Read";font-size:12.5px}
+  .nmore::after{font-size:12.5px}
+  .glance{padding-top:22px}
+  .eyebrow{font-size:10.5px;letter-spacing:.07em;margin-bottom:10px}
+  .eyebrow .e2,.eyebrow .e2+i{display:none}
+  h1{font-size:46px}
+  .does{font-size:19.5px;margin-top:12px}
+  .hero{gap:16px}
+  .who .names{display:none}
+  .namesbox{display:block;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px 16px}
+  .names.lower{margin-top:10px;padding-top:0;border-top:0;gap:12px 18px}
+  .fnote,.films.n3+.fnote{display:block;font-size:11px;margin-top:5px}
+  .tn{display:none}
+  .ntext>span{display:none}
+  .glance{padding-top:16px}
+  .fcell{display:none}
+  .tblhint{display:block;margin:-12px 2px 16px;font-size:12px;font-weight:600;color:var(--seal)}
+  .tblhint::after{content:" →"}
+  .fn1{display:none}
+  .watch ul{grid-template-columns:1fr;gap:10px}
+  dd{font-size:14px}
+  .films{gap:8px}
+  .film{border-radius:10px}
+  .pl{width:28px;height:28px;top:40%}
+  .ftag{left:7px;top:7px;font-size:9px;padding:2px 5px}
+  .fdur{right:7px;top:7px;font-size:10.5px}
+  .ftitle{left:8px;right:8px;bottom:6px;font-size:11px;line-height:1.25}
+  .fnote{font-size:11.5px}
+  .takes{margin-top:14px}
+  .take{grid-template-columns:1fr;row-gap:0;padding:9px 15px 10px}
+  .tk{font-size:15.5px;margin-top:3px}
+  .tbig,.tbig.md{font-size:28px}.tbig.sm{font-size:25px;padding:0}
+  .tl{font-size:13px;line-height:1.4;margin-top:2px}
+  .takelist{gap:8px}
+  .kick{margin-bottom:10px}
+  .val{padding:20px 20px 16px;border-radius:14px;gap:10px}
+  .vnum{font-size:50px}
+  .val.long .vnum{font-size:32px}
+  .vfacts div{grid-template-columns:1fr;gap:1px;padding:9px 0}
+  .vfacts div:first-child{border-top:1px solid rgba(255,255,255,.18)}
+  .report{margin-top:40px}
+  .rtitle h2{font-size:26px}
+  .rbtns{width:100%}
+  .rbtns button{flex:1;padding:9px 10px;font-size:13.5px;white-space:nowrap}
+  .rbtns #openall{flex:none;padding:9px 16px}
+  .sec>summary{grid-template-columns:minmax(0,1fr) 20px;gap:2px 10px;padding:13px 14px}
+  .sec h3{font-size:18.5px;gap:8px}
+  .hn{width:20px}
+  .peek{grid-column:1;grid-row:2;font-size:13.5px;padding-left:28px;color:var(--muted)}
+  .chev{grid-column:2;grid-row:1}
+  .secbody{padding:8px 14px 18px}
+  .secbody{font-size:15.5px}
+  /* wide tables become one card per row */
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr{padding:9px 12px;border-bottom:1px solid var(--line)}
+  table.stack td.sh{display:inline-block;width:auto;margin-right:14px;padding:1px 0;font-size:14px}
+  table.stack td.sh::before{display:inline;padding:0;margin-right:5px;font-size:10px}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:2px 0;text-align:left!important;white-space:normal!important;display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}
+  table.stack td::before{content:attr(data-label);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  table.stack td:first-child{font-weight:600;font-size:15px;display:block;padding-bottom:2px}
+  table.stack td:first-child::before{display:none}
+  table.stack td.srccol{display:none}
+  body.src-on table.stack td.srccol{display:grid}
+  table.stack td.sh.srccol{display:none}
+  body.src-on table.stack td.sh.srccol{display:inline-block}
+  table.plain td,table.plain th{padding:8px 10px}
+  /* short-celled tables stay tables: columns can still be read down */
+  .tbl:has(table.grid){overflow-x:auto;background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left/36px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/36px 100% no-repeat local,linear-gradient(to left,rgba(21,35,59,.16),rgba(21,35,59,0)) right/14px 100% no-repeat scroll}
+  table.grid{font-size:13.5px;width:max-content;min-width:100%}
+  table.grid th,table.grid td{padding:8px 9px;white-space:nowrap;background:transparent}
+  table.grid th:first-child,table.grid td:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 0 var(--line)}
+  table.grid th:first-child{background:#f5f8f7}
+  .nb{white-space:nowrap}
+  table.grid td{line-height:1.3}
+  table.grid th{font-size:10px}
+  table.grid th:first-child,table.grid td:first-child{padding-left:10px}
+  table.grid th:last-child,table.grid td:last-child{padding-right:10px}
+  .pn{grid-template-columns:1fr 1fr}
+  .pn .up{grid-column:1/-1;grid-row:2}
+  .ihero{padding-top:24px}
+  .ihero h1{font-size:36px}
+  .lede{font-size:17.5px}
+  .co{padding:18px 18px 12px;gap:14px}
+  .coname{font-size:30px}
+  .cotop{grid-template-columns:minmax(0,1fr) 104px;gap:12px}
+  .codoes{font-size:15px}
+  .c3{grid-template-columns:146px minmax(0,1fr);gap:10px}
+  .c3 b{font-size:15.5px}
+  .c3 span{font-size:13.5px}
+  .cothumb .pl{display:none}
+  .co .vnum{font-size:27px}
+  .lbin{width:100vw}
+  .lbscreen{border-radius:0}
+  .lbcap{padding:0 14px}
+  .lbx{right:10px}
+}
+@media print{
+  .top,.notice>summary .nmore,.filmsbox,.rbtns,.pn,.chev,.lb{display:none!important}
+  body{background:#fff}
+  .sealed{position:static!important;width:auto;height:auto;clip:auto;white-space:normal}
+  .lab{display:none}
+  .cite,.srcsec{display:inline}
+  .srcsec{display:block}
+  .sec{break-inside:auto;border:0}
+  .val{background:#fff;color:#000;border:2px solid #000}
+  .val *{color:#000!important}
+}
+</style>
 </head>
 <body>
-<div id="crs-closed" style="font:17px/1.5 system-ui,sans-serif;color:#14284b;max-width:36em;margin:48px auto;padding:0 16px"><b>CRS · Private companies</b><br>This page was open for a limited time and is now closed.</div>
+<div id="crs-closed" class="closed"><b>CRS · Private companies</b><br>This page was open for a limited time and is now closed.</div>
 <div id="crs-open" hidden>
-<div class="crs-bar" style="font:600 14px/1.4 system-ui,sans-serif;letter-spacing:.04em;color:#14284b;border-bottom:2px solid #14284b;padding:0 0 8px;margin:0 0 18px">CRS · Private companies · Research on public records · <a href="../index.html" style="color:#14284b">All four reports</a></div>
-<div class="crs-disclosure" style="font:15px/1.5 system-ui,sans-serif;color:#1a1a1a;background:#fff7e6;border:1px solid #e3b25a;border-radius:6px;padding:12px 16px;margin:0 0 22px"><b>Important: please read first.</b> This page is an experimental test of gathering information from public records. It is for information only, and it is open until 25 December 2026.<ul style="margin:8px 0 0;padding-left:20px"><li>It is not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.</li><li>It is not an offer to sell, or a request for an offer to buy, any security. Shares of private companies are generally open only to eligible investors, and they can be hard or impossible to sell.</li><li>It gives no view on what any company is worth. Any valuation shown is a figure reported by others (the company, the press or fund filings) and has not been verified.</li><li>It may be incomplete, wrong or out of date. It speaks as of the date shown and will not be updated.</li><li>The company has not reviewed or approved this page, and CRS is not paid by it.</li><li>Films are the company&rsquo;s own (its claims) or US government footage in the public domain. Neither implies endorsement.</li><li>Do your own research, and speak with a licensed professional before any investment decision.</li></ul></div>
-<h1 id="apptronik">Apptronik</h1>
-<p>As of 2026-12-17. Public records only.</p>
-<div class="copy-note">
-Reading copy with films, made 18 Dec 2026. The text is the sealed report
-unchanged (sha256 47cd03070674b68c); only the film boxes are added. This
-is not the copy scored in the blind tests. Public records only. Not a
-view on value. Not advice.
+<header class="top">
+<div class="wrap topin">
+<a class="mark" href="../index.html" aria-label="CRS, Conviction Research System: all four reports"><svg class="sealmark" data-fp="c13fd8dc" data-size="34" aria-hidden="true" viewBox="0 0 100 100" width="30" height="30"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="5"></circle><line x1="50" y1="30" x2="50" y2="9" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="53.90180644032257" y1="30.38429439193539" x2="57.99870320266126" y2="9.78780350346755" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="61.86318640331778" y1="21.35973449215011" x2="65.69002072696868" y2="12.120939167037243" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="67.22267722360768" y1="24.224442018621097" x2="72.77837955380369" y2="15.909745895595648" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="71.92031021678298" y1="28.079689783217027" x2="78.99137802864846" y2="21.008621971351555" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="75.77555798137891" y1="32.77732277639233" x2="84.09025410440435" y2="27.22162044619631" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="78.64026550784989" y1="38.13681359668222" x2="87.87906083296275" y2="34.30997927303132" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="69.61570560806462" y1="46.09819355967743" x2="90.21219649653244" y2="42.00129679733874" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="81" y1="50" x2="91" y2="50" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="80.40434369250013" y1="56.047799982499974" x2="90.21219649653244" y2="57.99870320266126" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="68.47759065022574" y1="57.6536686473018" x2="87.87906083296275" y2="65.69002072696868" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="66.62939224605091" y1="61.11140466039204" x2="84.09025410440435" y2="72.77837955380369" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="64.14213562373095" y1="64.14213562373095" x2="78.99137802864846" y2="78.99137802864844" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="61.11140466039204" y1="66.62939224605091" x2="72.77837955380369" y2="84.09025410440435" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="57.6536686473018" y1="68.47759065022574" x2="65.69002072696868" y2="87.87906083296275" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="53.901806440322574" y1="69.61570560806462" x2="57.99870320266127" y2="90.21219649653244" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="50" y1="70" x2="50" y2="91" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="46.09819355967743" y1="69.61570560806462" x2="42.00129679733874" y2="90.21219649653244" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.13681359668222" y1="78.64026550784989" x2="34.30997927303132" y2="87.87906083296275" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.88859533960796" y1="66.62939224605091" x2="27.22162044619632" y2="84.09025410440437" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="35.85786437626905" y1="64.14213562373095" x2="21.008621971351555" y2="78.99137802864846" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="24.224442018621094" y1="67.22267722360766" x2="15.909745895595641" y2="72.77837955380369" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="21.359734492150118" y1="61.8631864033178" x2="12.12093916703725" y2="65.6900207269687" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="19.59565630749986" y1="56.04779998249999" x2="9.78780350346755" y2="57.998703202661275" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="30" y1="50" x2="9" y2="50.00000000000001" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="30.38429439193539" y1="46.09819355967743" x2="9.78780350346755" y2="42.00129679733874" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="21.359734492150114" y1="38.13681359668221" x2="12.12093916703725" y2="34.30997927303131" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="33.37060775394909" y1="38.88859533960796" x2="15.909745895595634" y2="27.22162044619632" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="35.85786437626905" y1="35.85786437626905" x2="21.008621971351545" y2="21.008621971351555" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.88859533960796" y1="33.370607753949095" x2="27.22162044619631" y2="15.909745895595648" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="38.1368135966822" y1="21.359734492150118" x2="34.309979273031296" y2="12.12093916703725" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><line x1="43.95220001750001" y1="19.59565630749986" x2="42.001296797338725" y2="9.787803503467558" stroke="currentColor" stroke-width="5" stroke-linecap="round"></line><circle cx="50" cy="50" r="7" fill="none" stroke="currentColor" stroke-width="4"></circle></svg><span class="brand"><b>CRS</b><span>Conviction Research System</span></span></a>
+<nav class="tabs" aria-label="Reports"><a class="all" href="../index.html">All four</a><a href="../reports/shield-ai.html">Shield AI</a><a href="../reports/anduril.html">Anduril</a><a href="../reports/blue-origin.html">Blue Origin</a><a href="../reports/apptronik.html" aria-current="page">Apptronik</a></nav>
 </div>
-<h2 id="page-one">1. Page one</h2>
-<p><strong>Latest reported valuation: about $5 billion to more than $5.5
+</header><details class="notice wrap" id="notice">
+<summary><span class="nicon" aria-hidden="true">!</span><span class="ntext"><b>Important: please read first.</b> <span>Not investment advice.</span> <span class="nopen">This link works until 25 December 2026.</span></span><span class="nmore">Read the notice</span></summary>
+<div class="nbody"><p><b>Important: please read first.</b> This page is an experimental test of gathering information from public records. It is for information only, and it is open until 25 December 2026.</p><ul><li>It is not investment, legal or tax advice, and not a recommendation to buy, sell or hold any security.</li><li>It is not an offer to sell, or a request for an offer to buy, any security. Shares of private companies are generally open only to eligible investors, and they can be hard or impossible to sell.</li><li>It gives no view on what any company is worth. Any valuation shown is a figure reported by others (the company, the press or fund filings) and has not been verified.</li><li>It may be incomplete, wrong or out of date. It speaks as of the date shown and will not be updated.</li><li>The company has not reviewed or approved this page, and CRS is not paid by it.</li><li>Films are the company’s own (its claims) or US government footage in the public domain. Neither implies endorsement.</li><li>Do your own research, and speak with a licensed professional before any investment decision.</li></ul></div>
+</details><main>
+<section class="glance wrap ui" aria-label="Apptronik at a glance">
+<div class="hero">
+<div class="who">
+<p class="eyebrow"><span class="e1">Private company</span> <i>·</i> <span class="e2">Public records only</span> <i>·</i> As of 17 December 2026</p>
+<h1>Apptronik</h1>
+<p class="does">Builds Apollo, a humanoid robot tested on warehouse tasks and in car plants. Apollo 3, due in 2027, is the one it says will be a product.</p>
+<dl class="names"><div><dt>Chief executive</dt><dd>Jeff Cardenas, founder<span class="cite"> <a class="cref" href="#src-S16">[S16]</a></span></dd></div><div><dt>Technology chief</dt><dd>Nick Paine, founder<span class="cite"> <a class="cref" href="#src-S16">[S16]</a></span></dd></div><div><dt>Trial partners</dt><dd>GXO, Mercedes-Benz<span class="cite"> <a class="cref" href="#src-S8">[S8]</a><a class="cref" href="#src-S48">[S48]</a></span></dd></div><div><dt>Based</dt><dd>Austin. Started 2016. Nearly 500 staff<span class="cite"> <a class="cref" href="#src-S18">[S18]</a><a class="cref" href="#src-S54">[S54]</a><a class="cref" href="#src-S8">[S8]</a></span></dd></div></dl>
+</div>
+<div class="filmsbox">
+<div class="films n3" id="films"><button type="button" class="film cofilm" data-kind="co" data-yt="iPyxwELiD9Q" data-title="Welcome to Robot Park, where Apptronik is building the future with Apollo 2" data-tag="Company film" data-dur="1:15"><span class="fimg"><img class="yt" src="https://i.ytimg.com/vi/iPyxwELiD9Q/mqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="ftag">Company film</span><span class=fdur>1:15</span><span class="ftitle">Welcome to Robot Park: Apollo 2</span><template class="fcredit">Company video, their claims. Apptronik (@apptronikofficial) on YouTube; apptronik.com links to it. <a href="https://www.youtube.com/watch?v=iPyxwELiD9Q" rel="noopener" target="_blank">www.youtube.com/watch?v=iPyxwELiD9Q</a></template></button><button type="button" class="film cofilm" data-kind="co" data-yt="SN3GQQCTY4Y" data-title="Apollo Tote Picking" data-tag="Company film" data-dur="0:49"><span class="fimg"><img class="yt" src="https://i.ytimg.com/vi/SN3GQQCTY4Y/mqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="ftag">Company film</span><span class=fdur>0:49</span><span class="ftitle">Apollo Tote Picking</span><template class="fcredit">Company video, their claims. Apptronik (@apptronikofficial) on YouTube. <a href="https://www.youtube.com/watch?v=SN3GQQCTY4Y" rel="noopener" target="_blank">www.youtube.com/watch?v=SN3GQQCTY4Y</a></template></button><button type="button" class="film cofilm" data-kind="co" data-yt="uJOA5IDaL5g" data-title="Hello Apollo" data-tag="Company film" data-dur="0:45"><span class="fimg"><img class="yt" src="https://i.ytimg.com/vi/uJOA5IDaL5g/mqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="fshade"></span><svg class="pl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19l16-9.500z"/></svg><span class="ftag">Company film</span><span class=fdur>0:45</span><span class="ftitle">Hello Apollo</span><template class="fcredit">Company video, their claims. Apptronik (@apptronikofficial) on YouTube. <a href="https://www.youtube.com/watch?v=uJOA5IDaL5g" rel="noopener" target="_blank">www.youtube.com/watch?v=uJOA5IDaL5g</a></template></button><div class="fcell"><b>3 company films</b><span>Select a film to play it full size. Company films are the company&rsquo;s own claims.</span></div></div>
+<p class="fnote"><span class="fn1">Select a film to play it full size.</span> Company films are the company&rsquo;s own claims.</p>
+</div>
+</div>
+<div class="takes">
+<h2 class="kick"><span>Three key takeaways</span></h2>
+<ol class="takelist"><li class="take"><span class="tn">1</span><span class="tbig sm"><span class="tpre">Up to</span> 1,000 robots</span><span class="tk">The biggest commercial plan is not an order</span><span class="tl">A letter of intent from GXO. It depends on trials that start in 2027.<span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span></span></li><li class="take"><span class="tn">2</span><span class="tbig sm">2024 → 2026 → 2027</span><span class="tk">The date for a commercial robot has moved twice</span><span class="tl">The newest date comes from a fund that holds the shares.<span class="cite"> <a class="cref" href="#src-S9">[S9]</a><a class="cref" href="#src-S10">[S10]</a><a class="cref" href="#src-S11">[S11]</a></span></span></li><li class="take"><span class="tn">3</span><span class="tbig sm">65% <span class="tpre">US parts needed</span></span><span class="tk">A new US rule turns on where robots are made</span><span class="tl">By cost, for a robot to count as American. The company has not said whether its robots pass.<span class="cite"> <a class="cref" href="#src-S12">[S12]</a><a class="cref" href="#src-S13">[S13]</a></span></span></li></ol>
+</div>
+<div class="val long">
+<div class="vmain"><h2 class="vk">Latest reported valuation</h2>
+<p class="vnum"><span class="vabout">about</span> $5 billion <span class="vrange"><span class="vabout">to more than</span> $5.5 billion</span></p>
+<p class="vsrc">Press figures for the round announced 11 February 2026. The company gave none<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span>.</p></div>
+<dl class="vfacts"><div><dt>Type of deal</dt><dd>Priced round: $520 million extension of the Series A<span class="cite"> <a class="cref" href="#src-S3">[S3]</a></span></dd></div><div><dt>Has it closed?</dt><dd>The company says so. An SEC notice confirms $331.4 million<span class="cite"> <a class="cref" href="#src-S4">[S4]</a><a class="cref" href="#src-S5">[S5]</a></span></dd></div><div><dt>Later prices, per share</dt><dd>$37.24, resale marketplace, 16 Dec, implying $5.35 billion<br>$35.63, a second platform’s estimate, 1 Dec<span class="cite"> <a class="cref" href="#src-S6">[S6]</a><a class="cref" href="#src-S7">[S7]</a></span><small class="vnote">Thin-market estimates, not deals.</small></dd></div></dl>
+</div>
+<div class="watch"><h2 class="wk">Dates to watch</h2><ul><li><b>2027</b><span>GXO trials start: do the robots meet the agreed targets?<span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span></span></li><li><b>2027</b><span>Apollo 3 launch: is there a commercial product?<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span></span></li></ul><a class="wgo" href="#the-next-dated-records">More dates in the report</a></div>
+<div class="namesbox"><h2 class="wk">Key facts</h2><dl class="names lower"><div><dt>Chief executive</dt><dd>Jeff Cardenas, founder<span class="cite"> <a class="cref" href="#src-S16">[S16]</a></span></dd></div><div><dt>Technology chief</dt><dd>Nick Paine, founder<span class="cite"> <a class="cref" href="#src-S16">[S16]</a></span></dd></div><div><dt>Trial partners</dt><dd>GXO, Mercedes-Benz<span class="cite"> <a class="cref" href="#src-S8">[S8]</a><a class="cref" href="#src-S48">[S48]</a></span></dd></div><div><dt>Based</dt><dd>Austin. Started 2016. Nearly 500 staff<span class="cite"> <a class="cref" href="#src-S18">[S18]</a><a class="cref" href="#src-S54">[S54]</a><a class="cref" href="#src-S8">[S8]</a></span></dd></div></dl></div>
+</section>
+<section class="report wrap" id="report" aria-label="The full report">
+<div class="rhead">
+<div class="rtitle"><h2 class="ui">The full report</h2><p class="sealed"><span class="rname">Apptronik</span> <span class="rasof">As of 2026-12-17. Public records only.</span></p><p class="rsub ui">The summary above is drawn from this report. The report itself is shown in full, word for word.</p></div>
+<div class="rbtns ui"><button type="button" id="openall" aria-pressed="false">Open all</button><button type="button" id="srcbtn" class="srctog" aria-pressed="false">Show sources &amp; citations</button></div>
+</div>
+<div class="secs"><details class="sec" id="page-one">
+<summary><h3><span class="hn" aria-hidden="true">1.</span><span class="sealed"><span class="srn">1.</span> Page one</span><span class="ui lab" aria-hidden="true">Valuation and key points</span></h3><span class="ui peek">About $5 billion to more than $5.5 billion · deal type, closing, later prices · six points</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>Latest reported valuation: about $5 billion to more than $5.5
 billion, set by the round announced on 11 February 2026.</strong>
-TechCrunch put it at about $5.3 billion including the new money [S1].
-Bloomberg said over $5.5 billion [S2], and CNBC said $5 billion [S3].
+TechCrunch put it at about $5.3 billion including the new money<span class="cite"> <a class="cref" href="#src-S1">[S1]</a></span>.
+Bloomberg said over $5.5 billion<span class="cite"> <a class="cref" href="#src-S2">[S2]</a></span>, and CNBC said $5 billion<span class="cite"> <a class="cref" href="#src-S3">[S3]</a></span>.
 The company gave no dollar figure, only "a 3x multiple of the Series A
-valuation" [S4]. - <strong>Kind:</strong> a priced round, a $520 million
-extension of the Series A. CNBC says B Capital and Google led it
-together [S3]. - <strong>Closed?</strong> The company says it closed
-[S4]. An SEC notice confirms $331.4 million of it [S5]. - <strong>Newer
-readings:</strong> a resale marketplace showed $37.24 a share on 16
-December 2026, implying $5.35 billion [S6]. A second platform estimated
-$35.63 on 1 December [S7]. These are thin-market estimates, not
-deals.</p>
-<p>What matters most in the record: 1. <strong>The biggest commercial
-plan is not an order.</strong> GXO signed a letter of intent for up to
-1,000 robots over four years. It depends on trials that start in 2027
-[S8]. 2. <strong>The date for a commercial robot has moved
-twice.</strong> In 2023 it was the end of 2024 [S9]. In February 2025 it
-was 2026 [S10]. A fund that holds the shares now points to 2027 [S11].
-3. <strong>A new US rule turns on where robots are made.</strong> Since
+valuation"<span class="cite"> <a class="cref" href="#src-S4">[S4]</a></span>.</p>
+<ul>
+<li><strong>Kind:</strong> a priced round, a $520 million extension of
+the Series A. CNBC says B Capital and Google led it together<span class="cite"> <a class="cref" href="#src-S3">[S3]</a></span>.</li>
+<li><strong>Closed?</strong> The company says it closed<span class="cite"> <a class="cref" href="#src-S4">[S4]</a></span>. An SEC
+notice confirms $331.4 million of it<span class="cite"> <a class="cref" href="#src-S5">[S5]</a></span>.</li>
+<li><strong>Newer readings:</strong> a resale marketplace showed $37.24
+a share on 16 December 2026, implying $5.35 billion<span class="cite"> <a class="cref" href="#src-S6">[S6]</a></span>. A second
+platform estimated $35.63 on 1 December<span class="cite"> <a class="cref" href="#src-S7">[S7]</a></span>. These are thin-market
+estimates, not deals.</li>
+</ul>
+<p>What matters most in the record:</p>
+<ol type="1">
+<li><strong>The biggest commercial plan is not an order.</strong> GXO
+signed a letter of intent for up to 1,000 robots over four years. It
+depends on trials that start in 2027<span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span>.</li>
+<li><strong>The date for a commercial robot has moved twice.</strong> In
+2023 it was the end of 2024<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span>. In February 2025 it was 2026<span class="cite"> <a class="cref" href="#src-S10">[S10]</a></span>. A
+fund that holds the shares now points to 2027<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span>.</li>
+<li><strong>A new US rule turns on where robots are made.</strong> Since
 28 July 2026, new robot models made abroad cannot get the approval
-needed to enter the US market, with exceptions [S12]. A robot counts as
-American only if US parts make up at least 65% of component cost [S13].
-The company has not said whether its robots pass. 4. <strong>No revenue
-figure was found anywhere.</strong> On its SEC notice the company chose
-"Decline to Disclose" [S5]. 5. <strong>Three fund managers carry the
-shares at $35.50 to $36.81</strong>, at dates from July to September
-2026 [S11][S14][S15]. 6. <strong>Who runs it:</strong> founders Jeff
-Cardenas, chief executive, and Nick Paine, technology chief. They hold
-two of the four board seats [S16].</p>
-<h2 id="what-the-public-record-shows">2. What the public record
-shows</h2>
-<p><strong>SEC number: 0001918029 (Apptronik, Inc).</strong> The SEC's
-list of filer names has 40 lines with the company's name [S17]. The
+needed to enter the US market, with exceptions<span class="cite"> <a class="cref" href="#src-S12">[S12]</a></span>. A robot counts as
+American only if US parts make up at least 65% of component cost<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span>.
+The company has not said whether its robots pass.</li>
+<li><strong>No revenue figure was found anywhere.</strong> On its SEC
+notice the company chose "Decline to Disclose"<span class="cite"> <a class="cref" href="#src-S5">[S5]</a></span>.</li>
+<li><strong>Three fund managers carry the shares at $35.50 to
+$36.81</strong>, at dates from July to September 2026<span class="cite">
+<a class="cref" href="#src-S11">[S11]</a><a class="cref" href="#src-S14">[S14]</a><a class="cref" href="#src-S15">[S15]</a></span>.</li>
+<li><strong>Who runs it:</strong> founders Jeff Cardenas, chief
+executive, and Nick Paine, technology chief. They hold two of the four
+board seats<span class="cite"> <a class="cref" href="#src-S16">[S16]</a></span>.</li>
+</ol></div>
+</details><details class="sec" id="what-the-public-record-shows">
+<summary><h3><span class="hn" aria-hidden="true">2.</span><span class="sealed"><span class="srn">2.</span> What the public record shows</span><span class="ui lab" aria-hidden="true">Filings</span></h3><span class="ui peek">5 sale notices · $734.4 million of Series A on record · 4 fund marks, $35.50 to $36.81</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>SEC number: 0001918029 (Apptronik, Inc).</strong> The SEC's
+list of filer names has 40 lines with the company's name<span class="cite"> <a class="cref" href="#src-S17">[S17]</a></span>. The
 other 39 appear, from their names, to be investment vehicles. This one
 is the operating company: a Delaware company at 11701 Stonehollow Drive,
-Austin, filing its own notices [S18].</p>
-<p><strong>Its own notices of share sales (Form D)</strong> [S18]:</p>
-<table>
+Austin, filing its own notices<span class="cite"> <a class="cref" href="#src-S18">[S18]</a></span>.</p>
+<p><strong>Its own notices of share sales (Form D)</strong><span class="cite"> <a class="cref" href="#src-S18">[S18]</a></span>:</p>
+<div class="tblbox"><div class="tbl"><table class="grid">
 <thead>
-<tr>
+<tr class="header">
 <th>Filed</th>
-<th>Form</th>
-<th>First sale</th>
-<th>Offered</th>
-<th>Sold</th>
-<th>Investors</th>
-<th>Source</th>
+<th class="sh">Form</th>
+<th class="sh">First sale</th>
+<th class="n sh">Offered</th>
+<th class="n sh">Sold</th>
+<th class="n sh">Investors</th>
+<th class="srccol sh">Source</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>5 Nov 2025</td>
-<td>D</td>
-<td>21 Oct 2025</td>
-<td>$500.0m</td>
-<td>$331.4m</td>
-<td>44</td>
-<td>[S5]</td>
+<tr class="odd">
+<td class="dt" data-label="Filed"><span class="nb">5 Nov</span> 2025</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">21 Oct</span> 2025</td>
+<td class="n sh" data-label="Offered">$500.0m</td>
+<td class="n sh" data-label="Sold">$331.4m</td>
+<td class="n sh" data-label="Investors">44</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S5">[S5]</a></span></td>
 </tr>
-<tr>
-<td>18 Mar 2025</td>
-<td>D/A</td>
-<td>31 Jan 2025</td>
-<td>$415.0m</td>
-<td>$403.0m</td>
-<td>53</td>
-<td>[S19]</td>
+<tr class="even">
+<td class="dt" data-label="Filed"><span class="nb">18 Mar</span> 2025</td>
+<td class="sh" data-label="Form">D/A</td>
+<td class="dt sh" data-label="First sale"><span class="nb">31 Jan</span> 2025</td>
+<td class="n sh" data-label="Offered">$415.0m</td>
+<td class="n sh" data-label="Sold">$403.0m</td>
+<td class="n sh" data-label="Investors">53</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S19">[S19]</a></span></td>
 </tr>
-<tr>
-<td>18 Feb 2025</td>
-<td>D</td>
-<td>31 Jan 2025</td>
-<td>$350.0m</td>
-<td>$231.2m</td>
-<td>31</td>
-<td>[S20]</td>
+<tr class="odd">
+<td class="dt" data-label="Filed"><span class="nb">18 Feb</span> 2025</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">31 Jan</span> 2025</td>
+<td class="n sh" data-label="Offered">$350.0m</td>
+<td class="n sh" data-label="Sold">$231.2m</td>
+<td class="n sh" data-label="Investors">31</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S20">[S20]</a></span></td>
 </tr>
-<tr>
-<td>21 Feb 2023</td>
-<td>D</td>
-<td>3 Feb 2023</td>
-<td>$15.0m</td>
-<td>$10.0m</td>
-<td>1</td>
-<td>[S21]</td>
+<tr class="even">
+<td class="dt" data-label="Filed"><span class="nb">21 Feb</span> 2023</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">3 Feb</span> 2023</td>
+<td class="n sh" data-label="Offered">$15.0m</td>
+<td class="n sh" data-label="Sold">$10.0m</td>
+<td class="n sh" data-label="Investors">1</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S21">[S21]</a></span></td>
 </tr>
-<tr>
-<td>23 Mar 2022</td>
-<td>D</td>
-<td>9 Mar 2022</td>
-<td>$16.7m</td>
-<td>$8.0m</td>
-<td>8</td>
-<td>[S22]</td>
+<tr class="odd">
+<td class="dt" data-label="Filed"><span class="nb">23 Mar</span> 2022</td>
+<td class="sh" data-label="Form">D</td>
+<td class="dt sh" data-label="First sale"><span class="nb">9 Mar</span> 2022</td>
+<td class="n sh" data-label="Offered">$16.7m</td>
+<td class="n sh" data-label="Sold">$8.0m</td>
+<td class="n sh" data-label="Investors">8</td>
+<td class="srccol sh" data-label="Source"><span class="cite"><a class="cref" href="#src-S22">[S22]</a></span></td>
 </tr>
 </tbody>
-</table>
+</table></div><p class="tblhint ui">Swipe the table sideways for more columns.</p></div>
 <p>The notices state what was sold. They never state a valuation. The
 March 2025 notice updates the February one, so the two are not added
 together.</p>
@@ -316,149 +553,154 @@ offerings show $734.4 million sold ($403.0 million plus $331.4 million).
 That is about $200 million less than the total the company claims
 (section 3). Section 4 gives a likely reason.</p>
 <p><strong>Has the round ended?</strong> An offering that is still
-running needs a yearly amendment [S23]. The anniversary was 5 November
-2026, and none appears [S18]. That suggests the round is finished. A new
-round would need a notice within 15 days of its first sale [S23], and
-none appears after November 2025 [S18].</p>
+running needs a yearly amendment<span class="cite"> <a class="cref" href="#src-S23">[S23]</a></span>. The anniversary was 5 November
+2026, and none appears<span class="cite"> <a class="cref" href="#src-S18">[S18]</a></span>. That suggests the round is finished. A new
+round would need a notice within 15 days of its first sale<span class="cite"> <a class="cref" href="#src-S23">[S23]</a></span>, and
+none appears after November 2025<span class="cite"> <a class="cref" href="#src-S18">[S18]</a></span>.</p>
 <p><strong>Funds that hold it.</strong> Each price is the fund's own
 mark (value divided by shares), not a market price.</p>
-<table style="width:99%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+<div class="tbl"><table class="stack">
+
 <thead>
-<tr>
+<tr class="header">
 <th>Holder</th>
-<th>As of</th>
+<th class="sh">As of</th>
 <th>Security</th>
-<th>Shares</th>
-<th>Value</th>
-<th>Per share</th>
+<th class="n sh">Shares</th>
+<th class="n sh">Value</th>
+<th class="n sh">Per share</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>RoboStrategy, direct [S11]</td>
-<td>31 Aug 2026</td>
-<td>Series 1 Seed preferred</td>
-<td>513,046</td>
-<td>$18.83m</td>
-<td>$36.70</td>
+<tr class="odd">
+<td data-label="Holder">RoboStrategy, direct<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span></td>
+<td class="dt sh" data-label="As of"><span class="nb">31 Aug</span> 2026</td>
+<td data-label="Security">Series 1 Seed preferred</td>
+<td class="n sh" data-label="Shares">513,046</td>
+<td class="n sh" data-label="Value">$18.83m</td>
+<td class="n sh" data-label="Per share">$36.70</td>
 </tr>
-<tr>
-<td>RoboStrategy, through a vehicle [S11]</td>
-<td>31 Aug 2026</td>
-<td>Series A-1, A-2 and Seed 1</td>
-<td>579,213</td>
-<td>$20.56m</td>
-<td>$35.50</td>
+<tr class="even">
+<td data-label="Holder">RoboStrategy, through a vehicle<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span></td>
+<td class="dt sh" data-label="As of"><span class="nb">31 Aug</span> 2026</td>
+<td data-label="Security">Series A-1, A-2 and Seed 1</td>
+<td class="n sh" data-label="Shares">579,213</td>
+<td class="n sh" data-label="Value">$20.56m</td>
+<td class="n sh" data-label="Per share">$35.50</td>
 </tr>
-<tr>
-<td>Alger Capital Appreciation Portfolio [S14]</td>
-<td>30 Sep 2026</td>
-<td>Series A-X1</td>
-<td>56,187</td>
-<td>$2.07m</td>
-<td>$36.79</td>
+<tr class="odd">
+<td data-label="Holder">Alger Capital Appreciation Portfolio<span class="cite"> <a class="cref" href="#src-S14">[S14]</a></span></td>
+<td class="dt sh" data-label="As of"><span class="nb">30 Sep</span> 2026</td>
+<td data-label="Security">Series A-X1</td>
+<td class="n sh" data-label="Shares">56,187</td>
+<td class="n sh" data-label="Value">$2.07m</td>
+<td class="n sh" data-label="Per share">$36.79</td>
 </tr>
-<tr>
-<td>ARK Venture Fund [S15]</td>
-<td>31 Jul 2026</td>
-<td>not stated (two lines)</td>
-<td>277,663</td>
-<td>$10.22m</td>
-<td>$36.81</td>
+<tr class="even">
+<td data-label="Holder">ARK Venture Fund<span class="cite"> <a class="cref" href="#src-S15">[S15]</a></span></td>
+<td class="dt sh" data-label="As of"><span class="nb">31 Jul</span> 2026</td>
+<td data-label="Security">not stated (two lines)</td>
+<td class="n sh" data-label="Shares">277,663</td>
+<td class="n sh" data-label="Value">$10.22m</td>
+<td class="n sh" data-label="Per share">$36.81</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>A filing error, since corrected.</strong> RoboStrategy's
 first holdings report for 31 August showed twice the shares and twice
-the value [S25]. An amended report filed the same day, 30 October 2026,
-gives the figures in the table [S24].</li>
+the value<span class="cite"> <a class="cref" href="#src-S25">[S25]</a></span>. An amended report filed the same day, 30 October 2026,
+gives the figures in the table<span class="cite"> <a class="cref" href="#src-S24">[S24]</a></span>.</li>
 <li><strong>The same holders' earlier marks were lower.</strong>
-RoboStrategy's direct holding went from $34.59 a share at 31 May [S26]
-to $36.70 at 31 August [S11], a rise of $2.11 (arithmetic). ARK's went
-from $35.40 at 30 April [S27] to $36.81 at 31 July [S15], a rise of
+RoboStrategy's direct holding went from $34.59 a share at 31 May<span class="cite"> <a class="cref" href="#src-S26">[S26]</a></span>
+to $36.70 at 31 August<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span>, a rise of $2.11 (arithmetic). ARK's went
+from $35.40 at 30 April<span class="cite"> <a class="cref" href="#src-S27">[S27]</a></span> to $36.81 at 31 July<span class="cite"> <a class="cref" href="#src-S15">[S15]</a></span>, a rise of
 $1.41 (arithmetic).</li>
 <li><strong>Newest weight:</strong> RoboStrategy says the company was
-9.7% of its fund at 30 November 2026 [S28].</li>
+9.7% of its fund at 30 November 2026<span class="cite"> <a class="cref" href="#src-S28">[S28]</a></span>.</li>
 </ul>
-<p><strong>What its customer tells investors.</strong> - GXO's
-investor-day slides of November 2026 list the company as the "supplier"
-for a talk on humanoids. They put humanoids in the future column of the
-technology roadmap. They expect payback in one to two years against
-labor cost, and call capability "the current limiting factor, not cost"
-[S29]. - GXO's third-quarter 2026 report never uses the words
-"humanoid", "robot" or "Apptronik" [S30]. - GXO also uses a rival's
-robots: Agility names it as a customer [S31].</p>
+<p><strong>What its customer tells investors.</strong></p>
+<ul>
+<li>GXO's investor-day slides of November 2026 list the company as the
+"supplier" for a talk on humanoids. They put humanoids in the future
+column of the technology roadmap. They expect payback in one to two
+years against labor cost, and call capability "the current limiting
+factor, not cost"<span class="cite"> <a class="cref" href="#src-S29">[S29]</a></span>.</li>
+<li>GXO's third-quarter 2026 report never uses the words "humanoid",
+"robot" or "Apptronik"<span class="cite"> <a class="cref" href="#src-S30">[S30]</a></span>.</li>
+<li>GXO also uses a rival's robots: Agility names it as a customer<span class="cite">
+<a class="cref" href="#src-S31">[S31]</a></span>.</li>
+</ul>
 <p><strong>Government awards.</strong> The federal record shows $12.29
-million in 43 transactions over all years [S32]. By year: $3.86 million
-for 2022 [S33], $923,780 for 2023 [S34], $149,136 for 2024 [S35], $0 for
-2025 [S36] and $0 in the latest period [S37]. One example is a NASA
-small-business contract of $898,745 that ended in April 2024 [S38]. NASA
-says such contracts supported the robot's development [S39].</p>
-<p><strong>New US rules on robots.</strong> - <strong>28 July
-2026:</strong> the Federal Communications Commission put foreign-made
-humanoid, four-legged and other mobile robots on its list of barred
-equipment. New models cannot be approved for import or sale. Models
-approved earlier may continue. The Department of War can grant
-exceptions [S12]. - <strong>What counts as foreign-made:</strong>
-anything that fails the government's "domestic end product" test. The
-robot must be made in the US, and US parts must be at least 65% of
-component cost, rising to 75% in 2029 [S13]. - <strong>28 October
-2026:</strong> a presidential proclamation found that imports of robots
-and their parts threaten national security. It ordered trade talks
-first, with a progress report within 180 days, and left tariffs open as
-a later step [S40].</p>
+million in 43 transactions over all years<span class="cite"> <a class="cref" href="#src-S32">[S32]</a></span>. By year: $3.86 million
+for 2022<span class="cite"> <a class="cref" href="#src-S33">[S33]</a></span>, $923,780 for 2023<span class="cite"> <a class="cref" href="#src-S34">[S34]</a></span>, $149,136 for 2024<span class="cite"> <a class="cref" href="#src-S35">[S35]</a></span>, $0 for
+2025<span class="cite"> <a class="cref" href="#src-S36">[S36]</a></span> and $0 in the latest period<span class="cite"> <a class="cref" href="#src-S37">[S37]</a></span>. One example is a NASA
+small-business contract of $898,745 that ended in April 2024<span class="cite"> <a class="cref" href="#src-S38">[S38]</a></span>. NASA
+says such contracts supported the robot's development<span class="cite"> <a class="cref" href="#src-S39">[S39]</a></span>.</p>
+<p><strong>New US rules on robots.</strong></p>
+<ul>
+<li><strong>28 July 2026:</strong> the Federal Communications Commission
+put foreign-made humanoid, four-legged and other mobile robots on its
+list of barred equipment. New models cannot be approved for import or
+sale. Models approved earlier may continue. The Department of War can
+grant exceptions<span class="cite"> <a class="cref" href="#src-S12">[S12]</a></span>.</li>
+<li><strong>What counts as foreign-made:</strong> anything that fails
+the government's "domestic end product" test. The robot must be made in
+the US, and US parts must be at least 65% of component cost, rising to
+75% in 2029<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span>.</li>
+<li><strong>28 October 2026:</strong> a presidential proclamation found
+that imports of robots and their parts threaten national security. It
+ordered trade talks first, with a progress report within 180 days, and
+left tariffs open as a later step<span class="cite"> <a class="cref" href="#src-S40">[S40]</a></span>.</li>
+</ul>
 <p>These two law-firm summaries and the proclamation were read. The
 agency's own notice could not be reached.</p>
 <p><strong>A listed company in the same field: Agility
-Robotics.</strong> It joined Nasdaq through a merger in November 2026
-[S41]. - Revenue was $360,861 in the first nine months of 2026, down
-from $1.74 million a year earlier. The filing puts the fall down mainly
-to one-time robot sales in 2025 [S31]. - Its nine-month net loss was
-$458.7 million [S31]. - A market data site put its market value at $3.00
-billion on 17 December 2026 [S42].</p>
-<h2 id="what-the-company-says">3. What the company says</h2>
+Robotics.</strong> It joined Nasdaq through a merger in November 2026<span class="cite">
+<a class="cref" href="#src-S41">[S41]</a></span>.</p>
 <ul>
+<li>Revenue was $360,861 in the first nine months of 2026, down from
+$1.74 million a year earlier. The filing puts the fall down mainly to
+one-time robot sales in 2025<span class="cite"> <a class="cref" href="#src-S31">[S31]</a></span>.</li>
+<li>Its nine-month net loss was $458.7 million<span class="cite"> <a class="cref" href="#src-S31">[S31]</a></span>.</li>
+<li>A market data site put its market value at $3.00 billion on 17
+December 2026<span class="cite"> <a class="cref" href="#src-S42">[S42]</a></span>.</li>
+</ul></div>
+</details><details class="sec" id="what-the-company-says">
+<summary><h3><span class="hn" aria-hidden="true">3.</span><span class="sealed"><span class="srn">3.</span> What the company says</span><span class="ui lab" aria-hidden="true">Company&#x27;s claims</span></h3><span class="ui peek">9 claims and one partner’s claim, each set against the record</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><ul>
 <li><strong>"More than $935 million" of Series A, and "nearly $1
-billion" in all</strong> (release, 11 February 2026) [S4]. The notices
-support $734.4 million of the Series A [S5][S19] and do not reach the
+billion" in all</strong> (release, 11 February 2026)<span class="cite"> <a class="cref" href="#src-S4">[S4]</a></span>. The notices
+support $734.4 million of the Series A<span class="cite"> <a class="cref" href="#src-S5">[S5]</a><a class="cref" href="#src-S19">[S19]</a></span> and do not reach the
 rest.</li>
 <li><strong>Repeat investors include Google, Mercedes-Benz, B Capital
 and PEAK6; new ones include AT&amp;T Ventures, John Deere and Qatar's
-sovereign fund</strong> (same release) [S4]. The notices give a count of
+sovereign fund</strong> (same release)<span class="cite"> <a class="cref" href="#src-S4">[S4]</a></span>. The notices give a count of
 investors, not a list.</li>
 <li><strong>GXO plan: up to 1,000 robots, first in North America in late
-2027, paid for as a service</strong> (joint release, 12 November 2026)
-[S8]. It is "subject to the success of the deployments" and agreed
-targets. GXO's slides support the trial stage only [S29].</li>
+2027, paid for as a service</strong> (joint release, 12 November 2026)<span class="cite">
+<a class="cref" href="#src-S8">[S8]</a></span>. It is "subject to the success of the deployments" and agreed
+targets. GXO's slides support the trial stage only<span class="cite"> <a class="cref" href="#src-S29">[S29]</a></span>.</li>
 <li><strong>It finished a US pilot with GXO in 2026 and tested more than
-50 warehouse tasks</strong> (as reported, November 2026) [S43]. No
+50 warehouse tasks</strong> (as reported, November 2026)<span class="cite"> <a class="cref" href="#src-S43">[S43]</a></span>. No
 performance figures were given.</li>
 <li><strong>Apollo 3 "will be a product", and the industry today is
-"essentially all prototypes"</strong> (chief executive, June 2026)
-[S44]. He would not say how many Apollo 2 robots exist, only "lots of
-robots" [S44].</li>
+"essentially all prototypes"</strong> (chief executive, June 2026)<span class="cite">
+<a class="cref" href="#src-S44">[S44]</a></span>. He would not say how many Apollo 2 robots exist, only "lots of
+robots"<span class="cite"> <a class="cref" href="#src-S44">[S44]</a></span>.</li>
 <li><strong>Jabil is its worldwide manufacturing partner</strong>
-(release, February 2025) [S45]. No site, volume or start date is given.
+(release, February 2025)<span class="cite"> <a class="cref" href="#src-S45">[S45]</a></span>. No site, volume or start date is given.
 Where the robots and parts are made now matters under the July
 rule.</li>
 <li><strong>It has designed over 80 electric actuators (the units that
 move a robot's joints), but the US has "major shortages in things like
-gears"</strong> (chief executive, September 2026) [S46]. That is the
+gears"</strong> (chief executive, September 2026)<span class="cite"> <a class="cref" href="#src-S46">[S46]</a></span>. That is the
 company naming its own supply risk.</li>
-<li><strong>Staff: nearly 300 in February 2026 [S4], 350 in April [S47],
-nearly 500 in November [S8].</strong></li>
+<li><strong>Staff: nearly 300 in February 2026<span class="cite"> <a class="cref" href="#src-S4">[S4]</a></span>, 350 in April<span class="cite"> <a class="cref" href="#src-S47">[S47]</a></span>,
+nearly 500 in November<span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span>.</strong></li>
 <li><strong>$1 billion of orders from 2027, at about $80,000 a robot a
-year</strong> [S3]. This is the hope of Howard Morgan of B Capital, an
-investor who also sits on the company's board [S5]. No record supports
+year</strong><span class="cite"> <a class="cref" href="#src-S3">[S3]</a></span>. This is the hope of Howard Morgan of B Capital, an
+investor who also sits on the company's board<span class="cite"> <a class="cref" href="#src-S5">[S5]</a></span>. No record supports
 it.</li>
 </ul>
 <p><strong>A partner's claim.</strong> Google DeepMind said on 10
@@ -466,38 +708,11 @@ November 2026 that Apollo 2 robots sorted car parts at two Mercedes-Benz
 plants with 96% success. TechTimes notes that DeepMind gave no trial
 count and did not say how often a person stepped in. It found no
 Mercedes statement confirming the figure, and notes that Mercedes is
-also an investor [S48]. DeepMind works with a rival too, Boston Dynamics
-[S49].</p>
-<div class="films company">
-<div class="label">
-Company video, their claims.
-</div>
-<div class="meta">
-Anything it says is the company's word, not checked here. Linked from
-the company's own channel, not copied.
-</div>
-<div class="film">
-<iframe class="screen" src="https://www.youtube-nocookie.com/embed/iPyxwELiD9Q" title="Welcome to Robot Park, where Apptronik is building the future with Apollo 2" loading="lazy" allowfullscreen>
-</iframe>
-<div class="meta">
-Welcome to Robot Park, where Apptronik is building the future with
-Apollo 2. Apptronik (<span class="citation"
-data-cites="apptronikofficial">@apptronikofficial</span>) on YouTube
-<a href="https://www.youtube.com/watch?v=iPyxwELiD9Q">www.youtube.com/watch?v=iPyxwELiD9Q</a>
-</div>
-<div class="print">
-<img alt="QR code for https://www.youtube.com/watch?v=iPyxwELiD9Q" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTEiIGhlaWdodD0iMTExIiBjbGFzcz0ic2Vnbm8iPjxwYXRoIHRyYW5zZm9ybT0ic2NhbGUoMykiIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzAwMCIgZD0iTTIgMi41aDdtMiAwaDFtMSAwaDFtMSAwaDNtMSAwaDJtNCAwaDFtMiAwaDdtLTMzIDFoMW01IDBoMW0zIDBoMW0xIDBoMW0zIDBoMm0xIDBoMW0xIDBoMm0zIDBoMW01IDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGg0bTEgMGgzbTMgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMiAwaDNtMSAwaDNtMSAwaDJtMiAwaDFtMiAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoNW0xIDBoMW0yIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTUgMGgxbTEgMGgybTEgMGg3bTEgMGg0bTEgMGgxbTEgMGgxbTUgMGgxbS0zMyAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTIyIDFoMW0xIDBoMW0yIDBoM20yIDBoMW0xIDBoMW0tMjMgMWgxbTIgMGgxbTEgMGgxbTEgMGgxbTEgMGgybTUgMGgxbTEgMGg1bTEgMGgxbTEgMGgybTEgMGgxbS0zMSAxaDFtMSAwaDNtMiAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMiAwaDFtMyAwaDJtMSAwaDFtMyAwaDNtLTMxIDFoM20xIDBoM20yIDBoMm0yIDBoMW0xIDBoMm0zIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMW0tMjggMWgxbTIgMGg0bTIgMGgybTEgMGg2bTIgMGgxbTEgMGgxbTQgMGgybS0zMyAxaDFtMiAwaDJtMSAwaDJtMiAwaDJtMyAwaDFtMiAwaDFtMSAwaDFtMSAwaDJtMSAwaDVtMiAwaDFtLTMzIDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0yIDBoMW0xIDBoMm00IDBoMm0yIDBoMW0zIDBoMW0yIDBoMW0tMjkgMWgxbTMgMGgybTEgMGgxbTEgMGgzbTEgMGg0bTEgMGgybTEgMGg0bTQgMGgxbS0zMiAxaDFtMSAwaDJtMSAwaDFtMSAwaDFtMiAwaDJtMyAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDJtLTI3IDFoMW00IDBoM20xIDBoMW0xIDBoMm0xIDBoMW0yIDBoMW0xIDBoNm0xIDBoMW0xIDBoMm0xIDBoMW0tMzIgMWgxbTEgMGgxbTIgMGgxbTIgMGgybTIgMGgxbTEgMGgzbTEgMGgxbTEgMGg1bTQgMGgybS0zMSAxaDRtMiAwaDJtMiAwaDJtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDJtMSAwaDVtMSAwaDFtMSAwaDFtLTMwIDFoMW0xIDBoMW0zIDBoMW0xIDBoM20xIDBoMW0xIDBoMW0zIDBoM20xIDBoMm0xIDBoMW0zIDBoMm0tMjggMWgzbTIgMGgybTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgybTMgMGg0bS0zMCAxaDFtMiAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDJtMyAwaDFtMSAwaDFtMyAwaDNtLTMwIDFoM20xIDBoM20yIDBoMW0xIDBoMW02IDBoMm0xIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMzAgMWgxbTEgMGgybTQgMGgxbTEgMGgxbTMgMGgxbTEgMGgxbTIgMGgzbTEgMGgzbTMgMGgybS0zMyAxaDJtMyAwaDJtMSAwaDJtMiAwaDNtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDVtMiAwaDFtLTI0IDFoMm0yIDBoMW0yIDBoMW01IDBoNG0zIDBoMW0xIDBoMm0tMzIgMWg3bTIgMGgxbTEgMGgzbTEgMGgxbTEgMGgxbTMgMGgybTEgMGgxbTEgMGgxbTEgMGgybS0zMCAxaDFtNSAwaDFtMiAwaDNtMSAwaDNtMiAwaDJtMSAwaDFtMiAwaDFtMyAwaDFtMiAwaDFtLTMyIDFoMW0xIDBoM20xIDBoMW0xIDBoMW00IDBoMW0yIDBoMm0xIDBoMW0yIDBoMW0xIDBoNm0tMzAgMWgxbTEgMGgzbTEgMGgxbTIgMGg1bTIgMGgxbTMgMGgxbTIgMGgxbTIgMGgzbTEgMGgybS0zMiAxaDFtMSAwaDNtMSAwaDFtMiAwaDEwbTIgMGgxbTMgMGg0bTEgMGgxbS0zMSAxaDFtNSAwaDFtMSAwaDFtMyAwaDRtMSAwaDFtMiAwaDJtNCAwaDFtLTI3IDFoN20xMSAwaDdtMSAwaDFtNSAwaDEiLz48L3N2Zz4K"/>
-<div class="meta">
-Welcome to Robot Park, where Apptronik is building the future with
-Apollo 2. Apptronik (<span class="citation"
-data-cites="apptronikofficial">@apptronikofficial</span>) on
-YouTube<br/>www.youtube.com/watch?v=iPyxwELiD9Q
-</div>
-</div>
-</div>
-</div>
-<h2 id="what-cannot-be-shown">4. What cannot be shown</h2>
-<ul>
+also an investor<span class="cite"> <a class="cref" href="#src-S48">[S48]</a></span>. DeepMind works with a rival too, Boston Dynamics<span class="cite">
+<a class="cref" href="#src-S49">[S49]</a></span>.</p></div>
+</details><details class="sec" id="what-cannot-be-shown">
+<summary><h3><span class="hn" aria-hidden="true">4.</span><span class="sealed"><span class="srn">4.</span> What cannot be shown</span><span class="ui lab" aria-hidden="true">Open questions</span></h3><span class="ui peek">10 gaps · no revenue, no robot count, no binding order</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><ul>
 <li>Revenue, cash, spending rate, or the number of robots built or paid
 for.</li>
 <li>The valuation itself. Press figures run from $5 billion to above
@@ -509,364 +724,361 @@ for Apollo 2 or Apollo 3.</li>
 A.</strong> It is probably late money in a running round:
 <ul>
 <li>A trading platform's list splits the $520 million into $331 million
-on 21 October 2025 and $189 million on 11 February 2026 [S7]. The first
-part matches the SEC notice to the day [S5].</li>
+on 21 October 2025 and $189 million on 11 February 2026<span class="cite"> <a class="cref" href="#src-S7">[S7]</a></span>. The first
+part matches the SEC notice to the day<span class="cite"> <a class="cref" href="#src-S5">[S5]</a></span>.</li>
 <li>About $12 million more is the difference between the $415 million
-the company calls its first Series A [S4] and the $403.0 million on the
-notice [S19].</li>
+the company calls its first Series A<span class="cite"> <a class="cref" href="#src-S4">[S4]</a></span> and the $403.0 million on the
+notice<span class="cite"> <a class="cref" href="#src-S19">[S19]</a></span>.</li>
 <li>The $189 million needed no new filing. SEC rules ask for an
-amendment only if the total offered grows by more than 10% [S23], and
+amendment only if the total offered grows by more than 10%<span class="cite"> <a class="cref" href="#src-S23">[S23]</a></span>, and
 $500 million to $520 million is 4%.</li>
 </ul></li>
 <li><strong>A later round.</strong> One data site lists a $150 million
-"Series B extension" on 30 October 2026 [S50]. No SEC notice [S18] or
-company release [S51] supports it, so this report does not accept
+"Series B extension" on 30 October 2026<span class="cite"> <a class="cref" href="#src-S50">[S50]</a></span>. No SEC notice<span class="cite"> <a class="cref" href="#src-S18">[S18]</a></span> or
+company release<span class="cite"> <a class="cref" href="#src-S51">[S51]</a></span> supports it, so this report does not accept
 it.</li>
 <li>Any binding order from any customer. None was found.</li>
 <li>Real resale volume. One small sale of existing shares, about $4.2
-million, was reported in June 2026 [S52]. The marketplaces' other prices
+million, was reported in June 2026<span class="cite"> <a class="cref" href="#src-S52">[S52]</a></span>. The marketplaces' other prices
 are estimates.</li>
 <li>The targets in the GXO letter. They are mentioned but not
 published.</li>
 <li>Whether Mercedes-Benz will pay for robots after the trials.</li>
 <li>How its output compares. Reuters reported that China's Agibot sold
-8,400 humanoids and Unitree 5,900 in the first half of 2026 [S53].
+8,400 humanoids and Unitree 5,900 in the first half of 2026<span class="cite"> <a class="cref" href="#src-S53">[S53]</a></span>.
 Apptronik publishes no count.</li>
-</ul>
-<h2 id="the-next-dated-records">5. The next dated records</h2>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+</ul></div>
+</details><details class="sec" id="the-next-dated-records">
+<summary><h3><span class="hn" aria-hidden="true">5.</span><span class="sealed"><span class="srn">5.</span> The next dated records</span><span class="ui lab" aria-hidden="true">What to watch</span></h3><span class="ui peek">9 dated records · GXO trials start in 2027</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><div class="tbl"><table class="plain">
+
 <thead>
-<tr>
+<tr class="header">
 <th>Record</th>
 <th>Expected</th>
 <th>What it would show</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Fund report for 31 October 2026 (ARK)</td>
-<td>about the end of December 2026</td>
-<td>A mark before the GXO letter</td>
+<tr class="odd">
+<td data-label="Record">Fund report for 31 October 2026 (ARK)</td>
+<td data-label="Expected">about the end of December 2026</td>
+<td data-label="What it would show">A mark before the GXO letter</td>
 </tr>
-<tr>
-<td>Fund reports for 30 November and 31 December 2026 (RoboStrategy,
+<tr class="even">
+<td data-label="Record">Fund reports for 30 November and 31 December 2026 (RoboStrategy,
 Alger)</td>
-<td>about late January to early March 2027</td>
-<td>The first marks after the GXO letter</td>
+<td data-label="Expected">about late January to early March 2027</td>
+<td data-label="What it would show">The first marks after the GXO letter</td>
 </tr>
-<tr>
-<td>GXO's annual report for 2026</td>
-<td>early 2027; date not known</td>
-<td>Whether a listed customer gives the plan a number, or a risk
+<tr class="odd">
+<td data-label="Record">GXO's annual report for 2026</td>
+<td data-label="Expected">early 2027; date not known</td>
+<td data-label="What it would show">Whether a listed customer gives the plan a number, or a risk
 warning</td>
 </tr>
-<tr>
-<td>Agility's first annual report as a listed company</td>
-<td>about the end of March 2027</td>
-<td>What a humanoid maker really earns, and at what cost</td>
+<tr class="even">
+<td data-label="Record">Agility's first annual report as a listed company</td>
+<td data-label="Expected">about the end of March 2027</td>
+<td data-label="What it would show">What a humanoid maker really earns, and at what cost</td>
 </tr>
-<tr>
-<td>Progress report on the robot trade talks</td>
-<td>by about 26 April 2027 (180 days from 28 October 2026) [S40]</td>
-<td>Whether tariffs on robots or parts follow</td>
+<tr class="odd">
+<td data-label="Record">Progress report on the robot trade talks</td>
+<td data-label="Expected">by about 26 April 2027 (180 days from 28 October 2026)<span class="cite"> <a class="cref" href="#src-S40">[S40]</a></span></td>
+<td data-label="What it would show">Whether tariffs on robots or parts follow</td>
 </tr>
-<tr>
-<td>GXO trials start</td>
-<td>2027 [S8]</td>
-<td>Whether the robots meet the agreed targets</td>
+<tr class="even">
+<td data-label="Record">GXO trials start</td>
+<td data-label="Expected">2027<span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span></td>
+<td data-label="What it would show">Whether the robots meet the agreed targets</td>
 </tr>
-<tr>
-<td>Apollo 3 launch</td>
-<td>2027 [S11]</td>
-<td>Whether there is a commercial product, and its terms</td>
+<tr class="odd">
+<td data-label="Record">Apollo 3 launch</td>
+<td data-label="Expected">2027<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span></td>
+<td data-label="What it would show">Whether there is a commercial product, and its terms</td>
 </tr>
-<tr>
-<td>A new Form D</td>
-<td>no date; within 15 days of a new round's first sale [S23]</td>
-<td>New money</td>
+<tr class="even">
+<td data-label="Record">A new Form D</td>
+<td data-label="Expected">no date; within 15 days of a new round's first sale<span class="cite"> <a class="cref" href="#src-S23">[S23]</a></span></td>
+<td data-label="What it would show">New money</td>
 </tr>
-<tr>
-<td>First GXO deployment</td>
-<td>late 2027 [S8]</td>
-<td>First commercial use at a named customer</td>
+<tr class="odd">
+<td data-label="Record">First GXO deployment</td>
+<td data-label="Expected">late 2027<span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span></td>
+<td data-label="What it would show">First commercial use at a named customer</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The fund report dates follow each fund's last filing pattern. They
-are estimates.</p>
-<h2 id="what-a-pm-would-do">6. What a PM would do</h2>
-<p><strong>Watch trigger: the result of GXO's trials, which start in
-2027</strong> [S8]. No result date is given, so check the record by 30
+are estimates.</p></div>
+</details><details class="sec" id="what-a-pm-would-do">
+<summary><h3><span class="hn" aria-hidden="true">6.</span><span class="sealed"><span class="srn">6.</span> What a PM would do</span><span class="ui lab" aria-hidden="true">Portfolio manager&#x27;s view</span></h3><span class="ui peek">Trigger: the result of GXO’s trials · three documents to ask for · check by 30 June 2027</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>Watch trigger: the result of GXO's trials, which start in
+2027</strong><span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span>. No result date is given, so check the record by 30
 June 2027. The record to watch is a GXO statement on whether the robots
 met the agreed targets. A binding, paid order should come after that,
 not before.</p>
 <p>Why this one: the commercial plan rests on it. The only large
-deployment on the record is a letter [S8], and the product meant for it
-is due in 2027 [S11].</p>
+deployment on the record is a letter<span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span>, and the product meant for it
+is due in 2027<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span>.</p>
 <p><strong>Diligence step 1:</strong> ask the company, or anyone
-offering its shares, for three documents: - the closing statement for
-the February 2026 money; - the target sheet that goes with the GXO
-letter; - the US share of component cost for Apollo 2 and Apollo 3,
-measured against the 65% test [S13].</p>
+offering its shares, for three documents:</p>
+<ul>
+<li>the closing statement for the February 2026 money;</li>
+<li>the target sheet that goes with the GXO letter;</li>
+<li>the US share of component cost for Apollo 2 and Apollo 3, measured
+against the 65% test<span class="cite"> <a class="cref" href="#src-S13">[S13]</a></span>.</li>
+</ul>
 <p><strong>Diligence step 2:</strong> read Agility's first annual
 report, due about the end of March 2027. It files audited accounts,
 which will show what a humanoid maker earns, and at what cost.</p>
 <p><strong>What would prove this trigger wrong (the falsifier):</strong>
-by 30 June 2027, either - a filing by GXO or another listed customer
-discloses a binding order for, or paid use of, the company's robots; or
-- a new Form D shows at least $100 million sold after today.</p>
+by 30 June 2027, either</p>
+<ul>
+<li>a filing by GXO or another listed customer discloses a binding order
+for, or paid use of, the company's robots; or</li>
+<li>a new Form D shows at least $100 million sold after today.</li>
+</ul>
 <p>Either would mean that orders or new money arrived before the trial
-result did.</p>
-<h2 id="people-founders-leaders-board">7. People: founders, leaders,
-board</h2>
-<p><strong>Founders.</strong> The University of Texas student newspaper
+result did.</p></div>
+</details><details class="sec" id="people-founders-leaders-board">
+<summary><h3><span class="hn" aria-hidden="true">7.</span><span class="sealed"><span class="srn">7.</span> People: founders, leaders, board</span><span class="ui lab" aria-hidden="true">Leadership</span></h3><span class="ui peek">5 founders named in 2018 · 2 still lead · 4 board seats</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>Founders.</strong> The University of Texas student newspaper
 named five in 2018: Jeff Cardenas, Nicholas Paine, Bill Helmsing, Bill
 Welch and Luis Sentis, then an associate professor there. The company
-began in 2016 [S54].</p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+began in 2016<span class="cite"> <a class="cref" href="#src-S54">[S54]</a></span>.</p>
+<div class="tbl"><table class="plain">
+
 <thead>
-<tr>
+<tr class="header">
 <th>Person</th>
 <th>Role, and since when</th>
 <th>What the record shows of earlier work</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Jeff Cardenas</td>
-<td>Chief executive and director. Officer and director on every notice
-since March 2022 [S22][S5]</td>
-<td>Worked in the university's technology commercialization group (own
-word) [S16]. No earlier company of Cardenas's was found</td>
+<tr class="odd">
+<td data-label="Person">Jeff Cardenas</td>
+<td data-label="Role, and since when">Chief executive and director. Officer and director on every notice
+since March 2022<span class="cite"> <a class="cref" href="#src-S22">[S22]</a><a class="cref" href="#src-S5">[S5]</a></span></td>
+<td data-label="What the record shows of earlier work">Worked in the university's technology commercialization group (own
+word)<span class="cite"> <a class="cref" href="#src-S16">[S16]</a></span>. No earlier company of Cardenas's was found</td>
 </tr>
-<tr>
-<td>Nick Paine</td>
-<td>Technology chief and director. Director since at least March 2022
-[S22]; also an officer by February 2023 [S21]</td>
-<td>Named inventor on the company's patent for a spring-based robot
-joint, granted 4 July 2023 [S55]. Worked on NASA's robotics challenge
-team (own word) [S16]. NASA pictures both founders with its Valkyrie
-robot team in 2021 [S39]</td>
+<tr class="even">
+<td data-label="Person">Nick Paine</td>
+<td data-label="Role, and since when">Technology chief and director. Director since at least March 2022<span class="cite">
+<a class="cref" href="#src-S22">[S22]</a></span>; also an officer by February 2023<span class="cite"> <a class="cref" href="#src-S21">[S21]</a></span></td>
+<td data-label="What the record shows of earlier work">Named inventor on the company's patent for a spring-based robot
+joint, granted 4 July 2023<span class="cite"> <a class="cref" href="#src-S55">[S55]</a></span>. Worked on NASA's robotics challenge
+team (own word)<span class="cite"> <a class="cref" href="#src-S16">[S16]</a></span>. NASA pictures both founders with its Valkyrie
+robot team in 2021<span class="cite"> <a class="cref" href="#src-S39">[S39]</a></span></td>
 </tr>
-<tr>
-<td>Luis Sentis</td>
-<td>Adviser now, not a director [S16]</td>
-<td>Led no other company found in this reading</td>
+<tr class="odd">
+<td data-label="Person">Luis Sentis</td>
+<td data-label="Role, and since when">Adviser now, not a director<span class="cite"> <a class="cref" href="#src-S16">[S16]</a></span></td>
+<td data-label="What the record shows of earlier work">Led no other company found in this reading</td>
 </tr>
-<tr>
-<td>Bill Helmsing, Bill Welch</td>
-<td>Not on the company's current leadership page [S16]</td>
-<td>Departure dates not found</td>
+<tr class="even">
+<td data-label="Person">Bill Helmsing, Bill Welch</td>
+<td data-label="Role, and since when">Not on the company's current leadership page<span class="cite"> <a class="cref" href="#src-S16">[S16]</a></span></td>
+<td data-label="What the record shows of earlier work">Departure dates not found</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Other leaders</strong> (company's page, read 17 December
-2026) [S16]. Career notes are their own word. - <strong>Kay Sheils
-Kingsbury</strong>, finance chief: earlier finance chief at ICON, the
-3-D house printer, and at Lighter, a software company. - <strong>Barry
-Phillips</strong>, commercial chief: earlier marketing chief at Fetch
-Robotics, which Zebra acquired. - <strong>Daniel Chu</strong>, product
-chief: earlier product chief at Waymo and 23andMe [S47]. - <strong>Steve
-O'Dea</strong>, operating chief: runs engineering, manufacturing and
-field service. - <strong>Rachel Salamone</strong>, people chief.</p>
+2026)<span class="cite"> <a class="cref" href="#src-S16">[S16]</a></span>. Career notes are their own word.</p>
+<ul>
+<li><strong>Kay Sheils Kingsbury</strong>, finance chief: earlier
+finance chief at ICON, the 3-D house printer, and at Lighter, a software
+company.</li>
+<li><strong>Barry Phillips</strong>, commercial chief: earlier marketing
+chief at Fetch Robotics, which Zebra acquired.</li>
+<li><strong>Daniel Chu</strong>, product chief: earlier product chief at
+Waymo and 23andMe<span class="cite"> <a class="cref" href="#src-S47">[S47]</a></span>.</li>
+<li><strong>Steve O'Dea</strong>, operating chief: runs engineering,
+manufacturing and field service.</li>
+<li><strong>Rachel Salamone</strong>, people chief.</li>
+</ul>
 <p><strong>What they promised, and what happened.</strong></p>
-<table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+<div class="tbl"><table class="stack">
+
 <thead>
-<tr>
+<tr class="header">
 <th>Who</th>
-<th>When</th>
+<th class="sh">When</th>
 <th>Promise</th>
 <th>Record so far</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Company, in an interview with Mr Cardenas</td>
-<td>2023</td>
-<td>Full commercial release by the end of 2024 [S9]</td>
-<td>Not met: in June 2026 he called today's robots prototypes [S44]</td>
+<tr class="odd">
+<td data-label="Who">Company, in an interview with Mr Cardenas</td>
+<td class="sh" data-label="When">2023</td>
+<td data-label="Promise">Full commercial release by the end of 2024<span class="cite"> <a class="cref" href="#src-S9">[S9]</a></span></td>
+<td data-label="Record so far">Not met: in June 2026 he called today's robots prototypes<span class="cite"> <a class="cref" href="#src-S44">[S44]</a></span></td>
 </tr>
-<tr>
-<td>Company</td>
-<td>Feb 2025</td>
-<td>Start making commercial units in 2026 [S10]</td>
-<td>No record found that it has started</td>
+<tr class="even">
+<td data-label="Who">Company</td>
+<td class="sh" data-label="When">Feb 2025</td>
+<td data-label="Promise">Start making commercial units in 2026<span class="cite"> <a class="cref" href="#src-S10">[S10]</a></span></td>
+<td data-label="Record so far">No record found that it has started</td>
 </tr>
-<tr>
-<td>Mr Cardenas</td>
-<td>Feb 2025</td>
-<td>"True commercialization and scaling happening in 2026 and beyond"
-[S56]</td>
-<td>Open. The GXO letter puts first deployment in late 2027 [S8]</td>
+<tr class="odd">
+<td data-label="Who">Mr Cardenas</td>
+<td class="sh" data-label="When">Feb 2025</td>
+<td data-label="Promise">"True commercialization and scaling happening in 2026 and beyond"<span class="cite">
+<a class="cref" href="#src-S56">[S56]</a></span></td>
+<td data-label="Record so far">Open. The GXO letter puts first deployment in late 2027<span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span></td>
 </tr>
-<tr>
-<td>Company</td>
-<td>Feb 2026</td>
-<td>A new robot to debut in 2026 [S4]</td>
-<td>Met: Apollo 2 was shown on 30 June 2026 [S57]</td>
+<tr class="even">
+<td data-label="Who">Company</td>
+<td class="sh" data-label="When">Feb 2026</td>
+<td data-label="Promise">A new robot to debut in 2026<span class="cite"> <a class="cref" href="#src-S4">[S4]</a></span></td>
+<td data-label="Record so far">Met: Apollo 2 was shown on 30 June 2026<span class="cite"> <a class="cref" href="#src-S57">[S57]</a></span></td>
 </tr>
-<tr>
-<td>Mr Morgan</td>
-<td>Feb 2026</td>
-<td>Orders for $1 billion of robots from 2027 [S3]</td>
-<td>Open</td>
+<tr class="odd">
+<td data-label="Who">Mr Morgan</td>
+<td class="sh" data-label="When">Feb 2026</td>
+<td data-label="Promise">Orders for $1 billion of robots from 2027<span class="cite"> <a class="cref" href="#src-S3">[S3]</a></span></td>
+<td data-label="Record so far">Open</td>
 </tr>
 </tbody>
-</table>
-<p><strong>Changes, dated.</strong> - <strong>By February 2025:</strong>
-George Rose, a director on the 2022 and 2023 notices [S22][S21], is gone
-from the list, and Howard Morgan is on it [S20]. - <strong>24 June
-2025:</strong> the company set up a subsidiary, Elevate Robotics, for
-heavy industrial work. It is led by Paul Hvass, a co-founder of Plus One
-Robotics [S58]. - <strong>28 April 2026:</strong> five hires announced
-together: Mr Chu, plus heads of services (Kevin Garell, from Boston
-Dynamics), software (Chirag Shah, from Amazon), marketing (Dave Perry)
-and people operations (Justin Birtz) [S47].</p>
-<p><strong>The board: four seats</strong> [S5][S16].</p>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+</table></div>
+<p><strong>Changes, dated.</strong></p>
+<ul>
+<li><strong>By February 2025:</strong> George Rose, a director on the
+2022 and 2023 notices<span class="cite"> <a class="cref" href="#src-S22">[S22]</a><a class="cref" href="#src-S21">[S21]</a></span>, is gone from the list, and Howard
+Morgan is on it<span class="cite"> <a class="cref" href="#src-S20">[S20]</a></span>.</li>
+<li><strong>24 June 2025:</strong> the company set up a subsidiary,
+Elevate Robotics, for heavy industrial work. It is led by Paul Hvass, a
+co-founder of Plus One Robotics<span class="cite"> <a class="cref" href="#src-S58">[S58]</a></span>.</li>
+<li><strong>28 April 2026:</strong> five hires announced together: Mr
+Chu, plus heads of services (Kevin Garell, from Boston Dynamics),
+software (Chirag Shah, from Amazon), marketing (Dave Perry) and people
+operations (Justin Birtz)<span class="cite"> <a class="cref" href="#src-S47">[S47]</a></span>.</li>
+</ul>
+<p><strong>The board: four seats</strong><span class="cite"> <a class="cref" href="#src-S5">[S5]</a><a class="cref" href="#src-S16">[S16]</a></span>.</p>
+<div class="tbl narrow"><table class="plain">
+
 <thead>
-<tr>
+<tr class="header">
 <th>Director</th>
 <th>Came with</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Jeff Cardenas</td>
-<td>Founder</td>
+<tr class="odd">
+<td data-label="Director">Jeff Cardenas</td>
+<td data-label="Came with">Founder</td>
 </tr>
-<tr>
-<td>Nick Paine</td>
-<td>Founder</td>
+<tr class="even">
+<td data-label="Director">Nick Paine</td>
+<td data-label="Came with">Founder</td>
 </tr>
-<tr>
-<td>Gordon Daugherty (on the notices as Clarence Daugherty, IV)</td>
-<td>Chairman of Capital Factory, which co-led the first Series A close.
-The company calls him its first outside director [S59]</td>
+<tr class="odd">
+<td data-label="Director">Gordon Daugherty (on the notices as Clarence Daugherty, IV)</td>
+<td data-label="Came with">Chairman of Capital Factory, which co-led the first Series A close.
+The company calls him its first outside director<span class="cite"> <a class="cref" href="#src-S59">[S59]</a></span></td>
 </tr>
-<tr>
-<td>Howard Morgan</td>
-<td>Chair of B Capital, which co-led that close [S59] and, per CNBC, the
-2026 extension [S3]. Earlier co-founder of First Round Capital and first
-president of Renaissance Technologies (his firm's word) [S60]</td>
+<tr class="even">
+<td data-label="Director">Howard Morgan</td>
+<td data-label="Came with">Chair of B Capital, which co-led that close<span class="cite"> <a class="cref" href="#src-S59">[S59]</a></span> and, per CNBC, the
+2026 extension<span class="cite"> <a class="cref" href="#src-S3">[S3]</a></span>. Earlier co-founder of First Round Capital and first
+president of Renaissance Technologies (his firm's word)<span class="cite"> <a class="cref" href="#src-S60">[S60]</a></span></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li><strong>Investors that came back:</strong> B Capital, Google and
-Mercedes-Benz are in both the 2025 money [S61] and the 2026 extension
-[S4].</li>
+Mercedes-Benz are in both the 2025 money<span class="cite"> <a class="cref" href="#src-S61">[S61]</a></span> and the 2026 extension<span class="cite">
+<a class="cref" href="#src-S4">[S4]</a></span>.</li>
 <li><strong>No director is shown for Google or Mercedes-Benz.</strong>
-Neither is named with a seat on the notice [S5].</li>
+Neither is named with a seat on the notice<span class="cite"> <a class="cref" href="#src-S5">[S5]</a></span>.</li>
 </ul>
 <p><strong>What cannot be shown:</strong> who holds voting control, the
 terms of the preferred shares, any plan for succession, and when Mr
-Helmsing, Mr Welch and Mr Rose left.</p>
-<h2 id="market-as-others-size-it">8. Market, as others size it</h2>
-<p><strong>Primary records: none sizes this field.</strong> What
-Congress and the White House have put on paper: - The House report on
-the fiscal 2027 defense bill never uses the word "humanoid" [S62]. - A
-Senate bill introduced on 4 June 2026 would set up a national commission
-on robotics [S63]. It is a proposal, not law. - The October 2026
-proclamation says the US makes fewer robots and industrial machines than
-it uses. It names humanoids among the robots that support the military
-[S40]. It gives no figure for humanoids.</p>
+Helmsing, Mr Welch and Mr Rose left.</p></div>
+</details><details class="sec" id="market-as-others-size-it">
+<summary><h3><span class="hn" aria-hidden="true">8.</span><span class="sealed"><span class="srn">8.</span> Market, as others size it</span><span class="ui lab" aria-hidden="true">Market size</span></h3><span class="ui peek">Humanoid robots: $3.93 billion to $10.69 billion · three outside estimates for 2026</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>Primary records: none sizes this field.</strong> What
+Congress and the White House have put on paper:</p>
+<ul>
+<li>The House report on the fiscal 2027 defense bill never uses the word
+"humanoid"<span class="cite"> <a class="cref" href="#src-S62">[S62]</a></span>.</li>
+<li>A Senate bill introduced on 4 June 2026 would set up a national
+commission on robotics<span class="cite"> <a class="cref" href="#src-S63">[S63]</a></span>. It is a proposal, not law.</li>
+<li>The October 2026 proclamation says the US makes fewer robots and
+industrial machines than it uses. It names humanoids among the robots
+that support the military<span class="cite"> <a class="cref" href="#src-S40">[S40]</a></span>. It gives no figure for humanoids.</li>
+</ul>
 <p><strong>Outside estimates of the humanoid robot market.</strong> All
 three come from the publishers' free pages.</p>
-<table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+<div class="tbl"><table class="stack">
+
 <thead>
-<tr>
+<tr class="header">
 <th>Publisher</th>
-<th>Page dated</th>
-<th>2026 figure</th>
+<th class="sh">Page dated</th>
+<th class="n sh">2026 figure</th>
 <th>Forecast</th>
-<th>Growth a year</th>
+<th class="n sh">Growth a year</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Coherent Market Insights [S64]</td>
-<td>30 Mar 2026</td>
-<td>$6.40 billion</td>
-<td>$104.95 billion by 2033</td>
-<td>49.0%</td>
+<tr class="odd">
+<td data-label="Publisher">Coherent Market Insights<span class="cite"> <a class="cref" href="#src-S64">[S64]</a></span></td>
+<td class="dt sh" data-label="Page dated"><span class="nb">30 Mar</span> 2026</td>
+<td class="n sh" data-label="2026 figure">$6.40 billion</td>
+<td data-label="Forecast">$104.95 billion by 2033</td>
+<td class="n sh" data-label="Growth a year">49.0%</td>
 </tr>
-<tr>
-<td>Future Market Insights [S65]</td>
-<td>14 Apr 2026</td>
-<td>$10.69 billion</td>
-<td>$248.90 billion by 2036</td>
-<td>37.0%</td>
+<tr class="even">
+<td data-label="Publisher">Future Market Insights<span class="cite"> <a class="cref" href="#src-S65">[S65]</a></span></td>
+<td class="dt sh" data-label="Page dated"><span class="nb">14 Apr</span> 2026</td>
+<td class="n sh" data-label="2026 figure">$10.69 billion</td>
+<td data-label="Forecast">$248.90 billion by 2036</td>
+<td class="n sh" data-label="Growth a year">37.0%</td>
 </tr>
-<tr>
-<td>Mordor Intelligence [S66]</td>
-<td>19 Jun 2026</td>
-<td>$3.93 billion</td>
-<td>$24.08 billion by 2032</td>
-<td>35.26%</td>
+<tr class="odd">
+<td data-label="Publisher">Mordor Intelligence<span class="cite"> <a class="cref" href="#src-S66">[S66]</a></span></td>
+<td class="dt sh" data-label="Page dated"><span class="nb">19 Jun</span> 2026</td>
+<td class="n sh" data-label="2026 figure">$3.93 billion</td>
+<td data-label="Forecast">$24.08 billion by 2032</td>
+<td class="n sh" data-label="Growth a year">35.26%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>The spread:</strong> for the same year, 2026, the estimates
 run from $3.93 billion to $10.69 billion. The growth rates run from
 35.26% to 49.0% a year. The end years differ, so the forecasts cannot be
 lined up.</p>
 <p><strong>A count, not an estimate:</strong> Reuters reported about
-19,100 humanoids shipped in the first half of 2026 [S53].</p>
+19,100 humanoids shipped in the first half of 2026<span class="cite"> <a class="cref" href="#src-S53">[S53]</a></span>.</p>
 <p><strong>The company's own market claim (company's word):</strong> Mr
 Cardenas said in June 2026 that it has a chance to become "one of the
-biggest companies in the world" [S44]. No market size from the company
-was found.</p>
-<h2 id="rivals-side-by-side">9. Rivals, side by side</h2>
-<p><strong>Who names the company in their filings.</strong> -
-<strong>Agility Robotics</strong>, registration statement filed 16
+biggest companies in the world"<span class="cite"> <a class="cref" href="#src-S44">[S44]</a></span>. No market size from the company
+was found.</p></div>
+</details><details class="sec" id="rivals-side-by-side">
+<summary><h3><span class="hn" aria-hidden="true">9.</span><span class="sealed"><span class="srn">9.</span> Rivals, side by side</span><span class="ui lab" aria-hidden="true">Competitive landscape</span></h3><span class="ui peek">7 companies side by side · Agility, GXO and RoboStrategy name it in filings</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><p><strong>Who names the company in their filings.</strong></p>
+<ul>
+<li><strong>Agility Robotics</strong>, registration statement filed 16
 November 2026: lists it among "well-funded" humanoid companies with
 Boston Dynamics, Tesla, Figure AI and 1X. It warns that failures of
-rivals' robots, this company's included, could hurt its own standing
-[S31]. - <strong>GXO Logistics</strong>, investor slides filed November
-2026: names it as a supplier [S29]. - <strong>RoboStrategy</strong>,
-annual report filed 9 November 2026: holds it, and describes its
-facility and Apollo 3 timing [S11].</p>
+rivals' robots, this company's included, could hurt its own standing<span class="cite">
+<a class="cref" href="#src-S31">[S31]</a></span>.</li>
+<li><strong>GXO Logistics</strong>, investor slides filed November 2026:
+names it as a supplier<span class="cite"> <a class="cref" href="#src-S29">[S29]</a></span>.</li>
+<li><strong>RoboStrategy</strong>, annual report filed 9 November 2026:
+holds it, and describes its facility and Apollo 3 timing<span class="cite"> <a class="cref" href="#src-S11">[S11]</a></span>.</li>
+</ul>
 <p><strong>The table.</strong> Federal awards are for the years the
 federal site gives, as amounts committed to that recipient. "Not read"
 means no award record was reached; it does not mean zero.</p>
-<table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+<div class="tbl"><table class="stack">
+
 <thead>
-<tr>
+<tr class="header">
 <th>Company</th>
 <th>Kind</th>
 <th>Latest value, dated</th>
@@ -875,284 +1087,200 @@ means no award record was reached; it does not mean zero.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>1X Technologies</td>
-<td>Private</td>
-<td>About $6 billion, in reported talks for SoftBank to take a majority,
-26 Aug 2026; not confirmed [S67]</td>
-<td>Not read</td>
-<td>26 Aug 2026: those talks reported [S67]</td>
+<tr class="odd">
+<td data-label="Company">1X Technologies</td>
+<td data-label="Kind">Private</td>
+<td data-label="Latest value, dated">About $6 billion, in reported talks for SoftBank to take a majority,
+26 Aug 2026; not confirmed<span class="cite"> <a class="cref" href="#src-S67">[S67]</a></span></td>
+<td data-label="Federal awards by year">Not read</td>
+<td data-label="One dated milestone">26 Aug 2026: those talks reported<span class="cite"> <a class="cref" href="#src-S67">[S67]</a></span></td>
 </tr>
-<tr>
-<td>Agility Robotics</td>
-<td>Listed (Nasdaq); files accounts</td>
-<td>$3.00 billion market value, 17 Dec 2026 [S42]</td>
-<td>Not read. Its robot is part of an Air Force contract won by Asylon
-[S68]</td>
-<td>3 Dec 2026: Asylon contract announced [S68]</td>
+<tr class="even">
+<td data-label="Company">Agility Robotics</td>
+<td data-label="Kind">Listed (Nasdaq); files accounts</td>
+<td data-label="Latest value, dated">$3.00 billion market value, 17 Dec 2026<span class="cite"> <a class="cref" href="#src-S42">[S42]</a></span></td>
+<td data-label="Federal awards by year">Not read. Its robot is part of an Air Force contract won by Asylon<span class="cite">
+<a class="cref" href="#src-S68">[S68]</a></span></td>
+<td data-label="One dated milestone">3 Dec 2026: Asylon contract announced<span class="cite"> <a class="cref" href="#src-S68">[S68]</a></span></td>
 </tr>
-<tr>
-<td>Apptronik</td>
-<td>Private; files notices only</td>
-<td>$5 billion to over $5.5 billion, 11 Feb 2026 [S1][S2][S3]</td>
-<td>2024: $149,136 [S35]. 2025: $0 [S36]. Latest: $0 [S37]</td>
-<td>12 Nov 2026: GXO letter of intent [S8]</td>
+<tr class="odd">
+<td data-label="Company">Apptronik</td>
+<td data-label="Kind">Private; files notices only</td>
+<td data-label="Latest value, dated">$5 billion to over $5.5 billion, 11 Feb 2026<span class="cite"> <a class="cref" href="#src-S1">[S1]</a><a class="cref" href="#src-S2">[S2]</a><a class="cref" href="#src-S3">[S3]</a></span></td>
+<td data-label="Federal awards by year">2024: $149,136<span class="cite"> <a class="cref" href="#src-S35">[S35]</a></span>. 2025: $0<span class="cite"> <a class="cref" href="#src-S36">[S36]</a></span>. Latest: $0<span class="cite"> <a class="cref" href="#src-S37">[S37]</a></span></td>
+<td data-label="One dated milestone">12 Nov 2026: GXO letter of intent<span class="cite"> <a class="cref" href="#src-S8">[S8]</a></span></td>
 </tr>
-<tr>
-<td>Boston Dynamics</td>
-<td>Private; owned by Hyundai companies and their chair</td>
-<td>$880 million paid for 80% in 2021. July 2026 price for the last
-9.65% not disclosed [S69]</td>
-<td>2024: $135,847 [S70]. 2025: $5.46 million [S71]. 2026: $849,580
-[S72]</td>
-<td>July 2026: became wholly Hyundai-owned [S73]</td>
+<tr class="even">
+<td data-label="Company">Boston Dynamics</td>
+<td data-label="Kind">Private; owned by Hyundai companies and their chair</td>
+<td data-label="Latest value, dated">$880 million paid for 80% in 2021. July 2026 price for the last
+9.65% not disclosed<span class="cite"> <a class="cref" href="#src-S69">[S69]</a></span></td>
+<td data-label="Federal awards by year">2024: $135,847<span class="cite"> <a class="cref" href="#src-S70">[S70]</a></span>. 2025: $5.46 million<span class="cite"> <a class="cref" href="#src-S71">[S71]</a></span>. 2026: $849,580<span class="cite">
+<a class="cref" href="#src-S72">[S72]</a></span></td>
+<td data-label="One dated milestone">July 2026: became wholly Hyundai-owned<span class="cite"> <a class="cref" href="#src-S73">[S73]</a></span></td>
 </tr>
-<tr>
-<td>Figure AI</td>
-<td>Private; no accounts filed</td>
-<td>$39 billion including new money, 16 Sep 2025 (company's word) [S74].
-A resale platform implied $69.53 billion on 17 Dec 2026 [S75]</td>
-<td>Not read</td>
-<td>16 Sep 2025: Series C announced [S74]</td>
+<tr class="odd">
+<td data-label="Company">Figure AI</td>
+<td data-label="Kind">Private; no accounts filed</td>
+<td data-label="Latest value, dated">$39 billion including new money, 16 Sep 2025 (company's word)<span class="cite"> <a class="cref" href="#src-S74">[S74]</a></span>.
+A resale platform implied $69.53 billion on 17 Dec 2026<span class="cite"> <a class="cref" href="#src-S75">[S75]</a></span></td>
+<td data-label="Federal awards by year">Not read</td>
+<td data-label="One dated milestone">16 Sep 2025: Series C announced<span class="cite"> <a class="cref" href="#src-S74">[S74]</a></span></td>
 </tr>
-<tr>
-<td>Tesla</td>
-<td>Listed (Nasdaq); files accounts</td>
-<td>$1.49 trillion market value, 17 Dec 2026, for the whole company
-[S76]</td>
-<td>Not read</td>
-<td>21 Oct 2026: said early production of its Optimus robot had begun in
-Fremont [S77]</td>
+<tr class="even">
+<td data-label="Company">Tesla</td>
+<td data-label="Kind">Listed (Nasdaq); files accounts</td>
+<td data-label="Latest value, dated">$1.49 trillion market value, 17 Dec 2026, for the whole company<span class="cite">
+<a class="cref" href="#src-S76">[S76]</a></span></td>
+<td data-label="Federal awards by year">Not read</td>
+<td data-label="One dated milestone">21 Oct 2026: said early production of its Optimus robot had begun in
+Fremont<span class="cite"> <a class="cref" href="#src-S77">[S77]</a></span></td>
 </tr>
-<tr>
-<td>Unitree</td>
-<td>Listed (Shanghai); files accounts in China</td>
-<td>302.54 billion yuan market value, 17 Dec 2026 [S78]</td>
-<td>Not read</td>
-<td>19 Aug 2026: first day of trading [S79]</td>
+<tr class="odd">
+<td data-label="Company">Unitree</td>
+<td data-label="Kind">Listed (Shanghai); files accounts in China</td>
+<td data-label="Latest value, dated">302.54 billion yuan market value, 17 Dec 2026<span class="cite"> <a class="cref" href="#src-S78">[S78]</a></span></td>
+<td data-label="Federal awards by year">Not read</td>
+<td data-label="One dated milestone">19 Aug 2026: first day of trading<span class="cite"> <a class="cref" href="#src-S79">[S79]</a></span></td>
 </tr>
 </tbody>
-</table>
-<p>Notes on the rows: - <strong>Boston Dynamics</strong> won a
-government contract in 2012 to build humanoids for the defense research
-agency's robotics challenge. $18.97 million was obligated [S80]. It
-plans for its Atlas robots to assemble car parts at Hyundai plants by
-2030 [S73]. - <strong>Tesla's</strong> 2025 annual report says it had
-"yet to commercialize" its robots [S81]. - <strong>Unitree</strong>
-reported 2025 revenue of 1.7 billion yuan, 52% of it from humanoids
-[S79].</p>
-<h2 id="sources">10. Sources</h2>
-<p>S1
-https://techcrunch.com/2026/02/11/humanoid-robot-startup-apptronik-has-now-raised-935m-at-a-5b-valuation/
-| pinned 2026-12-16T18:08:27Z | sha256 25205c0a | press (TechCrunch, 11
-Feb 2026) S2
-https://www.bloomberg.com/news/articles/2026-02-11/apptronik-raises-520-million-in-new-funding-to-build-more-humanoids
-| pinned 2026-12-16T17:02:31Z | sha256 f057a238 | press (Bloomberg, 11
-Feb 2026) S3
-https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html
-| pinned 2026-12-16T17:00:36Z | sha256 36be8a16 | press (CNBC, 11 Feb
-2026) S4
-https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a
-| pinned 2026-12-16T17:01:18Z | sha256 9ae1d463 | the company's word S5
-https://www.sec.gov/Archives/edgar/data/1918029/000191802925000006/primary_doc.xml
-| pinned 2026-12-16T16:59:24Z | sha256 a4720b57 | SEC filing S6
-https://stockanalysis.com/private/apptronik/ | pinned
-2026-12-16T18:08:20Z | sha256 c2632771 | press (data site, showing a
-resale marketplace's price) S7
-https://www.nasdaqprivatemarket.com/company/apptronik/ | pinned
-2026-12-16T18:08:23Z | sha256 fd901be1 | press (resale platform's
-estimate, 1 Dec 2026) S8
-https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment
-| pinned 2026-12-16T17:01:21Z | sha256 584b6f6d | the company's word
-(joint release with GXO) S9
-https://spectrum.ieee.org/apptronik-apollo-humanoid-robot | pinned
-2026-12-16T17:03:07Z | sha256 b7136d81 | press (IEEE Spectrum, 2023) S10
-https://techcrunch.com/2025/02/25/apptroniks-humanoid-robots-take-the-first-steps-toward-building-themselves/
-| pinned 2026-12-17T17:22:34Z | sha256 0c432142 | press (TechCrunch, 25
-Feb 2025), relaying the company's word S11
-https://www.sec.gov/Archives/edgar/data/2081119/000121390026117595/ea0307908-01_ncsr.htm
-| pinned 2026-12-16T17:01:48Z | sha256 0c7ce4f5 | fund filing S12
-https://www.klgates.com/thought-leadership/FCC-Adds-Foreign-Produced-Advanced-Robotic-Devices-to-the-Covered-List-Five-Things-to-Know-8-3-2026
-| pinned 2026-12-17T17:20:43Z | sha256 8836dac0 | law firm summary
-(K&amp;L Gates, 3 Aug 2026) S13
-https://www.sidley.com/en/insights/newsupdates/2026/08/fcc-adds-all-foreign-produced-advanced-robotic-devices-to-the-covered-list
-| pinned 2026-12-17T17:20:47Z | sha256 986f777b | law firm summary
-(Sidley, Aug 2026) S14
-https://www.sec.gov/Archives/edgar/data/832566/000094040026047250/primary_doc.xml
-| pinned 2026-12-16T17:00:14Z | sha256 671dd688 | fund filing S15
-https://www.sec.gov/Archives/edgar/data/1905088/000094040026036464/primary_doc.xml
-| pinned 2026-12-16T17:00:04Z | sha256 454b138d | fund filing S16
-https://apptronik.com/company/leadership | pinned 2026-12-17T17:16:14Z |
-sha256 72048000 | the company's word S17
-https://www.sec.gov/Archives/edgar/cik-lookup-data.txt | pinned
-2026-12-16T16:50:27Z | sha256 24258efa | government record (SEC filer
-name list) S18 https://data.sec.gov/submissions/CIK0001918029.json |
-pinned 2026-12-16T16:58:54Z | sha256 8af0ac8b | SEC filing (submissions
-record) S19
-https://www.sec.gov/Archives/edgar/data/1918029/000191802925000004/primary_doc.xml
-| pinned 2026-12-16T16:59:34Z | sha256 585a7e7d | SEC filing S20
-https://www.sec.gov/Archives/edgar/data/1918029/000191802925000002/primary_doc.xml
-| pinned 2026-12-16T16:59:44Z | sha256 2b2d8aa4 | SEC filing S21
-https://www.sec.gov/Archives/edgar/data/1918029/000191802923000002/primary_doc.xml
-| pinned 2026-12-17T17:16:18Z | sha256 42b4cc29 | SEC filing S22
-https://www.sec.gov/Archives/edgar/data/1918029/000191802922000002/primary_doc.xml
-| pinned 2026-12-17T17:16:30Z | sha256 41fb451d | SEC filing S23
-https://www.law.cornell.edu/cfr/text/17/230.503 | pinned
-2026-12-16T17:03:43Z | sha256 ec422c75 | government record (SEC Rule
-503, as published by Cornell) S24
-https://www.sec.gov/Archives/edgar/data/2081119/000089418926030076/primary_doc.xml
-| pinned 2026-12-17T17:24:02Z | sha256 2d321b8f | fund filing (amended)
-S25
-https://www.sec.gov/Archives/edgar/data/2081119/000089418926030057/primary_doc.xml
-| pinned 2026-12-16T16:59:54Z | sha256 16c380c0 | fund filing (first
-version) S26
-https://www.sec.gov/Archives/edgar/data/2081119/000089418926021712/primary_doc.xml
-| pinned 2026-12-17T17:24:12Z | sha256 3fc01e7f | fund filing S27
-https://www.sec.gov/Archives/edgar/data/1905088/000094040026025087/primary_doc.xml
-| pinned 2026-12-17T17:23:19Z | sha256 f4363dc8 | fund filing S28
-https://www.sec.gov/Archives/edgar/data/2081119/000121390026129349/ea0315458-01_497ad.htm
-| pinned 2026-12-17T17:20:51Z | sha256 afddddb9 | fund filing
-(advertising material, 14 Dec 2026) S29
-https://www.sec.gov/Archives/edgar/data/1852244/000185224426000058/gxo2026investordaypresen.htm
-| pinned 2026-12-16T17:01:27Z | sha256 b0bfb7c8 | SEC filing S30
-https://www.sec.gov/Archives/edgar/data/1852244/000185224426000055/gxo-20260930.htm
-| pinned 2026-12-16T17:01:38Z | sha256 fd6872d7 | SEC filing S31
-https://www.sec.gov/Archives/edgar/data/2074973/000121390026120832/ea0312345-s1a1_agility.htm
-| pinned 2026-12-16T17:03:04Z | sha256 f6ea7ebb | SEC filing S32
-https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=all
-| pinned 2026-12-16T17:02:16Z | sha256 a96cade2 | government record S33
-https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2022
-| pinned 2026-12-17T17:18:58Z | sha256 63e8aded | government record S34
-https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2023
-| pinned 2026-12-17T17:19:02Z | sha256 f9d1fe9e | government record S35
-https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2024
-| pinned 2026-12-17T17:16:57Z | sha256 9f1e4e8b | government record S36
-https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2025
-| pinned 2026-12-17T17:16:59Z | sha256 45047cec | government record S37
-https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=latest
-| pinned 2026-12-16T17:02:26Z | sha256 60ae70d7 | government record S38
-https://api.usaspending.gov/api/v2/awards/CONT_AWD_80NSSC22CA190_8000_-NONE-<em>-NONE-/
-| pinned 2026-12-16T17:00:41Z | sha256 5b2c1203 | government record S39
-https://www.nasa.gov/centers-and-facilities/johnson/nasa-experience-enables-advance-of-small-businesss-humanoid-robot/
-| pinned 2026-12-17T17:19:49Z | sha256 91f2cfe7 | government record
-(NASA) S40
-https://www.whitehouse.gov/presidential-actions/2026/10/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united-states/
-| pinned 2026-12-17T17:19:48Z | sha256 ef8bf85a | government record
-(proclamation, 28 Oct 2026) S41
-https://data.sec.gov/submissions/CIK0002074973.json | pinned
-2026-12-16T18:06:08Z | sha256 765fee5b | SEC filing (submissions record)
-S42 https://stockanalysis.com/stocks/aglt/market-cap/ | pinned
-2026-12-17T17:17:03Z | sha256 4710ee1c | press (market data site, 17 Dec
-2026) S43
-https://www.robotics247.com/article/gxo-apptronik-scale-humanoid-robot-deployments-as-partnership-expands
-| pinned 2026-12-16T18:05:25Z | sha256 54535b7c | press (Robotics 24/7,
-Nov 2026), relaying the company's word S44
-https://johnkoetsier.com/apptronik-ceo-on-apollo-3-robot-park-and-google-deepmind/
-| pinned 2026-12-16T17:03:11Z | sha256 8aeaa8ef | press (interview
-transcript, 30 Jun 2026), quoting the company's word S45
-https://apptronik.com/news-collection/apptronik-and-jabil-collaborate-to-scale-production
-| pinned 2026-12-16T17:01:27Z | sha256 4f32cfeb | the company's word S46
-https://www.humanoidsdaily.com/news/apptronik-cardenas-us-humanoid-parts-shortage
-| pinned 2026-12-16T18:05:16Z | sha256 27bbfd86 | press (Humanoids
-Daily, Sep 2026), quoting the company's word S47
-https://apptronik.com/news-collection/apptronik-accelerates-commercialization-with-key-executive-hires
-| pinned 2026-12-16T18:05:31Z | sha256 91753c14 | the company's word S48
-https://www.techtimes.com/articles/330432/20261111/gemini-robotics-25-reports-96-success-sorting-mercedes-car-parts-publishes-no-trial-count.htm
-| pinned 2026-12-16T18:05:35Z | sha256 6a0259a0 | press (TechTimes, 11
-Nov 2026) S49
-https://bostondynamics.com/blog/boston-dynamics-google-deepmind-form-new-ai-partnership/
-| pinned 2026-12-16T18:06:03Z | sha256 541731ea | the rival's word S50
-https://exa.ai/exapedia/apptronik-funding | pinned 2026-12-16T17:00:44Z
-| sha256 2fca644f | press (data aggregator; not relied on) S51
-https://apptronik.com/company/press-releases | pinned
-2026-12-16T17:00:39Z | sha256 4f522c62 | the company's word (its list of
-releases) S52
-https://dealroom.co/news/130759-apptronik-raises-4-2m-secondary-investment-with-aegis-capital-as-placeme/
-| pinned 2026-12-16T18:08:25Z | sha256 e42c1d20 | press (Dealroom, 1 Jun
-2026) S53
-https://www.thedailystar.net/news/technology/news/unitree-shares-surge-sixfold-shanghai-debut-valuing-robot-maker-50-billion-4251481
-| pinned 2026-12-16T18:05:59Z | sha256 d6267bd3 | press (Reuters in The
-Daily Star, 19 Aug 2026) S54
-https://thedailytexan.com/2018/09/14/ut-alumni-lead-humanoid-robotics-company-apptronik/
-| pinned 2026-12-17T17:16:36Z | sha256 de7e9021 | press (The Daily
-Texan, 14 Sep 2018) S55
-https://patents.google.com/patent/US11691269B2/en | pinned
-2026-12-17T17:21:51Z | sha256 80c80b56 | patent record (as shown by
-Google Patents) S56
-https://techcrunch.com/2025/02/13/apptronik-raises-350m-to-build-humanoid-robots-with-help-from-google/
-| pinned 2026-12-16T18:05:05Z | sha256 f7919551 | press (TechCrunch, 13
-Feb 2025), quoting the company's word S57
-https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work
-| pinned 2026-12-16T17:01:24Z | sha256 a10467c9 | the company's word S58
-https://apptronik.com/news-collection/apptronik-announces-creation-of-elevate-robotics
-| pinned 2026-12-16T18:05:35Z | sha256 26255b7b | the company's word S59
-https://apptronik.com/news-collection/apptronik-raises-350-million-in-series-a-funding
-| pinned 2026-12-17T17:22:38Z | sha256 5b37fd9c | the company's word S60
-https://b.capital/team/howard-morgan/ | pinned 2026-12-17T17:22:37Z |
-sha256 73266b40 | the investor's word S61
-https://apptronik.com/news-collection/apptronik-closes-additional-series-a-funding
-| pinned 2026-12-17T17:22:41Z | sha256 8db18577 | the company's word S62
-https://www.congress.gov/119/crpt/hrpt715/CRPT-119hrpt715.htm | pinned
-2026-12-17T17:11:51Z | sha256 9e66c22b | government record (House Report
-119-715) S63
-https://www.govinfo.gov/content/pkg/BILLS-119s4686is/html/BILLS-119s4686is.htm
-| pinned 2026-12-17T17:19:52Z | sha256 b209831d | government record
-(Senate bill 4686) S64
-https://www.coherentmarketinsights.com/industry-reports/humanoid-robot-market
-| pinned 2026-12-17T17:16:42Z | sha256 42f507c0 | outside estimate
-(Coherent Market Insights) S65
-https://www.futuremarketinsights.com/reports/humanoid-robot-market |
-pinned 2026-12-17T17:16:51Z | sha256 e5fda289 | outside estimate (Future
-Market Insights) S66
-https://www.mordorintelligence.com/industry-reports/humanoids-market |
-pinned 2026-12-17T17:16:40Z | sha256 e4ab33c9 | outside estimate (Mordor
-Intelligence) S67
-https://www.thestar.com.my/tech/tech-news/2026/08/27/softbank-in-talks-to-buy-stake-in-1x-at-6-billion-valuation-the-information-reports
-| pinned 2026-12-17T17:20:37Z | sha256 108b4a4d | press (Reuters in The
-Star, 27 Aug 2026) S68
-https://www.prnewswire.com/news-releases/asylon-robotics-wins-multi-million-dollar-us-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections-302957365.html
-| pinned 2026-12-17T17:20:02Z | sha256 1a91051c | the rivals' word
-(joint release) S69 https://www.koreaherald.com/article/10811183 |
-pinned 2026-12-17T17:21:47Z | sha256 326dd405 | press (The Korea Herald,
-Jul 2026) S70
-https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2024
-| pinned 2026-12-17T17:22:17Z | sha256 70cc6d34 | government record S71
-https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2025
-| pinned 2026-12-17T17:22:23Z | sha256 ce7f3b27 | government record S72
-https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2026
-| pinned 2026-12-17T17:22:29Z | sha256 baef1137 | government record S73
-https://www.manufacturingdive.com/news/boston-dynamics-begins-robotics-testing-hyundai-atlas-humanoid/831000/
-| pinned 2026-12-16T18:07:17Z | sha256 608885e5 | press (Manufacturing
-Dive, 2026) S74 https://www.figure.ai/news/series-c | pinned
-2026-12-16T18:05:44Z | sha256 0b4241bb | the rival's word S75
-https://stockanalysis.com/private/figure-ai/valuation/ | pinned
-2026-12-17T17:20:03Z | sha256 7bac3333 | press (data site, showing a
-resale marketplace's price) S76
-https://stockanalysis.com/stocks/tsla/market-cap/ | pinned
-2026-12-17T17:17:55Z | sha256 cdc25be7 | press (market data site, 17 Dec
-2026) S77
-https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/
-| pinned 2026-12-16T18:05:48Z | sha256 ee4d2db2 | press (call
-transcript, 21 Oct 2026), quoting the rival's word S78
-https://stockanalysis.com/quote/sha/688836/market-cap/ | pinned
-2026-12-17T17:20:47Z | sha256 ef0f4159 | press (market data site, 17 Dec
-2026) S79
-https://www.caixinglobal.com/2026-08-20/five-things-to-know-about-chinas-humanoid-robot-poster-child-102476126.html
-| pinned 2026-12-17T17:20:51Z | sha256 cc61e3b6 | press (Caixin, 20 Aug
-2026) S80
-https://api.usaspending.gov/api/v2/awards/CONT_AWD_HR001112C0106_9700</em>-NONE-_-NONE-/
-| pinned 2026-12-17T17:21:41Z | sha256 3bf8baa3 | government record S81
-https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm
-| pinned 2026-12-17T17:21:58Z | sha256 ec2af5ef | SEC filing S82
-https://docs.fcc.gov/public/attachments/DOC-423682A1.txt | unfetched
-(robots unread) S83
-https://www.therobotreport.com/apptroniks-new-cpo-chu-hire-major-step-right-direction/
-| unfetched (HTTP 403) S84
-https://www.fortunebusinessinsights.com/humanoid-robots-market-110188 |
-unfetched (robots unread) S85 https://forgeglobal.com/apptronik_ipo/ |
-unfetched (robots unread)</p>
-<div class="crs-legal" style="font:13px/1.5 system-ui,sans-serif;color:#5b6475;border-top:1px solid #d5dae3;margin-top:32px;padding-top:12px">CRS, the Conviction Research System. Research on public records. Not investment advice. Nothing on this page is an offer of any security or service. Films play from YouTube and DVIDS, not from this site.</div>
-</div>
+</table></div>
+<p>Notes on the rows:</p>
+<ul>
+<li><strong>Boston Dynamics</strong> won a government contract in 2012
+to build humanoids for the defense research agency's robotics challenge.
+$18.97 million was obligated<span class="cite"> <a class="cref" href="#src-S80">[S80]</a></span>. It plans for its Atlas robots to
+assemble car parts at Hyundai plants by 2030<span class="cite"> <a class="cref" href="#src-S73">[S73]</a></span>.</li>
+<li><strong>Tesla's</strong> 2025 annual report says it had "yet to
+commercialize" its robots<span class="cite"> <a class="cref" href="#src-S81">[S81]</a></span>.</li>
+<li><strong>Unitree</strong> reported 2025 revenue of 1.7 billion yuan,
+52% of it from humanoids<span class="cite"> <a class="cref" href="#src-S79">[S79]</a></span>.</li>
+</ul></div>
+</details><details class="sec srcsec" id="sources">
+<summary><h3><span class="hn" aria-hidden="true">10.</span><span class="sealed"><span class="srn">10.</span> Sources</span><span class="ui lab" aria-hidden="true">Sources</span></h3><span class="ui peek">85 sources, each with the date it was read</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="secbody"><ol class="sources"><li id="src-S1"><span class="sn">S1</span> <a class="surl" href="https://techcrunch.com/2026/02/11/humanoid-robot-startup-apptronik-has-now-raised-935m-at-a-5b-valuation/" title="https://techcrunch.com/2026/02/11/humanoid-robot-startup-apptronik-has-now-raised-935m-at-a-5b-valuation/" target="_blank" rel="noopener">https://techcrunch.com/2026/02/11/humanoid-robot-startup-apptronik-has-now-raised-935m-at-a-5b-valuation/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:08:27Z</span><span class="spipe"> | </span><span class="sinfo">sha256 25205c0a</span></span><span class="spipe"> | </span><span class="skind">press (TechCrunch, 11 Feb 2026)</span></li><li id="src-S2"><span class="sn">S2</span> <a class="surl" href="https://www.bloomberg.com/news/articles/2026-02-11/apptronik-raises-520-million-in-new-funding-to-build-more-humanoids" title="https://www.bloomberg.com/news/articles/2026-02-11/apptronik-raises-520-million-in-new-funding-to-build-more-humanoids" target="_blank" rel="noopener">https://www.bloomberg.com/news/articles/2026-02-11/apptronik-raises-520-million-in-new-funding-to-build-more-humanoids</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:02:31Z</span><span class="spipe"> | </span><span class="sinfo">sha256 f057a238</span></span><span class="spipe"> | </span><span class="skind">press (Bloomberg, 11 Feb 2026)</span></li><li id="src-S3"><span class="sn">S3</span> <a class="surl" href="https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html" title="https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html" target="_blank" rel="noopener">https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:00:36Z</span><span class="spipe"> | </span><span class="sinfo">sha256 36be8a16</span></span><span class="spipe"> | </span><span class="skind">press (CNBC, 11 Feb 2026)</span></li><li id="src-S4"><span class="sn">S4</span> <a class="surl" href="https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a" title="https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a" target="_blank" rel="noopener">https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:01:18Z</span><span class="spipe"> | </span><span class="sinfo">sha256 9ae1d463</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S5"><span class="sn">S5</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1918029/000191802925000006/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1918029/000191802925000006/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1918029/000191802925000006/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:59:24Z</span><span class="spipe"> | </span><span class="sinfo">sha256 a4720b57</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S6"><span class="sn">S6</span> <a class="surl" href="https://stockanalysis.com/private/apptronik/" title="https://stockanalysis.com/private/apptronik/" target="_blank" rel="noopener">https://stockanalysis.com/private/apptronik/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:08:20Z</span><span class="spipe"> | </span><span class="sinfo">sha256 c2632771</span></span><span class="spipe"> | </span><span class="skind">press (data site, showing a resale marketplace&#x27;s price)</span></li><li id="src-S7"><span class="sn">S7</span> <a class="surl" href="https://www.nasdaqprivatemarket.com/company/apptronik/" title="https://www.nasdaqprivatemarket.com/company/apptronik/" target="_blank" rel="noopener">https://www.nasdaqprivatemarket.com/company/apptronik/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:08:23Z</span><span class="spipe"> | </span><span class="sinfo">sha256 fd901be1</span></span><span class="spipe"> | </span><span class="skind">press (resale platform&#x27;s estimate, 1 Dec 2026)</span></li><li id="src-S8"><span class="sn">S8</span> <a class="surl" href="https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment" title="https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment" target="_blank" rel="noopener">https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:01:21Z</span><span class="spipe"> | </span><span class="sinfo">sha256 584b6f6d</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word (joint release with GXO)</span></li><li id="src-S9"><span class="sn">S9</span> <a class="surl" href="https://spectrum.ieee.org/apptronik-apollo-humanoid-robot" title="https://spectrum.ieee.org/apptronik-apollo-humanoid-robot" target="_blank" rel="noopener">https://spectrum.ieee.org/apptronik-apollo-humanoid-robot</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:03:07Z</span><span class="spipe"> | </span><span class="sinfo">sha256 b7136d81</span></span><span class="spipe"> | </span><span class="skind">press (IEEE Spectrum, 2023)</span></li><li id="src-S10"><span class="sn">S10</span> <a class="surl" href="https://techcrunch.com/2025/02/25/apptroniks-humanoid-robots-take-the-first-steps-toward-building-themselves/" title="https://techcrunch.com/2025/02/25/apptroniks-humanoid-robots-take-the-first-steps-toward-building-themselves/" target="_blank" rel="noopener">https://techcrunch.com/2025/02/25/apptroniks-humanoid-robots-take-the-first-steps-toward-building-themselves/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:22:34Z</span><span class="spipe"> | </span><span class="sinfo">sha256 0c432142</span></span><span class="spipe"> | </span><span class="skind">press (TechCrunch, 25 Feb 2025), relaying the company&#x27;s word</span></li><li id="src-S11"><span class="sn">S11</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/2081119/000121390026117595/ea0307908-01_ncsr.htm" title="https://www.sec.gov/Archives/edgar/data/2081119/000121390026117595/ea0307908-01_ncsr.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/2081119/000121390026117595/ea0307908-01_ncsr.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:01:48Z</span><span class="spipe"> | </span><span class="sinfo">sha256 0c7ce4f5</span></span><span class="spipe"> | </span><span class="skind">fund filing</span></li><li id="src-S12"><span class="sn">S12</span> <a class="surl" href="https://www.klgates.com/thought-leadership/FCC-Adds-Foreign-Produced-Advanced-Robotic-Devices-to-the-Covered-List-Five-Things-to-Know-8-3-2026" title="https://www.klgates.com/thought-leadership/FCC-Adds-Foreign-Produced-Advanced-Robotic-Devices-to-the-Covered-List-Five-Things-to-Know-8-3-2026" target="_blank" rel="noopener">https://www.klgates.com/thought-leadership/FCC-Adds-Foreign-Produced-Advanced-Robotic-Devices-to-the-Covered-List-Five-Things-to-Know-8-3-2026</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:20:43Z</span><span class="spipe"> | </span><span class="sinfo">sha256 8836dac0</span></span><span class="spipe"> | </span><span class="skind">law firm summary (K&amp;L Gates, 3 Aug 2026)</span></li><li id="src-S13"><span class="sn">S13</span> <a class="surl" href="https://www.sidley.com/en/insights/newsupdates/2026/08/fcc-adds-all-foreign-produced-advanced-robotic-devices-to-the-covered-list" title="https://www.sidley.com/en/insights/newsupdates/2026/08/fcc-adds-all-foreign-produced-advanced-robotic-devices-to-the-covered-list" target="_blank" rel="noopener">https://www.sidley.com/en/insights/newsupdates/2026/08/fcc-adds-all-foreign-produced-advanced-robotic-devices-to-the-covered-list</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:20:47Z</span><span class="spipe"> | </span><span class="sinfo">sha256 986f777b</span></span><span class="spipe"> | </span><span class="skind">law firm summary (Sidley, Aug 2026)</span></li><li id="src-S14"><span class="sn">S14</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/832566/000094040026047250/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/832566/000094040026047250/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/832566/000094040026047250/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:00:14Z</span><span class="spipe"> | </span><span class="sinfo">sha256 671dd688</span></span><span class="spipe"> | </span><span class="skind">fund filing</span></li><li id="src-S15"><span class="sn">S15</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1905088/000094040026036464/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1905088/000094040026036464/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1905088/000094040026036464/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:00:04Z</span><span class="spipe"> | </span><span class="sinfo">sha256 454b138d</span></span><span class="spipe"> | </span><span class="skind">fund filing</span></li><li id="src-S16"><span class="sn">S16</span> <a class="surl" href="https://apptronik.com/company/leadership" title="https://apptronik.com/company/leadership" target="_blank" rel="noopener">https://apptronik.com/company/leadership</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:16:14Z</span><span class="spipe"> | </span><span class="sinfo">sha256 72048000</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S17"><span class="sn">S17</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/cik-lookup-data.txt" title="https://www.sec.gov/Archives/edgar/cik-lookup-data.txt" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/cik-lookup-data.txt</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:50:27Z</span><span class="spipe"> | </span><span class="sinfo">sha256 24258efa</span></span><span class="spipe"> | </span><span class="skind">government record (SEC filer name list)</span></li><li id="src-S18"><span class="sn">S18</span> <a class="surl" href="https://data.sec.gov/submissions/CIK0001918029.json" title="https://data.sec.gov/submissions/CIK0001918029.json" target="_blank" rel="noopener">https://data.sec.gov/submissions/CIK0001918029.json</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:58:54Z</span><span class="spipe"> | </span><span class="sinfo">sha256 8af0ac8b</span></span><span class="spipe"> | </span><span class="skind">SEC filing (submissions record)</span></li><li id="src-S19"><span class="sn">S19</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1918029/000191802925000004/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1918029/000191802925000004/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1918029/000191802925000004/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:59:34Z</span><span class="spipe"> | </span><span class="sinfo">sha256 585a7e7d</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S20"><span class="sn">S20</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1918029/000191802925000002/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1918029/000191802925000002/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1918029/000191802925000002/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:59:44Z</span><span class="spipe"> | </span><span class="sinfo">sha256 2b2d8aa4</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S21"><span class="sn">S21</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1918029/000191802923000002/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1918029/000191802923000002/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1918029/000191802923000002/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:16:18Z</span><span class="spipe"> | </span><span class="sinfo">sha256 42b4cc29</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S22"><span class="sn">S22</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1918029/000191802922000002/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1918029/000191802922000002/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1918029/000191802922000002/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:16:30Z</span><span class="spipe"> | </span><span class="sinfo">sha256 41fb451d</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S23"><span class="sn">S23</span> <a class="surl" href="https://www.law.cornell.edu/cfr/text/17/230.503" title="https://www.law.cornell.edu/cfr/text/17/230.503" target="_blank" rel="noopener">https://www.law.cornell.edu/cfr/text/17/230.503</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:03:43Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ec422c75</span></span><span class="spipe"> | </span><span class="skind">government record (SEC Rule 503, as published by Cornell)</span></li><li id="src-S24"><span class="sn">S24</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/2081119/000089418926030076/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/2081119/000089418926030076/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/2081119/000089418926030076/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:24:02Z</span><span class="spipe"> | </span><span class="sinfo">sha256 2d321b8f</span></span><span class="spipe"> | </span><span class="skind">fund filing (amended)</span></li><li id="src-S25"><span class="sn">S25</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/2081119/000089418926030057/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/2081119/000089418926030057/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/2081119/000089418926030057/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T16:59:54Z</span><span class="spipe"> | </span><span class="sinfo">sha256 16c380c0</span></span><span class="spipe"> | </span><span class="skind">fund filing (first version)</span></li><li id="src-S26"><span class="sn">S26</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/2081119/000089418926021712/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/2081119/000089418926021712/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/2081119/000089418926021712/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:24:12Z</span><span class="spipe"> | </span><span class="sinfo">sha256 3fc01e7f</span></span><span class="spipe"> | </span><span class="skind">fund filing</span></li><li id="src-S27"><span class="sn">S27</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1905088/000094040026025087/primary_doc.xml" title="https://www.sec.gov/Archives/edgar/data/1905088/000094040026025087/primary_doc.xml" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1905088/000094040026025087/primary_doc.xml</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:23:19Z</span><span class="spipe"> | </span><span class="sinfo">sha256 f4363dc8</span></span><span class="spipe"> | </span><span class="skind">fund filing</span></li><li id="src-S28"><span class="sn">S28</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/2081119/000121390026129349/ea0315458-01_497ad.htm" title="https://www.sec.gov/Archives/edgar/data/2081119/000121390026129349/ea0315458-01_497ad.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/2081119/000121390026129349/ea0315458-01_497ad.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:20:51Z</span><span class="spipe"> | </span><span class="sinfo">sha256 afddddb9</span></span><span class="spipe"> | </span><span class="skind">fund filing (advertising material, 14 Dec 2026)</span></li><li id="src-S29"><span class="sn">S29</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1852244/000185224426000058/gxo2026investordaypresen.htm" title="https://www.sec.gov/Archives/edgar/data/1852244/000185224426000058/gxo2026investordaypresen.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1852244/000185224426000058/gxo2026investordaypresen.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:01:27Z</span><span class="spipe"> | </span><span class="sinfo">sha256 b0bfb7c8</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S30"><span class="sn">S30</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1852244/000185224426000055/gxo-20260930.htm" title="https://www.sec.gov/Archives/edgar/data/1852244/000185224426000055/gxo-20260930.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1852244/000185224426000055/gxo-20260930.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:01:38Z</span><span class="spipe"> | </span><span class="sinfo">sha256 fd6872d7</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S31"><span class="sn">S31</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/2074973/000121390026120832/ea0312345-s1a1_agility.htm" title="https://www.sec.gov/Archives/edgar/data/2074973/000121390026120832/ea0312345-s1a1_agility.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/2074973/000121390026120832/ea0312345-s1a1_agility.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:03:04Z</span><span class="spipe"> | </span><span class="sinfo">sha256 f6ea7ebb</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S32"><span class="sn">S32</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=all" title="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=all" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=all</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:02:16Z</span><span class="spipe"> | </span><span class="sinfo">sha256 a96cade2</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S33"><span class="sn">S33</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2022" title="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2022" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2022</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:18:58Z</span><span class="spipe"> | </span><span class="sinfo">sha256 63e8aded</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S34"><span class="sn">S34</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2023" title="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2023" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2023</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:19:02Z</span><span class="spipe"> | </span><span class="sinfo">sha256 f9d1fe9e</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S35"><span class="sn">S35</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2024" title="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2024" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2024</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:16:57Z</span><span class="spipe"> | </span><span class="sinfo">sha256 9f1e4e8b</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S36"><span class="sn">S36</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2025" title="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2025" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=2025</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:16:59Z</span><span class="spipe"> | </span><span class="sinfo">sha256 45047cec</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S37"><span class="sn">S37</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=latest" title="https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=latest" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/b3df2804-62a5-55c2-c52e-014ee49bcd3d-C/?year=latest</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:02:26Z</span><span class="spipe"> | </span><span class="sinfo">sha256 60ae70d7</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S38"><span class="sn">S38</span> <a class="surl" href="https://api.usaspending.gov/api/v2/awards/CONT_AWD_80NSSC22CA190_8000_-NONE-_-NONE-/" title="https://api.usaspending.gov/api/v2/awards/CONT_AWD_80NSSC22CA190_8000_-NONE-_-NONE-/" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/awards/CONT_AWD_80NSSC22CA190_8000_-NONE-_-NONE-/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:00:41Z</span><span class="spipe"> | </span><span class="sinfo">sha256 5b2c1203</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S39"><span class="sn">S39</span> <a class="surl" href="https://www.nasa.gov/centers-and-facilities/johnson/nasa-experience-enables-advance-of-small-businesss-humanoid-robot/" title="https://www.nasa.gov/centers-and-facilities/johnson/nasa-experience-enables-advance-of-small-businesss-humanoid-robot/" target="_blank" rel="noopener">https://www.nasa.gov/centers-and-facilities/johnson/nasa-experience-enables-advance-of-small-businesss-humanoid-robot/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:19:49Z</span><span class="spipe"> | </span><span class="sinfo">sha256 91f2cfe7</span></span><span class="spipe"> | </span><span class="skind">government record (NASA)</span></li><li id="src-S40"><span class="sn">S40</span> <a class="surl" href="https://www.whitehouse.gov/presidential-actions/2026/10/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united-states/" title="https://www.whitehouse.gov/presidential-actions/2026/10/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united-states/" target="_blank" rel="noopener">https://www.whitehouse.gov/presidential-actions/2026/10/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united-states/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:19:48Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ef8bf85a</span></span><span class="spipe"> | </span><span class="skind">government record (proclamation, 28 Oct 2026)</span></li><li id="src-S41"><span class="sn">S41</span> <a class="surl" href="https://data.sec.gov/submissions/CIK0002074973.json" title="https://data.sec.gov/submissions/CIK0002074973.json" target="_blank" rel="noopener">https://data.sec.gov/submissions/CIK0002074973.json</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:06:08Z</span><span class="spipe"> | </span><span class="sinfo">sha256 765fee5b</span></span><span class="spipe"> | </span><span class="skind">SEC filing (submissions record)</span></li><li id="src-S42"><span class="sn">S42</span> <a class="surl" href="https://stockanalysis.com/stocks/aglt/market-cap/" title="https://stockanalysis.com/stocks/aglt/market-cap/" target="_blank" rel="noopener">https://stockanalysis.com/stocks/aglt/market-cap/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:17:03Z</span><span class="spipe"> | </span><span class="sinfo">sha256 4710ee1c</span></span><span class="spipe"> | </span><span class="skind">press (market data site, 17 Dec 2026)</span></li><li id="src-S43"><span class="sn">S43</span> <a class="surl" href="https://www.robotics247.com/article/gxo-apptronik-scale-humanoid-robot-deployments-as-partnership-expands" title="https://www.robotics247.com/article/gxo-apptronik-scale-humanoid-robot-deployments-as-partnership-expands" target="_blank" rel="noopener">https://www.robotics247.com/article/gxo-apptronik-scale-humanoid-robot-deployments-as-partnership-expands</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:05:25Z</span><span class="spipe"> | </span><span class="sinfo">sha256 54535b7c</span></span><span class="spipe"> | </span><span class="skind">press (Robotics 24/7, Nov 2026), relaying the company&#x27;s word</span></li><li id="src-S44"><span class="sn">S44</span> <a class="surl" href="https://johnkoetsier.com/apptronik-ceo-on-apollo-3-robot-park-and-google-deepmind/" title="https://johnkoetsier.com/apptronik-ceo-on-apollo-3-robot-park-and-google-deepmind/" target="_blank" rel="noopener">https://johnkoetsier.com/apptronik-ceo-on-apollo-3-robot-park-and-google-deepmind/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:03:11Z</span><span class="spipe"> | </span><span class="sinfo">sha256 8aeaa8ef</span></span><span class="spipe"> | </span><span class="skind">press (interview transcript, 30 Jun 2026), quoting the company&#x27;s word</span></li><li id="src-S45"><span class="sn">S45</span> <a class="surl" href="https://apptronik.com/news-collection/apptronik-and-jabil-collaborate-to-scale-production" title="https://apptronik.com/news-collection/apptronik-and-jabil-collaborate-to-scale-production" target="_blank" rel="noopener">https://apptronik.com/news-collection/apptronik-and-jabil-collaborate-to-scale-production</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:01:27Z</span><span class="spipe"> | </span><span class="sinfo">sha256 4f32cfeb</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S46"><span class="sn">S46</span> <a class="surl" href="https://www.humanoidsdaily.com/news/apptronik-cardenas-us-humanoid-parts-shortage" title="https://www.humanoidsdaily.com/news/apptronik-cardenas-us-humanoid-parts-shortage" target="_blank" rel="noopener">https://www.humanoidsdaily.com/news/apptronik-cardenas-us-humanoid-parts-shortage</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:05:16Z</span><span class="spipe"> | </span><span class="sinfo">sha256 27bbfd86</span></span><span class="spipe"> | </span><span class="skind">press (Humanoids Daily, Sep 2026), quoting the company&#x27;s word</span></li><li id="src-S47"><span class="sn">S47</span> <a class="surl" href="https://apptronik.com/news-collection/apptronik-accelerates-commercialization-with-key-executive-hires" title="https://apptronik.com/news-collection/apptronik-accelerates-commercialization-with-key-executive-hires" target="_blank" rel="noopener">https://apptronik.com/news-collection/apptronik-accelerates-commercialization-with-key-executive-hires</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:05:31Z</span><span class="spipe"> | </span><span class="sinfo">sha256 91753c14</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S48"><span class="sn">S48</span> <a class="surl" href="https://www.techtimes.com/articles/330432/20261111/gemini-robotics-25-reports-96-success-sorting-mercedes-car-parts-publishes-no-trial-count.htm" title="https://www.techtimes.com/articles/330432/20261111/gemini-robotics-25-reports-96-success-sorting-mercedes-car-parts-publishes-no-trial-count.htm" target="_blank" rel="noopener">https://www.techtimes.com/articles/330432/20261111/gemini-robotics-25-reports-96-success-sorting-mercedes-car-parts-publishes-no-trial-count.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:05:35Z</span><span class="spipe"> | </span><span class="sinfo">sha256 6a0259a0</span></span><span class="spipe"> | </span><span class="skind">press (TechTimes, 11 Nov 2026)</span></li><li id="src-S49"><span class="sn">S49</span> <a class="surl" href="https://bostondynamics.com/blog/boston-dynamics-google-deepmind-form-new-ai-partnership/" title="https://bostondynamics.com/blog/boston-dynamics-google-deepmind-form-new-ai-partnership/" target="_blank" rel="noopener">https://bostondynamics.com/blog/boston-dynamics-google-deepmind-form-new-ai-partnership/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:06:03Z</span><span class="spipe"> | </span><span class="sinfo">sha256 541731ea</span></span><span class="spipe"> | </span><span class="skind">the rival&#x27;s word</span></li><li id="src-S50"><span class="sn">S50</span> <a class="surl" href="https://exa.ai/exapedia/apptronik-funding" title="https://exa.ai/exapedia/apptronik-funding" target="_blank" rel="noopener">https://exa.ai/exapedia/apptronik-funding</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:00:44Z</span><span class="spipe"> | </span><span class="sinfo">sha256 2fca644f</span></span><span class="spipe"> | </span><span class="skind">press (data aggregator; not relied on)</span></li><li id="src-S51"><span class="sn">S51</span> <a class="surl" href="https://apptronik.com/company/press-releases" title="https://apptronik.com/company/press-releases" target="_blank" rel="noopener">https://apptronik.com/company/press-releases</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:00:39Z</span><span class="spipe"> | </span><span class="sinfo">sha256 4f522c62</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word (its list of releases)</span></li><li id="src-S52"><span class="sn">S52</span> <a class="surl" href="https://dealroom.co/news/130759-apptronik-raises-4-2m-secondary-investment-with-aegis-capital-as-placeme/" title="https://dealroom.co/news/130759-apptronik-raises-4-2m-secondary-investment-with-aegis-capital-as-placeme/" target="_blank" rel="noopener">https://dealroom.co/news/130759-apptronik-raises-4-2m-secondary-investment-with-aegis-capital-as-placeme/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:08:25Z</span><span class="spipe"> | </span><span class="sinfo">sha256 e42c1d20</span></span><span class="spipe"> | </span><span class="skind">press (Dealroom, 1 Jun 2026)</span></li><li id="src-S53"><span class="sn">S53</span> <a class="surl" href="https://www.thedailystar.net/news/technology/news/unitree-shares-surge-sixfold-shanghai-debut-valuing-robot-maker-50-billion-4251481" title="https://www.thedailystar.net/news/technology/news/unitree-shares-surge-sixfold-shanghai-debut-valuing-robot-maker-50-billion-4251481" target="_blank" rel="noopener">https://www.thedailystar.net/news/technology/news/unitree-shares-surge-sixfold-shanghai-debut-valuing-robot-maker-50-billion-4251481</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:05:59Z</span><span class="spipe"> | </span><span class="sinfo">sha256 d6267bd3</span></span><span class="spipe"> | </span><span class="skind">press (Reuters in The Daily Star, 19 Aug 2026)</span></li><li id="src-S54"><span class="sn">S54</span> <a class="surl" href="https://thedailytexan.com/2018/09/14/ut-alumni-lead-humanoid-robotics-company-apptronik/" title="https://thedailytexan.com/2018/09/14/ut-alumni-lead-humanoid-robotics-company-apptronik/" target="_blank" rel="noopener">https://thedailytexan.com/2018/09/14/ut-alumni-lead-humanoid-robotics-company-apptronik/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:16:36Z</span><span class="spipe"> | </span><span class="sinfo">sha256 de7e9021</span></span><span class="spipe"> | </span><span class="skind">press (The Daily Texan, 14 Sep 2018)</span></li><li id="src-S55"><span class="sn">S55</span> <a class="surl" href="https://patents.google.com/patent/US11691269B2/en" title="https://patents.google.com/patent/US11691269B2/en" target="_blank" rel="noopener">https://patents.google.com/patent/US11691269B2/en</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:21:51Z</span><span class="spipe"> | </span><span class="sinfo">sha256 80c80b56</span></span><span class="spipe"> | </span><span class="skind">patent record (as shown by Google Patents)</span></li><li id="src-S56"><span class="sn">S56</span> <a class="surl" href="https://techcrunch.com/2025/02/13/apptronik-raises-350m-to-build-humanoid-robots-with-help-from-google/" title="https://techcrunch.com/2025/02/13/apptronik-raises-350m-to-build-humanoid-robots-with-help-from-google/" target="_blank" rel="noopener">https://techcrunch.com/2025/02/13/apptronik-raises-350m-to-build-humanoid-robots-with-help-from-google/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:05:05Z</span><span class="spipe"> | </span><span class="sinfo">sha256 f7919551</span></span><span class="spipe"> | </span><span class="skind">press (TechCrunch, 13 Feb 2025), quoting the company&#x27;s word</span></li><li id="src-S57"><span class="sn">S57</span> <a class="surl" href="https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work" title="https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work" target="_blank" rel="noopener">https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T17:01:24Z</span><span class="spipe"> | </span><span class="sinfo">sha256 a10467c9</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S58"><span class="sn">S58</span> <a class="surl" href="https://apptronik.com/news-collection/apptronik-announces-creation-of-elevate-robotics" title="https://apptronik.com/news-collection/apptronik-announces-creation-of-elevate-robotics" target="_blank" rel="noopener">https://apptronik.com/news-collection/apptronik-announces-creation-of-elevate-robotics</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:05:35Z</span><span class="spipe"> | </span><span class="sinfo">sha256 26255b7b</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S59"><span class="sn">S59</span> <a class="surl" href="https://apptronik.com/news-collection/apptronik-raises-350-million-in-series-a-funding" title="https://apptronik.com/news-collection/apptronik-raises-350-million-in-series-a-funding" target="_blank" rel="noopener">https://apptronik.com/news-collection/apptronik-raises-350-million-in-series-a-funding</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:22:38Z</span><span class="spipe"> | </span><span class="sinfo">sha256 5b37fd9c</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S60"><span class="sn">S60</span> <a class="surl" href="https://b.capital/team/howard-morgan/" title="https://b.capital/team/howard-morgan/" target="_blank" rel="noopener">https://b.capital/team/howard-morgan/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:22:37Z</span><span class="spipe"> | </span><span class="sinfo">sha256 73266b40</span></span><span class="spipe"> | </span><span class="skind">the investor&#x27;s word</span></li><li id="src-S61"><span class="sn">S61</span> <a class="surl" href="https://apptronik.com/news-collection/apptronik-closes-additional-series-a-funding" title="https://apptronik.com/news-collection/apptronik-closes-additional-series-a-funding" target="_blank" rel="noopener">https://apptronik.com/news-collection/apptronik-closes-additional-series-a-funding</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:22:41Z</span><span class="spipe"> | </span><span class="sinfo">sha256 8db18577</span></span><span class="spipe"> | </span><span class="skind">the company&#x27;s word</span></li><li id="src-S62"><span class="sn">S62</span> <a class="surl" href="https://www.congress.gov/119/crpt/hrpt715/CRPT-119hrpt715.htm" title="https://www.congress.gov/119/crpt/hrpt715/CRPT-119hrpt715.htm" target="_blank" rel="noopener">https://www.congress.gov/119/crpt/hrpt715/CRPT-119hrpt715.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:11:51Z</span><span class="spipe"> | </span><span class="sinfo">sha256 9e66c22b</span></span><span class="spipe"> | </span><span class="skind">government record (House Report 119-715)</span></li><li id="src-S63"><span class="sn">S63</span> <a class="surl" href="https://www.govinfo.gov/content/pkg/BILLS-119s4686is/html/BILLS-119s4686is.htm" title="https://www.govinfo.gov/content/pkg/BILLS-119s4686is/html/BILLS-119s4686is.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/BILLS-119s4686is/html/BILLS-119s4686is.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:19:52Z</span><span class="spipe"> | </span><span class="sinfo">sha256 b209831d</span></span><span class="spipe"> | </span><span class="skind">government record (Senate bill 4686)</span></li><li id="src-S64"><span class="sn">S64</span> <a class="surl" href="https://www.coherentmarketinsights.com/industry-reports/humanoid-robot-market" title="https://www.coherentmarketinsights.com/industry-reports/humanoid-robot-market" target="_blank" rel="noopener">https://www.coherentmarketinsights.com/industry-reports/humanoid-robot-market</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:16:42Z</span><span class="spipe"> | </span><span class="sinfo">sha256 42f507c0</span></span><span class="spipe"> | </span><span class="skind">outside estimate (Coherent Market Insights)</span></li><li id="src-S65"><span class="sn">S65</span> <a class="surl" href="https://www.futuremarketinsights.com/reports/humanoid-robot-market" title="https://www.futuremarketinsights.com/reports/humanoid-robot-market" target="_blank" rel="noopener">https://www.futuremarketinsights.com/reports/humanoid-robot-market</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:16:51Z</span><span class="spipe"> | </span><span class="sinfo">sha256 e5fda289</span></span><span class="spipe"> | </span><span class="skind">outside estimate (Future Market Insights)</span></li><li id="src-S66"><span class="sn">S66</span> <a class="surl" href="https://www.mordorintelligence.com/industry-reports/humanoids-market" title="https://www.mordorintelligence.com/industry-reports/humanoids-market" target="_blank" rel="noopener">https://www.mordorintelligence.com/industry-reports/humanoids-market</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:16:40Z</span><span class="spipe"> | </span><span class="sinfo">sha256 e4ab33c9</span></span><span class="spipe"> | </span><span class="skind">outside estimate (Mordor Intelligence)</span></li><li id="src-S67"><span class="sn">S67</span> <a class="surl" href="https://www.thestar.com.my/tech/tech-news/2026/08/27/softbank-in-talks-to-buy-stake-in-1x-at-6-billion-valuation-the-information-reports" title="https://www.thestar.com.my/tech/tech-news/2026/08/27/softbank-in-talks-to-buy-stake-in-1x-at-6-billion-valuation-the-information-reports" target="_blank" rel="noopener">https://www.thestar.com.my/tech/tech-news/2026/08/27/softbank-in-talks-to-buy-stake-in-1x-at-6-billion-valuation-the-information-reports</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:20:37Z</span><span class="spipe"> | </span><span class="sinfo">sha256 108b4a4d</span></span><span class="spipe"> | </span><span class="skind">press (Reuters in The Star, 27 Aug 2026)</span></li><li id="src-S68"><span class="sn">S68</span> <a class="surl" href="https://www.prnewswire.com/news-releases/asylon-robotics-wins-multi-million-dollar-us-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections-302957365.html" title="https://www.prnewswire.com/news-releases/asylon-robotics-wins-multi-million-dollar-us-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections-302957365.html" target="_blank" rel="noopener">https://www.prnewswire.com/news-releases/asylon-robotics-wins-multi-million-dollar-us-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections-302957365.html</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:20:02Z</span><span class="spipe"> | </span><span class="sinfo">sha256 1a91051c</span></span><span class="spipe"> | </span><span class="skind">the rivals&#x27; word (joint release)</span></li><li id="src-S69"><span class="sn">S69</span> <a class="surl" href="https://www.koreaherald.com/article/10811183" title="https://www.koreaherald.com/article/10811183" target="_blank" rel="noopener">https://www.koreaherald.com/article/10811183</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:21:47Z</span><span class="spipe"> | </span><span class="sinfo">sha256 326dd405</span></span><span class="spipe"> | </span><span class="skind">press (The Korea Herald, Jul 2026)</span></li><li id="src-S70"><span class="sn">S70</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2024" title="https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2024" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2024</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:22:17Z</span><span class="spipe"> | </span><span class="sinfo">sha256 70cc6d34</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S71"><span class="sn">S71</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2025" title="https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2025" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2025</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:22:23Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ce7f3b27</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S72"><span class="sn">S72</span> <a class="surl" href="https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2026" title="https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2026" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/recipient/c4d3d5d8-1811-c32b-e6dc-5a2c01fdf2fc-C/?year=2026</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:22:29Z</span><span class="spipe"> | </span><span class="sinfo">sha256 baef1137</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S73"><span class="sn">S73</span> <a class="surl" href="https://www.manufacturingdive.com/news/boston-dynamics-begins-robotics-testing-hyundai-atlas-humanoid/831000/" title="https://www.manufacturingdive.com/news/boston-dynamics-begins-robotics-testing-hyundai-atlas-humanoid/831000/" target="_blank" rel="noopener">https://www.manufacturingdive.com/news/boston-dynamics-begins-robotics-testing-hyundai-atlas-humanoid/831000/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:07:17Z</span><span class="spipe"> | </span><span class="sinfo">sha256 608885e5</span></span><span class="spipe"> | </span><span class="skind">press (Manufacturing Dive, 2026)</span></li><li id="src-S74"><span class="sn">S74</span> <a class="surl" href="https://www.figure.ai/news/series-c" title="https://www.figure.ai/news/series-c" target="_blank" rel="noopener">https://www.figure.ai/news/series-c</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:05:44Z</span><span class="spipe"> | </span><span class="sinfo">sha256 0b4241bb</span></span><span class="spipe"> | </span><span class="skind">the rival&#x27;s word</span></li><li id="src-S75"><span class="sn">S75</span> <a class="surl" href="https://stockanalysis.com/private/figure-ai/valuation/" title="https://stockanalysis.com/private/figure-ai/valuation/" target="_blank" rel="noopener">https://stockanalysis.com/private/figure-ai/valuation/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:20:03Z</span><span class="spipe"> | </span><span class="sinfo">sha256 7bac3333</span></span><span class="spipe"> | </span><span class="skind">press (data site, showing a resale marketplace&#x27;s price)</span></li><li id="src-S76"><span class="sn">S76</span> <a class="surl" href="https://stockanalysis.com/stocks/tsla/market-cap/" title="https://stockanalysis.com/stocks/tsla/market-cap/" target="_blank" rel="noopener">https://stockanalysis.com/stocks/tsla/market-cap/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:17:55Z</span><span class="spipe"> | </span><span class="sinfo">sha256 cdc25be7</span></span><span class="spipe"> | </span><span class="skind">press (market data site, 17 Dec 2026)</span></li><li id="src-S77"><span class="sn">S77</span> <a class="surl" href="https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/" title="https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-16T18:05:48Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ee4d2db2</span></span><span class="spipe"> | </span><span class="skind">press (call transcript, 21 Oct 2026), quoting the rival&#x27;s word</span></li><li id="src-S78"><span class="sn">S78</span> <a class="surl" href="https://stockanalysis.com/quote/sha/688836/market-cap/" title="https://stockanalysis.com/quote/sha/688836/market-cap/" target="_blank" rel="noopener">https://stockanalysis.com/quote/sha/688836/market-cap/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:20:47Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ef0f4159</span></span><span class="spipe"> | </span><span class="skind">press (market data site, 17 Dec 2026)</span></li><li id="src-S79"><span class="sn">S79</span> <a class="surl" href="https://www.caixinglobal.com/2026-08-20/five-things-to-know-about-chinas-humanoid-robot-poster-child-102476126.html" title="https://www.caixinglobal.com/2026-08-20/five-things-to-know-about-chinas-humanoid-robot-poster-child-102476126.html" target="_blank" rel="noopener">https://www.caixinglobal.com/2026-08-20/five-things-to-know-about-chinas-humanoid-robot-poster-child-102476126.html</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:20:51Z</span><span class="spipe"> | </span><span class="sinfo">sha256 cc61e3b6</span></span><span class="spipe"> | </span><span class="skind">press (Caixin, 20 Aug 2026)</span></li><li id="src-S80"><span class="sn">S80</span> <a class="surl" href="https://api.usaspending.gov/api/v2/awards/CONT_AWD_HR001112C0106_9700_-NONE-_-NONE-/" title="https://api.usaspending.gov/api/v2/awards/CONT_AWD_HR001112C0106_9700_-NONE-_-NONE-/" target="_blank" rel="noopener">https://api.usaspending.gov/api/v2/awards/CONT_AWD_HR001112C0106_9700_-NONE-_-NONE-/</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:21:41Z</span><span class="spipe"> | </span><span class="sinfo">sha256 3bf8baa3</span></span><span class="spipe"> | </span><span class="skind">government record</span></li><li id="src-S81"><span class="sn">S81</span> <a class="surl" href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm" title="https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm</a><span class="sinfos"><span class="spipe"> | </span><span class="sinfo">pinned 2026-12-17T17:21:58Z</span><span class="spipe"> | </span><span class="sinfo">sha256 ec2af5ef</span></span><span class="spipe"> | </span><span class="skind">SEC filing</span></li><li id="src-S82"><span class="sn">S82</span> <a class="surl" href="https://docs.fcc.gov/public/attachments/DOC-423682A1.txt" title="https://docs.fcc.gov/public/attachments/DOC-423682A1.txt" target="_blank" rel="noopener">https://docs.fcc.gov/public/attachments/DOC-423682A1.txt</a><span class="spipe"> | </span><span class="skind">unfetched (robots unread)</span></li><li id="src-S83"><span class="sn">S83</span> <a class="surl" href="https://www.therobotreport.com/apptroniks-new-cpo-chu-hire-major-step-right-direction/" title="https://www.therobotreport.com/apptroniks-new-cpo-chu-hire-major-step-right-direction/" target="_blank" rel="noopener">https://www.therobotreport.com/apptroniks-new-cpo-chu-hire-major-step-right-direction/</a><span class="spipe"> | </span><span class="skind">unfetched (HTTP 403)</span></li><li id="src-S84"><span class="sn">S84</span> <a class="surl" href="https://www.fortunebusinessinsights.com/humanoid-robots-market-110188" title="https://www.fortunebusinessinsights.com/humanoid-robots-market-110188" target="_blank" rel="noopener">https://www.fortunebusinessinsights.com/humanoid-robots-market-110188</a><span class="spipe"> | </span><span class="skind">unfetched (robots unread)</span></li><li id="src-S85"><span class="sn">S85</span> <a class="surl" href="https://forgeglobal.com/apptronik_ipo/" title="https://forgeglobal.com/apptronik_ipo/" target="_blank" rel="noopener">https://forgeglobal.com/apptronik_ipo/</a><span class="spipe"> | </span><span class="skind">unfetched (robots unread)</span></li></ol></div>
+</details></div>
+</section>
+<nav class="pn wrap" aria-label="More reports">
+<a class="prev" href="blue-origin.html"><span>Previous report</span><b>Blue Origin</b></a>
+<a class="up" href="../index.html"><span>Back to</span><b>All four reports</b></a>
+<a class="next" href="shield-ai.html"><span>Next report</span><b>Shield AI</b></a>
+</nav>
+</main><footer class="foot"><div class="wrap">
+<p class="legal">CRS, the Conviction Research System. Research on public records. Not investment advice. Nothing on this page is an offer of any security or service. Company films play from the company&rsquo;s own YouTube channel and are the company&rsquo;s word, not checked here. US government films (DVIDS, public domain) play from this site. The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.</p><details class="copynote"><summary>About this copy</summary><p>Reading copy with films, made 18 Dec 2026. The text is the sealed report unchanged (sha256 47cd03070674b68c); only the film boxes are added. This is not the copy scored in the blind tests. Public records only. Not a view on value. Not advice.</p></details>
+</div></footer></div>
+<dialog class="lb" id="lb" aria-label="Film player"><div class="lbin"><button type="button" class="lbx" id="lbx" aria-label="Close the film">Close ✕</button><div class="lbscreen" id="lbscreen"></div><div class="lbcap" id="lbcap"></div></div></dialog>
 <script>(function(){var c=Date.parse("2026-12-25T23:59:59-07:00");if(Date.now()<c){document.getElementById("crs-closed").remove();document.getElementById("crs-open").hidden=false;}})();</script>
+<script>(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Film pictures from YouTube: if one does not load, the tile keeps its plain green face.
+  $$('img.yt').forEach(function (img) {
+    var gone = function () { img.classList.add('gone'); };
+    img.addEventListener('error', gone);
+    img.addEventListener('load', function () { if (img.naturalWidth && img.naturalWidth < 200) gone(); });
+    if (img.complete && !img.naturalWidth) gone();
+  });
+
+  // One button shows or hides every source and citation.
+  var srcbtn = $('#srcbtn');
+  function setSources(on) {
+    document.body.classList.toggle('src-on', on);
+    if (srcbtn) {
+      srcbtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      srcbtn.textContent = on ? 'Hide sources & citations' : 'Show sources & citations';
+    }
+  }
+  if (srcbtn) srcbtn.addEventListener('click', function () { setSources(!document.body.classList.contains('src-on')); });
+
+  // Open all / close all sections.
+  var openall = $('#openall');
+  if (openall) openall.addEventListener('click', function () {
+    var on = openall.getAttribute('aria-pressed') !== 'true';
+    $$('details.sec').forEach(function (d) { d.open = on; });
+    openall.setAttribute('aria-pressed', on ? 'true' : 'false');
+    openall.textContent = on ? 'Close all' : 'Open all';
+  });
+
+  // A citation tag opens the source list at that source.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.cref');
+    if (!a) return;
+    var li = document.getElementById(a.getAttribute('href').slice(1));
+    if (!li) return;
+    e.preventDefault();
+    setSources(true);
+    var sec = $('#sources');
+    if (sec) sec.open = true;
+    li.scrollIntoView({ block: 'center' });
+    li.style.background = '#fdf3dc';
+    setTimeout(function () { li.style.background = ''; }, 2400);
+  });
+
+  // A link to a section opens it.
+  function openHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (id.indexOf('src-') === 0) { setSources(true); var s = $('#sources'); if (s) s.open = true; }
+    var d = el.closest('details.sec');
+    if (d) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+
+  // Film player: a tile opens the film large.
+  var lb = $('#lb'), screen = $('#lbscreen'), cap = $('#lbcap'), lbx = $('#lbx');
+  function closeFilm() {
+    if (!lb) return;
+    screen.innerHTML = '';
+    if (lb.open) lb.close();
+  }
+  function openFilm(btn) {
+    var kind = btn.getAttribute('data-kind'), title = btn.getAttribute('data-title');
+    var player;
+    if (kind === 'gov') {
+      player = document.createElement('video');
+      player.controls = true; player.autoplay = true; player.playsInline = true;
+      player.src = btn.getAttribute('data-src');
+      var p = $('img', btn); if (p) player.poster = p.src;
+    } else {
+      player = document.createElement('iframe');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+    }
+    player.title = title;
+    screen.innerHTML = '';
+    screen.appendChild(player);
+    var tag = btn.getAttribute('data-tag'), dur = btn.getAttribute('data-dur');
+    var credit = $('template.fcredit', btn);
+    cap.innerHTML = '';
+    var t = document.createElement('span'); t.className = 'ftag ' + kind; t.textContent = tag; cap.appendChild(t);
+    if (dur) { var d = document.createElement('span'); d.className = 'ldur'; d.textContent = dur; cap.appendChild(d); }
+    var b = document.createElement('b'); b.textContent = title; cap.appendChild(b);
+    if (credit) { var c = document.createElement('span'); c.innerHTML = credit.innerHTML; cap.appendChild(c); }
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+  }
+  $$('button.film').forEach(function (btn) { btn.addEventListener('click', function () { openFilm(btn); }); });
+  if (lbx) lbx.addEventListener('click', closeFilm);
+  if (lb) {
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeFilm(); });
+    lb.addEventListener('close', function () { screen.innerHTML = ''; });
+    lb.addEventListener('cancel', function () { screen.innerHTML = ''; });
+  }
+
+  // Paper: print the whole report, sources included.
+  window.addEventListener('beforeprint', function () {
+    $$('details.sec').forEach(function (d) { d.open = true; });
+    setSources(true);
+  });
+})();
+</script>
 </body>
 </html>
